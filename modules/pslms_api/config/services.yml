@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Api\Domain\Port\ApiRepositoryInterface:
+    class: Pslms\Api\Infrastructure\Doctrine\DoctrineApiRepository
+  Pslms\Api\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Api\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Api\Domain\ApiTokenService: ~
+  Pslms\Api\Domain\ApiReadService: ~
+  Pslms\Api\Infrastructure\Doctrine\DoctrineApiRepository: ~
+  Pslms\Api\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Api\Controller\Api\ReadApiController:
+    tags: ['controller.service_arguments']
+  Pslms\Api\Controller\Admin\ApiTokenAdminController:
+    tags: ['controller.service_arguments']

@@ -1,0 +1,20 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS API tokens</h3></div><div class="card-body">
+<p>Read API base: <code>/api/pslms/v1</code>. Send <code>Authorization: Bearer TOKEN</code>. Token is stored hashed and shown once.</p>
+{% if createdToken %}<div class="alert alert-warning">New token, copy now:<br><code>{{ createdToken }}</code></div>{% endif %}
+<h4>Create token</h4>
+<form method="post" action="{{ path('pslms_api_admin_token_create') }}" class="mb-3">
+<div class="form-row"><input class="form-control col" name="name" required placeholder="Integration name">
+<input class="form-control col" type="number" name="rate_limit" value="120">
+<input class="form-control col" name="allowed_ips" placeholder="Allowed IPs, comma separated"></div>
+<div class="mt-2">{% for scope in scopes %}<label class="mr-3"><input type="checkbox" name="scopes[]" value="{{ scope }}"> {{ scope }}</label>{% endfor %}</div>
+<button class="btn btn-primary mt-2">Create token</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Name</th><th>Scopes</th><th>Rate</th><th>Last used</th><th>Status</th><th></th></tr></thead><tbody>
+{% for token in tokens %}<tr><td>{{ token.id }}</td><td>{{ token.name }}</td><td>{{ token.scopes|join(', ') }}</td><td>{{ token.rateLimitPerMinute }}/min</td><td>{{ token.lastUsedAt }}</td>
+<td>{{ token.revokedAt ? 'Revoked' : 'Active' }}</td>
+<td>{% if not token.revokedAt %}<form method="post" action="{{ path('pslms_api_admin_token_revoke',{id:token.id}) }}"><button class="btn btn-sm btn-danger">Revoke</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No token yet.</td></tr>{% endfor %}
+</tbody></table>
+</div></div>
+{% endblock %}

@@ -7,7 +7,7 @@ final class DoctrineAdminRepository implements AdminRepositoryInterface {
     public function __construct(private readonly Connection $connection) {}
     public function dashboard(int $shopId): array {
         return [
-            'courses'=>$this->countBy('pslms_course',$shopId,'status'),
+            'courses'=>$this->countBy('pslms_course',$shopId,'visible'),
             'enrolments'=>$this->countBy('pslms_enrolment',$shopId,'status'),
             'enrolments_7d'=>$this->countWhere('pslms_enrolment',$shopId,'created_at>=DATE_SUB(NOW(),INTERVAL 7 DAY)'),
             'enrolments_30d'=>$this->countWhere('pslms_enrolment',$shopId,'created_at>=DATE_SUB(NOW(),INTERVAL 30 DAY)'),
@@ -37,7 +37,7 @@ final class DoctrineAdminRepository implements AdminRepositoryInterface {
         return match($report) {
             'enrolments'=>$this->reportTable('pslms_enrolment',"SELECT id_pslms_enrolment,course_id,customer_id,method,status,starts_at,ends_at,created_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY created_at DESC LIMIT {$limit}",[$shopId]),
             'progress'=>$this->reportTable('pslms_activity_completion',"SELECT course_id,customer_id,activity_id,status,completed_at,updated_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY updated_at DESC LIMIT {$limit}",[$shopId]),
-            'grades'=>$this->reportTable('pslms_grade',"SELECT course_id,customer_id,grade_item_id,grade,max_grade,feedback,overridden,updated_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY updated_at DESC LIMIT {$limit}",[$shopId]),
+            'grades'=>$this->reportTable('pslms_grade_grade',"SELECT course_id,customer_id,grade_item_id,grade,max_grade,feedback,overridden,updated_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY updated_at DESC LIMIT {$limit}",[$shopId]),
             'quizzes'=>$this->reportTable('pslms_quiz_attempt',"SELECT quiz_id,course_id,customer_id,status,percent,passed,started_at,submitted_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY started_at DESC LIMIT {$limit}",[$shopId]),
             'communication'=>$this->reportTable('pslms_notification',"SELECT id_pslms_notification,customer_id,event_name,channel,status,attempts,last_error,created_at,sent_at FROM %s WHERE id_shop=? ORDER BY created_at DESC LIMIT {$limit}",[$shopId]),
             'media'=>$this->reportTable('pslms_media_progress',"SELECT media_id,course_id,customer_id,percent,completed,position_seconds,duration_seconds,updated_at FROM %s WHERE id_shop=?{$courseFilter} ORDER BY updated_at DESC LIMIT {$limit}",[$shopId]),
@@ -47,7 +47,7 @@ final class DoctrineAdminRepository implements AdminRepositoryInterface {
         };
     }
     public function health(int $shopId): array {
-        $tables=['pslms_setting','pslms_course','pslms_enrolment','pslms_activity','pslms_grade','pslms_quiz','pslms_file','pslms_notification','pslms_media_item'];
+        $tables=['pslms_setting','pslms_course','pslms_enrolment','pslms_activity','pslms_grade_grade','pslms_quiz','pslms_file','pslms_notification','pslms_media_item'];
         $tableStatus=[];
         foreach ($tables as $table) { $tableStatus[$table]=$this->tableExists($table); }
         $storage=defined('_PS_ROOT_DIR_')?_PS_ROOT_DIR_.'/var/pslms_files':sys_get_temp_dir().'/pslms_files';

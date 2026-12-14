@@ -1,0 +1,60 @@
+pslms_api_courses:
+  path: /api/pslms/v1/courses
+  controller: Pslms\Api\Controller\Api\ReadApiController::courses
+  methods: [GET]
+pslms_api_course:
+  path: /api/pslms/v1/courses/{id}
+  controller: Pslms\Api\Controller\Api\ReadApiController::course
+  methods: [GET]
+  requirements: { id: '\d+' }
+pslms_api_course_activities:
+  path: /api/pslms/v1/courses/{id}/activities
+  controller: Pslms\Api\Controller\Api\ReadApiController::courseActivities
+  methods: [GET]
+  requirements: { id: '\d+' }
+pslms_api_course_enrolments:
+  path: /api/pslms/v1/courses/{id}/enrolments
+  controller: Pslms\Api\Controller\Api\ReadApiController::courseEnrolments
+  methods: [GET]
+  requirements: { id: '\d+' }
+pslms_api_course_media_progress:
+  path: /api/pslms/v1/courses/{id}/media-progress
+  controller: Pslms\Api\Controller\Api\ReadApiController::courseMediaProgress
+  methods: [GET]
+  requirements: { id: '\d+' }
+pslms_api_student:
+  path: /api/pslms/v1/students/{customerId}
+  controller: Pslms\Api\Controller\Api\ReadApiController::student
+  methods: [GET]
+  requirements: { customerId: '\d+' }
+pslms_api_student_enrolments:
+  path: /api/pslms/v1/students/{customerId}/enrolments
+  controller: Pslms\Api\Controller\Api\ReadApiController::studentEnrolments
+  methods: [GET]
+  requirements: { customerId: '\d+' }
+pslms_api_student_progress:
+  path: /api/pslms/v1/students/{customerId}/progress
+  controller: Pslms\Api\Controller\Api\ReadApiController::studentProgress
+  methods: [GET]
+  requirements: { customerId: '\d+' }
+pslms_api_student_grades:
+  path: /api/pslms/v1/students/{customerId}/grades
+  controller: Pslms\Api\Controller\Api\ReadApiController::studentGrades
+  methods: [GET]
+  requirements: { customerId: '\d+' }
+pslms_api_summary:
+  path: /api/pslms/v1/reports/summary
+  controller: Pslms\Api\Controller\Api\ReadApiController::summary
+  methods: [GET]
+pslms_api_admin_tokens:
+  path: /pslms/api/tokens
+  controller: Pslms\Api\Controller\Admin\ApiTokenAdminController::index
+  methods: [GET]
+pslms_api_admin_token_create:
+  path: /pslms/api/tokens
+  controller: Pslms\Api\Controller\Admin\ApiTokenAdminController::create
+  methods: [POST]
+pslms_api_admin_token_revoke:
+  path: /pslms/api/tokens/{id}/revoke
+  controller: Pslms\Api\Controller\Admin\ApiTokenAdminController::revoke
+  methods: [POST]
