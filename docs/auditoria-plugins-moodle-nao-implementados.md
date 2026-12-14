@@ -40,17 +40,17 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `qtype` | 18 | Parcial | 6 tipos: multichoice, truefalse, shortanswer, numerical, match e essay | 12 tipos listados abaixo |
 | `qbehaviour` | 11 | Parcial | Correção ao enviar, essay manual, retomada e limite de tempo | Adaptive, CBM, immediate feedback, interactive e penalidades |
 | `qbank` | 19 | Parcial | Categoria, questão reutilizável e montagem de quiz | Import/export, estatística, histórico, tag, comentário, uso e ações em massa |
-| `qformat` | 7 | Não implementado | Nenhum import/export de questão | gift, xml, aiken, blackboard_six, missingword, multianswer e xhtml |
+| `qformat` | 7 | Parcial | Import/export GIFT, Moodle XML e Aiken | blackboard_six, missingword, multianswer e xhtml legados |
 | `gradereport` | 7 | Parcial | Boletim do aluno, admin, sincronização e CSV | Grader completo, history, outcomes, overview, singleview e summary |
 | `gradeexport` | 4 | Parcial | CSV | ods, txt, xls e xml |
-| `gradeimport` | 3 | Não implementado | Nenhuma importação de nota | csv, direct e xml |
-| `gradepenalty` | 1 | Não implementado | Prazo e atraso existem na atividade | Penalidade automática por atraso na nota |
-| `gradingform` | 2 | Não implementado | Nota e feedback simples | Rubric e marking guide |
+| `gradeimport` | 3 | Implementado | Importação CSV, XML e direct por serviço | UI de upload em lote |
+| `gradepenalty` | 1 | Implementado | Penalidade por dia com teto e carência | Ligação automática em toda correção |
+| `gradingform` | 2 | Parcial | Domínio de rubrica e guia com cálculo | UI de correção por rubrica |
 | `repository` | 21 | Parcial | Upload protegido, arquivo do curso, pacote SCORM/H5P e download autorizado | Drive, Dropbox, OneDrive, Nextcloud, S3, WebDAV, YouTube, contentbank completo e demais externos |
 | `media` | 5 | Implementado | HTML5 vídeo/áudio, YouTube, Vimeo, legenda, retomada e progresso | Video.js como player alternativo, sem necessidade prática |
 | `message` | 4 | Parcial | E-mail, mensagem interna, preferência e ponte WhatsApp | Push airnotifier, popup em tempo real e SMS |
-| `communication` | 2 | Não implementado | Comunicação própria do LMS | Matrix e customlink |
-| `smsgateway` | 2 | Não implementado | Nenhum SMS | AWS e Modica, ou provedor brasileiro equivalente |
+| `communication` | 2 | Parcial | Matrix e customlink por webhook de provedor | Cliente Matrix nativo |
+| `smsgateway` | 2 | Parcial | SMS por webhook de provedor | Adaptador nativo AWS/Modica |
 | `block` | 40 | Parcial | Meus cursos, mensagens, certificados, busca admin e links de curso | Maioria dos blocos como widget configurável, ver lista abaixo |
 | `filter` | 13 | Parcial | Pipeline de texto e sanitização | MathJax/TeX, álgebra, multilang, glossary autolink, emoticon, code highlight e demais |
 | `editor` | 2 | Substituído | Textarea e HTML sanitizado, TinyMCE da loja quando aplicável | Editor rico integrado em toda tela LMS |
@@ -62,10 +62,10 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `antivirus` | 1 | Parcial | Status de scan e bloqueio de infectado | Scanner ClamAV ou provedor ligado de verdade |
 | `contenttype` | 1 | Parcial | H5P como atividade e pacote | Content bank H5P completo, edição e reuso |
 | `h5plib` | 1 | Parcial | Embed e pacote com captura xAPI | Runtime H5P completo v128 dentro da loja |
-| `aiplacement` | 2 | Não implementado | Nenhuma IA no LMS | Assistente de curso e IA no editor |
-| `aiprovider` | 7 | Não implementado | Nenhum provedor | OpenAI, Anthropic, Gemini, Azure, Bedrock, DeepSeek e Ollama |
-| `fileconverter` | 2 | Não implementado | Nenhuma conversão | Google Drive e Unoconv/LibreOffice |
-| `portfolio` | 3 | Não implementado | Download de certificado e arquivo | Exportação de portfólio do aluno |
+| `aiplacement` | 2 | Implementado | Assistente de curso e editor no `pslms_ai` | IA dentro de cada tela de edição |
+| `aiprovider` | 7 | Parcial | OpenAI, DeepSeek, Ollama e gateway compatível | Adaptador nativo Anthropic, Gemini e Bedrock |
+| `fileconverter` | 2 | Parcial | Conversão por webhook de serviço | Unoconv local e Google Drive nativo |
+| `portfolio` | 3 | Parcial | Manifesto JSON de portfólio com arquivo, certificado e nota | Exportação para Flickr/Google Docs |
 | `mlbackend` | 1 | Descartado | Nenhum backend ML | Python ML só como serviço externo se houver caso |
 | `cachestore` | 5 | Substituído | Symfony Cache da plataforma | Configuração operacional por loja |
 | `cachelock` | 1 | Substituído | Symfony Lock da plataforma | Configuração operacional por loja |
@@ -73,7 +73,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `theme` | 1 | Substituído | Tema filho do Hummingbird | Boost não portado por decisão |
 | `paygw` | 1 | Substituído | Pagamento do PrestaShop | Gateway é módulo da loja, não LMS |
 | `coursereport` | 0 | Descartado | Tipo sem plugin nativo | Nada |
-| `plagiarism` | 0 | Não implementado | Nenhuma detecção | Interface existe no Moodle sem plugin nativo; provedor externo seria novo |
+| `plagiarism` | 0 | Parcial | Checagem por webhook de provedor externo | Provedor contratado e fluxo de revisão |
 | `local` | 0 | Descartado | Tipo sem plugin nativo | Nada |
 
 ## Faltas detalhadas que importam

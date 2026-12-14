@@ -12,6 +12,9 @@ services:
   Pslms\Grade\Domain\Port\AuditLoggerInterface:
     class: Pslms\Grade\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Grade\Domain\AggregationCalculator: ~
+  Pslms\Grade\Domain\GradeImportService:
+    public: true
+  Pslms\Grade\Domain\LatePenaltyCalculator: ~
   Pslms\Grade\Domain\GradebookService:
     public: true
   Pslms\Grade\Domain\GradeSyncService:

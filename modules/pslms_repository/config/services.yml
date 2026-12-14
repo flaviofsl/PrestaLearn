@@ -10,6 +10,8 @@ services:
   Pslms\Repository\Domain\Port\AuditLoggerInterface:
     class: Pslms\Repository\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Repository\Domain\UploadValidator: ~
+  Pslms\Repository\Domain\ExternalServices:
+    public: true
   Pslms\Repository\Domain\PackageExtractor: ~
   Pslms\Repository\Domain\ScormManifestParser: ~
   Pslms\Repository\Domain\DownloadAuthorizer: ~

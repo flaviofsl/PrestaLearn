@@ -1,0 +1,12 @@
+pslms_ai_admin_index:
+  path: /pslms/ai
+  controller: Pslms\Ai\Controller\Admin\AiAdminController::index
+  methods: [GET]
+pslms_ai_admin_course_assist:
+  path: /pslms/ai/course-assist
+  controller: Pslms\Ai\Controller\Admin\AiAdminController::courseAssist
+  methods: [POST]
+pslms_ai_admin_editor:
+  path: /pslms/ai/editor
+  controller: Pslms\Ai\Controller\Admin\AiAdminController::editor
+  methods: [POST]

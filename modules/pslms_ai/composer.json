@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-ai",
+  "description": "PSLMS AI assistant with pluggable providers for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Ai\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Ai\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

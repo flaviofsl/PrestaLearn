@@ -1,0 +1,19 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS AI</h3></div><div class="card-body">
+<p>Provider: {{ provider }}. Configured: {{ configured ? 'yes' : 'no' }}. Set PSLMS_AI_PROVIDER, PSLMS_AI_BASE_URL, PSLMS_AI_API_KEY and PSLMS_AI_MODEL in the server environment. AI output is a draft for teacher review.</p>
+<h4>Course assistant</h4>
+<form method="post" action="{{ path('pslms_ai_admin_course_assist') }}" class="mb-3">
+<input class="form-control" name="course_title" required placeholder="Course title">
+<textarea class="form-control mt-2" name="content" required placeholder="Course content"></textarea>
+<select class="form-control mt-2" name="action"><option value="summarize">Summarize</option><option value="quiz">Draft quiz</option></select>
+<input class="form-control mt-2" type="number" name="question_count" value="5">
+<button class="btn btn-primary mt-2">Run</button></form>
+<h4>Editor</h4>
+<form method="post" action="{{ path('pslms_ai_admin_editor') }}" class="mb-3">
+<input class="form-control" name="instruction" value="Improve clarity without changing meaning.">
+<textarea class="form-control mt-2" name="text" required placeholder="Text to improve"></textarea>
+<button class="btn btn-primary mt-2">Improve text</button></form>
+{% if result %}<h4>Result</h4><pre style="white-space:pre-wrap">{{ result }}</pre>{% endif %}
+</div></div>
+{% endblock %}

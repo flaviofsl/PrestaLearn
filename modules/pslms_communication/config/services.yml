@@ -11,6 +11,9 @@ services:
     class: Pslms\Communication\Infrastructure\Http\WebhookWhatsAppSender
   Pslms\Communication\Domain\Port\AuditLoggerInterface:
     class: Pslms\Communication\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Communication\Domain\Port\ExternalMessageSenderInterface:
+    class: Pslms\Communication\Infrastructure\Http\WebhookExternalMessageSender
+  Pslms\Communication\Infrastructure\Http\WebhookExternalMessageSender: ~
   Pslms\Communication\Domain\TemplateRenderer: ~
   Pslms\Communication\Domain\CommunicationService:
     public: true

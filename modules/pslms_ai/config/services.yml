@@ -1,0 +1,12 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Ai\Domain\Port\AiProviderInterface:
+    class: Pslms\Ai\Infrastructure\Http\OpenAiCompatibleProvider
+  Pslms\Ai\Domain\AiAssistantService:
+    public: true
+  Pslms\Ai\Infrastructure\Http\OpenAiCompatibleProvider: ~
+  Pslms\Ai\Controller\Admin\AiAdminController:
+    tags: ['controller.service_arguments']

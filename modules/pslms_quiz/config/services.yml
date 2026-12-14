@@ -10,6 +10,7 @@ services:
   Pslms\Quiz\Domain\Port\AuditLoggerInterface:
     class: Pslms\Quiz\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Quiz\Domain\QuestionGrader: ~
+  Pslms\Quiz\Domain\QuestionFormatService: ~
   Pslms\Quiz\Domain\QuizService:
     public: true
   Pslms\Quiz\Infrastructure\Doctrine\DoctrineQuizRepository: ~
