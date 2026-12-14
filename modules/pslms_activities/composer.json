@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-activities",
+  "description": "PSLMS Activities for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Activities\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Activities\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

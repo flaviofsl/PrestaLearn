@@ -1,0 +1,24 @@
+pslms_grade_admin_index:
+  path: /pslms/grades
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::index
+  methods: [GET]
+pslms_grade_admin_category_create:
+  path: /pslms/grade-categories
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::createCategory
+  methods: [POST]
+pslms_grade_admin_item_create:
+  path: /pslms/grade-items
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::createItem
+  methods: [POST]
+pslms_grade_admin_grade_save:
+  path: /pslms/grade-items/{id}/grades
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::saveGrade
+  methods: [POST]
+pslms_grade_admin_sync:
+  path: /pslms/grades/sync
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::sync
+  methods: [POST]
+pslms_grade_admin_export:
+  path: /pslms/grades/export
+  controller: Pslms\Grade\Controller\Admin\GradeAdminController::export
+  methods: [GET]

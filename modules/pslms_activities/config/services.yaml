@@ -1,0 +1,31 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Activities\Domain\Port\ActivityRepositoryInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository
+  Pslms\Activities\Domain\Port\AccessCheckerInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineAccessChecker
+  Pslms\Activities\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Activities\Domain\ActivityTypeRegistry: ~
+  Pslms\Activities\Domain\ActivityService:
+    public: true
+  Pslms\Activities\Domain\CompletionService:
+    public: true
+  Pslms\Activities\Domain\Port\Wave2RepositoryInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineWave2Repository
+  Pslms\Activities\Domain\Wave2Service:
+    public: true
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineWave2Repository: ~
+  Pslms\Activities\Domain\Port\Wave3RepositoryInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository
+  Pslms\Activities\Domain\Wave3Service:
+    public: true
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository: ~
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository: ~
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineAccessChecker: ~
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Activities\Controller\Admin\ActivityAdminController:
+    tags: ['controller.service_arguments']

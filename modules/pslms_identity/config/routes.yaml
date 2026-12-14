@@ -1,0 +1,16 @@
+pslms_identity_admin_profiles:
+  path: /pslms/identity/profiles
+  controller: Pslms\Identity\Controller\Admin\ProfileAdminController::index
+  methods: [GET]
+pslms_identity_admin_roles:
+  path: /pslms/identity/roles
+  controller: Pslms\Identity\Controller\Admin\RoleAdminController::index
+  methods: [GET]
+pslms_identity_admin_roles_grant:
+  path: /pslms/identity/roles
+  controller: Pslms\Identity\Controller\Admin\RoleAdminController::grant
+  methods: [POST]
+pslms_identity_admin_roles_revoke:
+  path: /pslms/identity/roles/{id}/revoke
+  controller: Pslms\Identity\Controller\Admin\RoleAdminController::revoke
+  methods: [POST]

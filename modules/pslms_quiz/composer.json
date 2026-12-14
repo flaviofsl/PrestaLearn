@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-quiz",
+  "description": "PSLMS Quiz and question bank for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Quiz\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Quiz\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

@@ -1,0 +1,36 @@
+pslms_enrolment_admin_index:
+  path: /pslms/enrolments
+  controller: Pslms\Enrolment\Controller\Admin\EnrolmentAdminController::index
+  methods: [GET]
+pslms_enrolment_admin_manual:
+  path: /pslms/enrolments/manual
+  controller: Pslms\Enrolment\Controller\Admin\EnrolmentAdminController::manual
+  methods: [POST]
+pslms_enrolment_admin_reprocess_order:
+  path: /pslms/enrolments/reprocess-order
+  controller: Pslms\Enrolment\Controller\Admin\EnrolmentAdminController::reprocessOrder
+  methods: [POST]
+pslms_enrolment_admin_suspend:
+  path: /pslms/enrolments/{id}/suspend
+  controller: Pslms\Enrolment\Controller\Admin\EnrolmentAdminController::suspend
+  methods: [POST]
+pslms_enrolment_admin_cancel:
+  path: /pslms/enrolments/{id}/cancel
+  controller: Pslms\Enrolment\Controller\Admin\EnrolmentAdminController::cancel
+  methods: [POST]
+pslms_enrolment_admin_cohorts:
+  path: /pslms/cohorts
+  controller: Pslms\Enrolment\Controller\Admin\CohortAdminController::index
+  methods: [GET]
+pslms_enrolment_admin_cohorts_create:
+  path: /pslms/cohorts
+  controller: Pslms\Enrolment\Controller\Admin\CohortAdminController::create
+  methods: [POST]
+pslms_enrolment_admin_cohort_member:
+  path: /pslms/cohorts/{id}/members
+  controller: Pslms\Enrolment\Controller\Admin\CohortAdminController::addMember
+  methods: [POST]
+pslms_enrolment_admin_cohort_course:
+  path: /pslms/cohorts/{id}/courses
+  controller: Pslms\Enrolment\Controller\Admin\CohortAdminController::addCourse
+  methods: [POST]

@@ -1,0 +1,26 @@
+name: pslms
+display_name: PSLMS
+version: 1.0.0
+parent: hummingbird
+author:
+  name: "TeuSoftware"
+meta:
+  compatibility:
+    from: 9.2.0
+    to: ~9.2.0
+    framework: bootstrap-v5.3.3
+  available_layouts:
+    layout-full-width:
+      name: Full Width
+      description: No side columns, ideal for distraction-free pages such as product pages.
+    layout-both-columns:
+      name: Three Columns
+      description: One large central column and 2 side columns.
+    layout-left-column:
+      name: Two Columns, small left column
+      description: Two columns with a small left column
+    layout-right-column:
+      name: Two Columns, small right column
+      description: Two columns with a small right column
+theme_settings:
+  default_layout: layout-full-width

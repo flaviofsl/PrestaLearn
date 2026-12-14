@@ -1,0 +1,17 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS enrolments</h3></div><div class="card-body">
+<form method="post" action="{{ path('pslms_enrolment_admin_manual') }}" class="form-inline mb-3">
+<input class="form-control mr-2" type="number" name="course_id" required placeholder="Course ID">
+<input class="form-control mr-2" type="number" name="customer_id" required placeholder="Customer ID">
+<button class="btn btn-primary" type="submit">Enrol manually</button></form>
+<form method="post" action="{{ path('pslms_enrolment_admin_reprocess_order') }}" class="form-inline mb-3">
+<input class="form-control mr-2" type="number" name="order_id" required placeholder="Order ID">
+<button class="btn btn-outline-primary" type="submit">Reprocess paid order</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Course</th><th>Customer</th><th>Method</th><th>Status</th><th>Ends</th><th></th></tr></thead><tbody>
+{% for e in enrolments %}<tr><td>{{ e.id }}</td><td>{{ e.courseId }}</td><td>{{ e.customerId }}</td><td>{{ e.method }}</td><td>{{ e.status }}</td><td>{{ e.endsAt ? e.endsAt|date('Y-m-d') : '-' }}</td>
+<td><form method="post" action="{{ path('pslms_enrolment_admin_suspend',{id:e.id}) }}" class="d-inline"><button class="btn btn-outline-warning btn-sm">Suspend</button></form>
+<form method="post" action="{{ path('pslms_enrolment_admin_cancel',{id:e.id}) }}" class="d-inline"><button class="btn btn-outline-danger btn-sm">Cancel</button></form></td></tr>
+{% else %}<tr><td colspan="7">No enrolment yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

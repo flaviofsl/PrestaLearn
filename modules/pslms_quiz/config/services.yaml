@@ -1,0 +1,19 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Quiz\Domain\Port\QuizRepositoryInterface:
+    class: Pslms\Quiz\Infrastructure\Doctrine\DoctrineQuizRepository
+  Pslms\Quiz\Domain\Port\AccessCheckerInterface:
+    class: Pslms\Quiz\Infrastructure\Doctrine\DoctrineAccessChecker
+  Pslms\Quiz\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Quiz\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Quiz\Domain\QuestionGrader: ~
+  Pslms\Quiz\Domain\QuizService:
+    public: true
+  Pslms\Quiz\Infrastructure\Doctrine\DoctrineQuizRepository: ~
+  Pslms\Quiz\Infrastructure\Doctrine\DoctrineAccessChecker: ~
+  Pslms\Quiz\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Quiz\Controller\Admin\QuizAdminController:
+    tags: ['controller.service_arguments']

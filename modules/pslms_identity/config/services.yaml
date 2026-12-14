@@ -1,0 +1,27 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Identity\Domain\Port\ProfileRepositoryInterface:
+    class: Pslms\Identity\Infrastructure\Doctrine\DoctrineProfileRepository
+  Pslms\Identity\Domain\Port\RoleRepositoryInterface:
+    class: Pslms\Identity\Infrastructure\Doctrine\DoctrineRoleRepository
+  Pslms\Identity\Domain\Port\ExternalIdentityRepositoryInterface:
+    class: Pslms\Identity\Infrastructure\Doctrine\DoctrineExternalIdentityRepository
+  Pslms\Identity\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Identity\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Identity\Domain\IdentityProfileService: ~
+  Pslms\Identity\Domain\ExternalIdentityLinker: ~
+  Pslms\Identity\Domain\CourseRoleVoter: ~
+  Pslms\Identity\Application\GrantRoleHandler: ~
+  Pslms\Identity\Application\RevokeRoleHandler: ~
+  Pslms\Identity\Infrastructure\Doctrine\DoctrineProfileRepository: ~
+  Pslms\Identity\Infrastructure\Doctrine\DoctrineRoleRepository: ~
+  Pslms\Identity\Infrastructure\Doctrine\DoctrineExternalIdentityRepository: ~
+  Pslms\Identity\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Identity\Infrastructure\PrestaShop\CurrentStudentResolver: ~
+  Pslms\Identity\Controller\Admin\ProfileAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Identity\Controller\Admin\RoleAdminController:
+    tags: ['controller.service_arguments']

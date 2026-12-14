@@ -1,0 +1,20 @@
+pslms_activities_admin_index:
+  path: /pslms/activities
+  controller: Pslms\Activities\Controller\Admin\ActivityAdminController::index
+  methods: [GET]
+pslms_activities_admin_create:
+  path: /pslms/activities
+  controller: Pslms\Activities\Controller\Admin\ActivityAdminController::create
+  methods: [POST]
+pslms_activities_admin_assign_submissions:
+  path: /pslms/activities/{id}/assign-submissions
+  controller: Pslms\Activities\Controller\Admin\ActivityAdminController::assignSubmissions
+  methods: [GET]
+pslms_activities_admin_assign_grade:
+  path: /pslms/activities/{id}/assign-submissions/{submissionId}/grade
+  controller: Pslms\Activities\Controller\Admin\ActivityAdminController::gradeAssign
+  methods: [POST]
+pslms_activities_admin_archive:
+  path: /pslms/activities/{id}/archive
+  controller: Pslms\Activities\Controller\Admin\ActivityAdminController::archive
+  methods: [POST]

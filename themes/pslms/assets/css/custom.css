@@ -1,0 +1,7 @@
+/* PSLMS child theme. Prefixo pslms- em toda classe propria. */
+.pslms-course-card{border:1px solid var(--bs-border-color,#dee2e6);border-radius:.75rem;padding:1rem;background:var(--bs-body-bg,#fff)}
+.pslms-course-card__title{font-weight:600;margin-bottom:.5rem}
+.pslms-course-card__meta{display:flex;flex-wrap:wrap;gap:.75rem;color:var(--bs-secondary-color,#6c757d);font-size:.925rem}
+.pslms-course-card__status{font-weight:600}
+.pslms-my-courses-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (max-width:767.98px){.pslms-course-card{padding:.875rem}}

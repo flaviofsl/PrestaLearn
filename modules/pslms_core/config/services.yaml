@@ -1,0 +1,25 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Pslms\Core\Domain\Clock\ClockInterface:
+    class: Pslms\Core\Infrastructure\Clock\SystemClock
+
+  Pslms\Core\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Core\Infrastructure\Doctrine\DoctrineAuditLogger
+
+  Pslms\Core\Domain\Port\DomainEventRecorderInterface:
+    class: Pslms\Core\Infrastructure\Doctrine\DoctrineDomainEventRecorder
+
+  Pslms\Core\Domain\Availability\AvailabilityEvaluator: ~
+  Pslms\Core\Domain\CustomField\CustomFieldValidator: ~
+  Pslms\Core\Domain\Text\TextFilterPipeline: ~
+  Pslms\Core\Domain\Permission\BasePermissionVoter: ~
+  Pslms\Core\Infrastructure\Clock\SystemClock: ~
+  Pslms\Core\Infrastructure\PrestaShop\ShopContextResolver: ~
+  Pslms\Core\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Core\Infrastructure\Doctrine\DoctrineDomainEventRecorder: ~
+  Pslms\Core\Controller\Admin\HealthController:
+    tags: ['controller.service_arguments']

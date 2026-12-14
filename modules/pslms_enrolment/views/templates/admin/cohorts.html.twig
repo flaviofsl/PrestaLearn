@@ -1,0 +1,13 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS cohorts</h3></div><div class="card-body">
+<form method="post" action="{{ path('pslms_enrolment_admin_cohorts_create') }}" class="form-inline mb-3">
+<input class="form-control mr-2" name="code" required placeholder="Code"><input class="form-control mr-2" name="title" required placeholder="Title">
+<button class="btn btn-primary">Create cohort</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Code</th><th>Title</th><th>Add member</th><th>Add course</th></tr></thead><tbody>
+{% for c in cohorts %}<tr><td>{{ c.id }}</td><td>{{ c.code }}</td><td>{{ c.title }}</td>
+<td><form method="post" action="{{ path('pslms_enrolment_admin_cohort_member',{id:c.id}) }}"><input type="number" name="customer_id" required placeholder="Customer ID"><button class="btn btn-sm btn-outline-primary">Add</button></form></td>
+<td><form method="post" action="{{ path('pslms_enrolment_admin_cohort_course',{id:c.id}) }}"><input type="number" name="course_id" required placeholder="Course ID"><input type="number" name="access_days" placeholder="Access days"><button class="btn btn-sm btn-outline-primary">Add</button></form></td></tr>
+{% else %}<tr><td colspan="5">No cohort yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

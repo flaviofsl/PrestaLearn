@@ -1,0 +1,35 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS gradebook</h3></div><div class="card-body">
+<form method="get" class="form-inline mb-3"><input class="form-control" type="number" name="course_id" value="{{ courseId }}" placeholder="Course ID"><button class="btn btn-primary">Load</button></form>
+<form method="post" action="{{ path('pslms_grade_admin_sync') }}" class="mb-3"><button class="btn btn-outline-primary">Sync assign and workshop grades</button></form>
+{% if courseId %}
+<p><a class="btn btn-outline-secondary" href="{{ path('pslms_grade_admin_export',{course_id:courseId}) }}">Export CSV</a></p>
+<h4>New category</h4>
+<form method="post" action="{{ path('pslms_grade_admin_category_create') }}" class="form-inline mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}"><input class="form-control" name="title" required placeholder="Title">
+<select class="form-control" name="aggregation"><option value="weighted_mean">Weighted mean</option><option value="mean">Mean</option><option value="sum">Sum</option></select>
+<input class="form-control" type="number" step="0.01" name="weight" value="1"><button class="btn btn-primary">Create category</button></form>
+<h4>New manual item</h4>
+<form method="post" action="{{ path('pslms_grade_admin_item_create') }}" class="form-inline mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<select class="form-control" name="category_id"><option value="0">No category</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select>
+<input class="form-control" name="title" required placeholder="Title"><input class="form-control" type="number" step="0.01" name="max_grade" value="100">
+<input class="form-control" type="number" step="0.01" name="weight" value="1"><button class="btn btn-primary">Create item</button></form>
+<h4>Items and manual grade</h4>
+<table class="table"><thead><tr><th>ID</th><th>Title</th><th>Source</th><th>Max</th><th>Weight</th><th>Visible</th><th>Manual grade</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.title }}</td><td>{{ item.sourceType }}</td><td>{{ item.maxGrade }}</td><td>{{ item.weight }}</td><td>{{ item.visible ? 'Yes' : 'No' }}</td>
+<td><form method="post" action="{{ path('pslms_grade_admin_grade_save',{id:item.id}) }}" class="form-inline">
+<input class="form-control" type="number" name="customer_id" required placeholder="Customer ID">
+<input class="form-control" type="number" step="0.01" name="grade" required placeholder="Grade">
+<input class="form-control" name="feedback" placeholder="Feedback"><button class="btn btn-sm btn-primary">Save</button></form></td></tr>
+{% else %}<tr><td colspan="7">No grade item yet. Sync activities or create a manual item.</td></tr>{% endfor %}
+</tbody></table>
+<h4>Grades</h4>
+<table class="table"><thead><tr><th>Item</th><th>Student</th><th>Grade</th><th>Feedback</th><th>Source</th><th>Overridden</th></tr></thead><tbody>
+{% for g in grades %}<tr><td>{{ g.itemId }}</td><td>{{ g.customerId }}</td><td>{{ g.grade }}</td><td>{{ g.feedback }}</td><td>{{ g.source }}</td><td>{{ g.overridden ? 'Yes' : 'No' }}</td></tr>
+{% else %}<tr><td colspan="6">No grade yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+</div></div>
+{% endblock %}

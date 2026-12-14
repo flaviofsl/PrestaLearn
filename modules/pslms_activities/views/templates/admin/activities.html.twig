@@ -1,0 +1,23 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS activities</h3></div><div class="card-body">
+<p>Content JSON examples: label {"text":"..."}, page {"content_html":"..."}, url {"url":"https://..."}, resource {"file_url":"https://...","file_name":"file.pdf"}, folder {"items":[{"title":"File","url":"https://..."}]}, book {"chapters":[{"title":"Chapter","content_html":"..."}]}, lesson {"pages":[{"title":"Page","content_html":"..."}]}, choice {"question":"...","options":["A","B"],"allow_change":false}, feedback {"questions":[{"label":"...","type":"scale","required":true}],"allow_multiple":false}, glossary {"intro":"...","allow_student_entries":true,"require_approval":true,"entries":[]}, forum {"intro":"..."}, assign {"intro":"...","allow_text":true,"allow_file_url":true,"max_grade":100,"due_at":"2026-12-31 23:59:00","late_policy":"reject","allow_resubmit":true}, workshop {"intro":"...","phase":"submission","max_grade":100}, wiki {"intro":"..."}, data {"fields":[{"name":"title","label":"Title","type":"text","required":true}],"require_approval":true}.</p>
+<form method="post" action="{{ path('pslms_activities_admin_create') }}">
+<div class="form-row">
+<input class="form-control col" type="number" name="course_id" required placeholder="Course ID">
+<input class="form-control col" type="number" name="section_id" value="0" placeholder="Section ID">
+<select class="form-control col" name="type">{% for type in types %}<option value="{{ type }}">{{ type }}</option>{% endfor %}</select>
+<input class="form-control col" name="title" required placeholder="Title">
+<input class="form-control col" type="number" name="position" value="0">
+<select class="form-control col" name="completion_mode"><option value="view">View</option><option value="manual">Manual</option><option value="none">None</option></select>
+</div>
+<textarea class="form-control mt-2" name="summary" placeholder="Summary"></textarea>
+<textarea class="form-control mt-2" name="content_json" rows="6" required>{}</textarea>
+<button class="btn btn-primary mt-2">Create activity</button>
+</form>
+<table class="table mt-4"><thead><tr><th>ID</th><th>Course</th><th>Section</th><th>Type</th><th>Title</th><th>Visible</th><th></th></tr></thead><tbody>
+{% for a in activities %}<tr><td>{{ a.id }}</td><td>{{ a.courseId }}</td><td>{{ a.sectionId }}</td><td>{{ a.type }}</td><td>{{ a.title }}</td><td>{{ a.visible ? 'Yes' : 'No' }}</td>
+<td>{% if a.type == 'assign' %}<a class="btn btn-sm btn-outline-primary" href="{{ path('pslms_activities_admin_assign_submissions',{id:a.id}) }}">Submissions</a>{% endif %}<form method="post" action="{{ path('pslms_activities_admin_archive',{id:a.id}) }}"><button class="btn btn-sm btn-outline-warning">Archive</button></form></td></tr>
+{% else %}<tr><td colspan="7">No activity yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

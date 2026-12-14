@@ -1,0 +1,4 @@
+pslms_core_admin_health:
+  path: /pslms/core/health
+  controller: Pslms\Core\Controller\Admin\HealthController::index
+  methods: [GET]

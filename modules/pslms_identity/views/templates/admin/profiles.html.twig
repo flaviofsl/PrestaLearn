@@ -1,0 +1,18 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header"><h3 class="card-header-title">PSLMS learning profiles</h3></div>
+    <div class="card-body">
+      <table class="table">
+        <thead><tr><th>Customer</th><th>Display name</th><th>Timezone</th><th>Locale</th></tr></thead>
+        <tbody>
+        {% for profile in profiles %}
+          <tr><td>{{ profile.customerId }}</td><td>{{ profile.displayName }}</td><td>{{ profile.timezone }}</td><td>{{ profile.locale }}</td></tr>
+        {% else %}
+          <tr><td colspan="4">No learning profile yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

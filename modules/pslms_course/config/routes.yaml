@@ -1,0 +1,32 @@
+pslms_course_admin_index:
+  path: /pslms/courses
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::index
+  methods: [GET]
+pslms_course_admin_create:
+  path: /pslms/courses
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::create
+  methods: [POST]
+pslms_course_admin_update:
+  path: /pslms/courses/{id}
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::update
+  methods: [POST]
+pslms_course_admin_archive:
+  path: /pslms/courses/{id}/archive
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::archive
+  methods: [POST]
+pslms_course_admin_link_product:
+  path: /pslms/courses/{id}/products
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::linkProduct
+  methods: [POST]
+pslms_course_admin_unlink_product:
+  path: /pslms/courses/{id}/products/unlink
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::unlinkProduct
+  methods: [POST]
+pslms_course_admin_create_section:
+  path: /pslms/courses/{id}/sections
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::createSection
+  methods: [POST]
+pslms_course_admin_create_category:
+  path: /pslms/course-categories
+  controller: Pslms\Course\Controller\Admin\CourseAdminController::createCategory
+  methods: [POST]

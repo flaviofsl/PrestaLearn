@@ -1,0 +1,24 @@
+pslms_quiz_admin_index:
+  path: /pslms/quizzes
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::index
+  methods: [GET]
+pslms_quiz_admin_category_create:
+  path: /pslms/qbank-categories
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::createCategory
+  methods: [POST]
+pslms_quiz_admin_question_create:
+  path: /pslms/qbank-questions
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::createQuestion
+  methods: [POST]
+pslms_quiz_admin_create:
+  path: /pslms/quizzes
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::createQuiz
+  methods: [POST]
+pslms_quiz_admin_add_question:
+  path: /pslms/quizzes/{id}/questions
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::addQuestion
+  methods: [POST]
+pslms_quiz_admin_essay_grade:
+  path: /pslms/quiz-attempts/{id}/essay-grade
+  controller: Pslms\Quiz\Controller\Admin\QuizAdminController::gradeEssay
+  methods: [POST]

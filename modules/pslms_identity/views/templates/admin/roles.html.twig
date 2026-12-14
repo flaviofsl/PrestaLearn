@@ -1,0 +1,35 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header"><h3 class="card-header-title">PSLMS course roles</h3></div>
+    <div class="card-body">
+      <form method="post" action="{{ path('pslms_identity_admin_roles_grant') }}" class="form-inline mb-3">
+        <input class="form-control mr-2" type="number" name="customer_id" required placeholder="Customer ID">
+        <select class="form-control mr-2" name="role" required>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="manager">Manager</option>
+        </select>
+        <input class="form-control mr-2" type="number" name="course_id" value="0" min="0" title="0 means global role">
+        <button class="btn btn-primary" type="submit">Grant role</button>
+      </form>
+      <table class="table">
+        <thead><tr><th>Customer</th><th>Role</th><th>Course</th><th></th></tr></thead>
+        <tbody>
+        {% for role in roles %}
+          <tr>
+            <td>{{ role.customerId }}</td><td>{{ role.role }}</td><td>{{ role.courseId == 0 ? 'Global' : role.courseId }}</td>
+            <td>
+              <form method="post" action="{{ path('pslms_identity_admin_roles_revoke', {id: role.id}) }}">
+                <button class="btn btn-outline-danger btn-sm" type="submit">Revoke</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4">No role assignment yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

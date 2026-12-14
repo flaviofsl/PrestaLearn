@@ -1,0 +1,40 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Enrolment\Domain\Port\EnrolmentRepositoryInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineEnrolmentRepository
+  Pslms\Enrolment\Domain\Port\CohortRepositoryInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineCohortRepository
+  Pslms\Enrolment\Domain\Port\CourseCatalogInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineCourseCatalog
+  Pslms\Enrolment\Domain\Port\OrderReaderInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineOrderReader
+  Pslms\Enrolment\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Enrolment\Domain\Port\EventRecorderInterface:
+    class: Pslms\Enrolment\Infrastructure\Doctrine\DoctrineEventRecorder
+  Pslms\Enrolment\Domain\EnrolmentService:
+    public: true
+  Pslms\Enrolment\Application\EnrolFromOrderHandler:
+    public: true
+  Pslms\Enrolment\Application\ManualEnrolHandler: ~
+  Pslms\Enrolment\Application\SelfEnrolHandler: ~
+  Pslms\Enrolment\Application\CohortEnrolHandler: ~
+  Pslms\Enrolment\Application\MetaEnrolHandler: ~
+  Pslms\Enrolment\Application\SuspendEnrolmentHandler: ~
+  Pslms\Enrolment\Application\CancelEnrolmentHandler: ~
+  Pslms\Enrolment\Application\ExpireEnrolmentsHandler: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineEnrolmentRepository: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineCohortRepository: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineCourseCatalog: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineOrderReader: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Enrolment\Infrastructure\Doctrine\DoctrineEventRecorder: ~
+  Pslms\Enrolment\Controller\Admin\EnrolmentAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Enrolment\Controller\Admin\CohortAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Enrolment\Command\ExpireEnrolmentsCommand:
+    tags: ['console.command']

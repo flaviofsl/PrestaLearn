@@ -1,0 +1,26 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Grade\Domain\Port\GradeRepositoryInterface:
+    class: Pslms\Grade\Infrastructure\Doctrine\DoctrineGradeRepository
+  Pslms\Grade\Domain\Port\ActivityGradeSourceInterface:
+    class: Pslms\Grade\Infrastructure\Doctrine\DoctrineActivityGradeSource
+  Pslms\Grade\Domain\Port\AccessCheckerInterface:
+    class: Pslms\Grade\Infrastructure\Doctrine\DoctrineAccessChecker
+  Pslms\Grade\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Grade\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Grade\Domain\AggregationCalculator: ~
+  Pslms\Grade\Domain\GradebookService:
+    public: true
+  Pslms\Grade\Domain\GradeSyncService:
+    public: true
+  Pslms\Grade\Infrastructure\Doctrine\DoctrineGradeRepository: ~
+  Pslms\Grade\Infrastructure\Doctrine\DoctrineActivityGradeSource: ~
+  Pslms\Grade\Infrastructure\Doctrine\DoctrineAccessChecker: ~
+  Pslms\Grade\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Grade\Controller\Admin\GradeAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Grade\Command\SyncGradesCommand:
+    tags: ['console.command']

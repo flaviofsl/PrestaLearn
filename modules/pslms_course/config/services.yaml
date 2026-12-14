@@ -1,0 +1,24 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Course\Domain\Port\CourseRepositoryInterface:
+    class: Pslms\Course\Infrastructure\Doctrine\DoctrineCourseRepository
+  Pslms\Course\Domain\Port\ProductReaderInterface:
+    class: Pslms\Course\Infrastructure\Doctrine\DoctrineProductReader
+  Pslms\Course\Domain\Port\EnrolmentCheckerInterface:
+    class: Pslms\Course\Infrastructure\Doctrine\DoctrineEnrolmentChecker
+  Pslms\Course\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Course\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Course\Domain\CourseService:
+    public: true
+  Pslms\Course\Application\CreateCourseHandler: ~
+  Pslms\Course\Application\UpdateCourseHandler: ~
+  Pslms\Course\Application\LinkCourseToProductHandler: ~
+  Pslms\Course\Infrastructure\Doctrine\DoctrineCourseRepository: ~
+  Pslms\Course\Infrastructure\Doctrine\DoctrineProductReader: ~
+  Pslms\Course\Infrastructure\Doctrine\DoctrineEnrolmentChecker: ~
+  Pslms\Course\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Course\Controller\Admin\CourseAdminController:
+    tags: ['controller.service_arguments']
