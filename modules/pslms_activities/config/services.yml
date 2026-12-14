@@ -38,3 +38,5 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Activities\Domain\ActivityDepthService:
     public: true
+  Pslms\Activities\Domain\Lti13Service:
+    public: true

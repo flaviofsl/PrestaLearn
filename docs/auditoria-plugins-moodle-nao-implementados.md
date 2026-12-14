@@ -60,8 +60,8 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
 | `search` | 2 | Parcial | Busca admin e busca do aluno em curso matriculado, atividade e mídia | Fórum/glossário indexados, tela do aluno e motor dedicado |
 | `antivirus` | 1 | Parcial | Status, bloqueio e scanner ClamAV por socket configurável | Servidor ClamAV do cliente e fila de scan |
-| `contenttype` | 1 | Parcial | H5P como atividade e pacote | Content bank H5P completo, edição e reuso |
-| `h5plib` | 1 | Parcial | Embed e pacote com captura xAPI | Runtime H5P completo v128 dentro da loja |
+| `contenttype` | 1 | Parcial | H5P como atividade, pacote e content bank com busca, versão e metadados | Editor H5P visual |
+| `h5plib` | 1 | Parcial | Embed, pacote, xAPI e metadados h5p.json | Runtime H5P completo v128 dentro da loja |
 | `aiplacement` | 2 | Implementado | Assistente de curso e editor no `pslms_ai` | IA dentro de cada tela de edição |
 | `aiprovider` | 7 | Parcial | OpenAI, DeepSeek, Ollama e gateway compatível | Adaptador nativo Anthropic, Gemini e Bedrock |
 | `fileconverter` | 2 | Parcial | Conversão por webhook de serviço | Unoconv local e Google Drive nativo |

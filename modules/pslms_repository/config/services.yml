@@ -26,3 +26,5 @@ services:
   Pslms\Repository\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Repository\Controller\Admin\RepositoryAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Repository\Domain\ContentBankService:
+    public: true
