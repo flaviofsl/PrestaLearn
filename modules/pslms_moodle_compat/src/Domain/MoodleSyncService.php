@@ -251,4 +251,129 @@ final class MoodleSyncService {
         else { $this->connection->insert('mdl_question_attempt_steps',$this->onlyColumns('mdl_question_attempt_steps',$step)); }
         return $id;
     }
+
+    public function syncChoiceResponse(int $shopId,int $activityId,int $customerId): int {
+        $r=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_choice_response` WHERE id_shop=:s AND activity_id=:a AND customer_id=:c",
+            ['s'=>$shopId,'a'=>$activityId,'c'=>$customerId]);
+        if (!$r) { throw new \DomainException('Choice response not found.'); }
+        $this->syncActivity($activityId);
+        $choiceId=(int)($this->connection->fetchOne('SELECT id FROM mdl_choice WHERE idnumber=:i',['i'=>(string)$activityId]) ?: 0);
+        $userId=$this->syncUser($customerId); $now=time();
+        $optionId=$this->connection->fetchOne('SELECT id FROM mdl_choice_options WHERE choiceid=:c ORDER BY id LIMIT 1 OFFSET '.(int)$r['option_index'],['c'=>$choiceId]);
+        if (!$optionId) {
+            $this->connection->insert('mdl_choice_options',$this->onlyColumns('mdl_choice_options',[
+                'choiceid'=>$choiceId,'text'=>'Option '.((int)$r['option_index']+1),'maxanswers'=>0,'timemodified'=>$now,
+            ]));
+            $optionId=(int)$this->connection->lastInsertId();
+        }
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_choice_answers WHERE choiceid=:c AND userid=:u',['c'=>$choiceId,'u'=>$userId]);
+        $data=['choiceid'=>$choiceId,'optionid'=>(int)$optionId,'userid'=>$userId,'timemodified'=>$now];
+        if ($existing) { $this->connection->update('mdl_choice_answers',$this->onlyColumns('mdl_choice_answers',$data),['id'=>(int)$existing]); return (int)$existing; }
+        $this->connection->insert('mdl_choice_answers',$this->onlyColumns('mdl_choice_answers',$data));
+        return (int)$this->connection->lastInsertId();
+    }
+    public function syncFeedbackResponse(int $pslmsResponseId): int {
+        $r=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_feedback_response` WHERE id_pslms_feedback_response=:id",['id'=>$pslmsResponseId]);
+        if (!$r) { throw new \DomainException('Feedback response not found.'); }
+        $this->syncActivity((int)$r['activity_id']);
+        $feedbackId=(int)($this->connection->fetchOne('SELECT id FROM mdl_feedback WHERE idnumber=:i',['i'=>(string)$r['activity_id']]) ?: 0);
+        $userId=$this->syncUser((int)$r['customer_id']); $now=time();
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_feedback_completed WHERE feedback=:f AND userid=:u',['f'=>$feedbackId,'u'=>$userId]);
+        $data=['feedback'=>$feedbackId,'userid'=>$userId,'timemodified'=>$now,'anonymous_response'=>0,'courseid'=>$this->syncCourse((int)$r['course_id'])];
+        if ($existing) { $completedId=(int)$existing; $this->connection->update('mdl_feedback_completed',$this->onlyColumns('mdl_feedback_completed',$data),['id'=>$completedId]); }
+        else { $this->connection->insert('mdl_feedback_completed',$this->onlyColumns('mdl_feedback_completed',$data)); $completedId=(int)$this->connection->lastInsertId(); }
+        $itemId=$this->connection->fetchOne('SELECT id FROM mdl_feedback_item WHERE feedback=:f ORDER BY id LIMIT 1',['f'=>$feedbackId]);
+        if (!$itemId) {
+            $this->connection->insert('mdl_feedback_item',$this->onlyColumns('mdl_feedback_item',[
+                'feedback'=>$feedbackId,'template'=>0,'name'=>'Response','label'=>'','typ'=>'textarea','hasvalue'=>1,'position'=>1,'required'=>0,
+            ]));
+            $itemId=(int)$this->connection->lastInsertId();
+        }
+        $valueExisting=$this->connection->fetchOne('SELECT id FROM mdl_feedback_value WHERE completed=:c AND item=:i',['c'=>$completedId,'i'=>(int)$itemId]);
+        $value=['course_id'=>$this->syncCourse((int)$r['course_id']),'completed'=>$completedId,'item'=>(int)$itemId,'value'=>(string)$r['answers_json']];
+        if ($valueExisting) { $this->connection->update('mdl_feedback_value',$this->onlyColumns('mdl_feedback_value',$value),['id'=>(int)$valueExisting]); }
+        else { $this->connection->insert('mdl_feedback_value',$this->onlyColumns('mdl_feedback_value',$value)); }
+        return $completedId;
+    }
+    public function syncGlossaryEntry(int $pslmsEntryId): int {
+        $e=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_glossary_entry` WHERE id_pslms_glossary_entry=:id",['id'=>$pslmsEntryId]);
+        if (!$e) { throw new \DomainException('Glossary entry not found.'); }
+        $this->syncActivity((int)$e['activity_id']);
+        $glossaryId=(int)($this->connection->fetchOne('SELECT id FROM mdl_glossary WHERE idnumber=:i',['i'=>(string)$e['activity_id']]) ?: 0);
+        $userId=$e['customer_id']?$this->syncUser((int)$e['customer_id']):0; $now=time();
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_glossary_entries WHERE glossaryid=:g AND concept=:c',['g'=>$glossaryId,'c'=>(string)$e['term']]);
+        $data=['glossaryid'=>$glossaryId,'userid'=>$userId,'concept'=>(string)$e['term'],'definition'=>(string)$e['definition'],
+            'definitionformat'=>1,'definitiontrust'=>0,'attachment'=>'','timecreated'=>$now,'timemodified'=>$now,
+            'teacherentry'=>0,'sourceglossaryid'=>0,'usedynalink'=>1,'casesensitive'=>0,'fullmatch'=>1,'approved'=>(int)$e['approved']];
+        if ($existing) { $this->connection->update('mdl_glossary_entries',$this->onlyColumns('mdl_glossary_entries',$data),['id'=>(int)$existing]); return (int)$existing; }
+        $this->connection->insert('mdl_glossary_entries',$this->onlyColumns('mdl_glossary_entries',$data));
+        return (int)$this->connection->lastInsertId();
+    }
+    public function syncWikiPage(int $pslmsPageId): int {
+        $page=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_wiki_page` WHERE id_pslms_wiki_page=:id",['id'=>$pslmsPageId]);
+        if (!$page) { throw new \DomainException('Wiki page not found.'); }
+        $this->syncActivity((int)$page['activity_id']);
+        $wikiId=(int)($this->connection->fetchOne('SELECT id FROM mdl_wiki WHERE idnumber=:i',['i'=>(string)$page['activity_id']]) ?: 0);
+        $now=time();
+        $subwikiId=$this->connection->fetchOne('SELECT id FROM mdl_wiki_subwikis WHERE wikiid=:w',['w'=>$wikiId]);
+        if (!$subwikiId) {
+            $this->connection->insert('mdl_wiki_subwikis',$this->onlyColumns('mdl_wiki_subwikis',['wikiid'=>$wikiId,'groupid'=>0,'userid'=>0]));
+            $subwikiId=(int)$this->connection->lastInsertId();
+        }
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_wiki_pages WHERE subwikiid=:s AND title=:t',['s'=>(int)$subwikiId,'t'=>(string)$page['title']]);
+        $data=['subwikiid'=>(int)$subwikiId,'title'=>(string)$page['title'],'cachedcontent'=>(string)$page['content'],
+            'timecreated'=>$now,'timemodified'=>$now,'timerendered'=>$now,'userid'=>0,'pageviews'=>0,'readonly'=>0];
+        if ($existing) { $pageId=(int)$existing; $this->connection->update('mdl_wiki_pages',$this->onlyColumns('mdl_wiki_pages',$data),['id'=>$pageId]); }
+        else { $this->connection->insert('mdl_wiki_pages',$this->onlyColumns('mdl_wiki_pages',$data)); $pageId=(int)$this->connection->lastInsertId(); }
+        $versionExisting=$this->connection->fetchOne('SELECT id FROM mdl_wiki_versions WHERE pageid=:p AND version=:v',['p'=>$pageId,'v'=>(int)$page['version']]);
+        $version=['pageid'=>$pageId,'content'=>(string)$page['content'],'contentformat'=>1,'version'=>(int)$page['version'],'timecreated'=>$now,'userid'=>0];
+        if ($versionExisting) { $this->connection->update('mdl_wiki_versions',$this->onlyColumns('mdl_wiki_versions',$version),['id'=>(int)$versionExisting]); }
+        else { $this->connection->insert('mdl_wiki_versions',$this->onlyColumns('mdl_wiki_versions',$version)); }
+        return $pageId;
+    }
+    public function syncDataEntry(int $pslmsEntryId): int {
+        $e=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_data_entry` WHERE id_pslms_data_entry=:id",['id'=>$pslmsEntryId]);
+        if (!$e) { throw new \DomainException('Data entry not found.'); }
+        $this->syncActivity((int)$e['activity_id']);
+        $dataId=(int)($this->connection->fetchOne('SELECT id FROM mdl_data WHERE idnumber=:i',['i'=>(string)$e['activity_id']]) ?: 0);
+        $userId=$this->syncUser((int)$e['customer_id']); $now=time();
+        $fieldId=$this->connection->fetchOne('SELECT id FROM mdl_data_fields WHERE dataid=:d ORDER BY id LIMIT 1',['d'=>$dataId]);
+        if (!$fieldId) {
+            $this->connection->insert('mdl_data_fields',$this->onlyColumns('mdl_data_fields',[
+                'dataid'=>$dataId,'type'=>'textarea','name'=>'values','description'=>'','required'=>0,'param1'=>'','param2'=>'','param3'=>'','param4'=>'','param5'=>'',
+            ]));
+            $fieldId=(int)$this->connection->lastInsertId();
+        }
+        $recordExisting=$this->connection->fetchOne('SELECT id FROM mdl_data_records WHERE dataid=:d AND userid=:u',['d'=>$dataId,'u'=>$userId]);
+        $record=['dataid'=>$dataId,'userid'=>$userId,'groupid'=>0,'timecreated'=>$now,'timemodified'=>$now,'approved'=>(int)$e['approved']];
+        if ($recordExisting) { $recordId=(int)$recordExisting; $this->connection->update('mdl_data_records',$this->onlyColumns('mdl_data_records',$record),['id'=>$recordId]); }
+        else { $this->connection->insert('mdl_data_records',$this->onlyColumns('mdl_data_records',$record)); $recordId=(int)$this->connection->lastInsertId(); }
+        $contentExisting=$this->connection->fetchOne('SELECT id FROM mdl_data_content WHERE recordid=:r AND fieldid=:f',['r'=>$recordId,'f'=>(int)$fieldId]);
+        $content=['recordid'=>$recordId,'fieldid'=>(int)$fieldId,'content'=>(string)$e['values_json']];
+        if ($contentExisting) { $this->connection->update('mdl_data_content',$this->onlyColumns('mdl_data_content',$content),['id'=>(int)$contentExisting]); }
+        else { $this->connection->insert('mdl_data_content',$this->onlyColumns('mdl_data_content',$content)); }
+        return $recordId;
+    }
+    public function syncWorkshopSubmission(int $pslmsSubmissionId): int {
+        $s=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_workshop_submission` WHERE id_pslms_workshop_submission=:id",['id'=>$pslmsSubmissionId]);
+        if (!$s) { throw new \DomainException('Workshop submission not found.'); }
+        $this->syncActivity((int)$s['activity_id']);
+        $workshopId=(int)($this->connection->fetchOne('SELECT id FROM mdl_workshop WHERE idnumber=:i',['i'=>(string)$s['activity_id']]) ?: 0);
+        $userId=$this->syncUser((int)$s['customer_id']); $now=time();
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_workshop_submissions WHERE workshopid=:w AND authorid=:u',['w'=>$workshopId,'u'=>$userId]);
+        $data=['workshopid'=>$workshopId,'authorid'=>$userId,'timecreated'=>$now,'timemodified'=>$now,'title'=>(string)$s['title'],
+            'content'=>(string)($s['content']??''),'contentformat'=>1,'contenttrust'=>0,'attachment'=>'','example'=>0,'published'=>0,'grade'=>null,'gradeover'=>null,'feedbackauthor'=>'','feedbackauthorformat'=>0,'feedbackreviewer'=>0,'late'=>0];
+        if ($existing) { $submissionId=(int)$existing; $this->connection->update('mdl_workshop_submissions',$this->onlyColumns('mdl_workshop_submissions',$data),['id'=>$submissionId]); }
+        else { $this->connection->insert('mdl_workshop_submissions',$this->onlyColumns('mdl_workshop_submissions',$data)); $submissionId=(int)$this->connection->lastInsertId(); }
+        foreach ($this->connection->fetchAllAssociative("SELECT * FROM `{$this->prefix}pslms_workshop_assessment` WHERE submission_id=:s",['s'=>$pslmsSubmissionId]) as $assessment) {
+            $reviewerId=$this->syncUser((int)$assessment['reviewer_id']);
+            $assessmentExisting=$this->connection->fetchOne('SELECT id FROM mdl_workshop_assessments WHERE submissionid=:s AND reviewerid=:r',
+                ['s'=>$submissionId,'r'=>$reviewerId]);
+            $row=['submissionid'=>$submissionId,'reviewerid'=>$reviewerId,'weight'=>1,'timecreated'=>$now,'timemodified'=>$now,
+                'grade'=>(float)$assessment['grade'],'gradinggrade'=>null,'feedbackauthor'=>(string)($assessment['feedback']??''),'feedbackauthorformat'=>1];
+            if ($assessmentExisting) { $this->connection->update('mdl_workshop_assessments',$this->onlyColumns('mdl_workshop_assessments',$row),['id'=>(int)$assessmentExisting]); }
+            else { $this->connection->insert('mdl_workshop_assessments',$this->onlyColumns('mdl_workshop_assessments',$row)); }
+        }
+        return $submissionId;
+    }
 }
