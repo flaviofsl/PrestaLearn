@@ -7,7 +7,7 @@ final class Enrolment {
     public const STATUS_SUSPENDED='suspended';
     public const STATUS_EXPIRED='expired';
     public const STATUS_CANCELLED='cancelled';
-    public const METHODS=['order','manual','cohort','meta','self'];
+    public const METHODS=['order','manual','cohort','meta','self','category','database','flatfile','guest','imsenterprise','ldap','lti'];
     public function __construct(
         public readonly int $shopId,
         public readonly int $courseId,

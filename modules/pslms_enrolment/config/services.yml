@@ -38,3 +38,5 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Enrolment\Command\ExpireEnrolmentsCommand:
     tags: ['console.command']
+  Pslms\Enrolment\Domain\ExternalEnrolmentService:
+    public: true

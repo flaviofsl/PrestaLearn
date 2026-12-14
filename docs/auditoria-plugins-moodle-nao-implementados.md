@@ -32,7 +32,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 |---|---:|---|---|---|
 | `mod` | 23 | Implementado | 21 tipos em `pslms_activities`, quiz e qbank em `pslms_quiz` | Profundidade por atividade, ver seção própria |
 | `format` | 4 | Implementado | topics, weeks, singleactivity e social reservado em `pslms_course` | Social completo, renderização fina por formato |
-| `enrol` | 13 | Parcial | order, manual, self, cohort e meta | category, database, flatfile, guest, imsenterprise, ldap, lti; fee e paypal substituídos pela loja |
+| `enrol` | 13 | Parcial | order, manual, self, cohort, meta, category, database, flatfile, guest, imsenterprise, ldap e lti | Tela de configuração por método; fee e paypal substituídos pela loja |
 | `auth` | 10 | Parcial | Cliente PrestaShop, OAuth2/OIDC por ambiente, LDAP/Shibboleth por proxy confiável e vínculo sem e-mail sozinho | Tela de login externo e provedor real do cliente; db, nologin, none e webservice descartados |
 | `availability` | 6 | Parcial | Regra e avaliador no core | Ligação completa com conclusão, nota, grupo, agrupamento e perfil em toda tela |
 | `customfield` | 6 | Parcial | Definição e validação checkbox, date, number, select, text e textarea | UI completa de gestão e exibição por entidade |
@@ -42,7 +42,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `qbank` | 19 | Parcial | Categoria, questão reutilizável, import/export, tag, comentário, histórico, uso, estatística e ação em massa | UI completa do banco e campo customizado |
 | `qformat` | 7 | Parcial | Import/export GIFT, Moodle XML e Aiken | blackboard_six, missingword, multianswer e xhtml legados |
 | `gradereport` | 7 | Parcial | Boletim do aluno, admin, sincronização e CSV | Grader completo, history, outcomes, overview, singleview e summary |
-| `gradeexport` | 4 | Parcial | CSV | ods, txt, xls e xml |
+| `gradeexport` | 4 | Parcial | CSV, TXT, XML e XLS/ODS como tabela compatível | Arquivo binário ODS/XLSX nativo |
 | `gradeimport` | 3 | Implementado | Importação CSV, XML e direct por serviço | UI de upload em lote |
 | `gradepenalty` | 1 | Implementado | Penalidade por dia com teto e carência | Ligação automática em toda correção |
 | `gradingform` | 2 | Implementado | Rubrica e guia com UI de correção, histórico e nota no gradebook | Correção em lote por rubrica |
@@ -59,7 +59,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `tool` | 40 | Parcial | Admin, privacidade com exportação/anonimização, backup de curso JSON, lixeira por arquivamento e importação em massa de matrícula | Política, MFA, restauração completa, upload de curso/usuário e demais ferramentas |
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
 | `search` | 2 | Parcial | Busca admin e busca do aluno em curso matriculado, atividade e mídia | Fórum/glossário indexados, tela do aluno e motor dedicado |
-| `antivirus` | 1 | Parcial | Status de scan e bloqueio de infectado | Scanner ClamAV ou provedor ligado de verdade |
+| `antivirus` | 1 | Parcial | Status, bloqueio e scanner ClamAV por socket configurável | Servidor ClamAV do cliente e fila de scan |
 | `contenttype` | 1 | Parcial | H5P como atividade e pacote | Content bank H5P completo, edição e reuso |
 | `h5plib` | 1 | Parcial | Embed e pacote com captura xAPI | Runtime H5P completo v128 dentro da loja |
 | `aiplacement` | 2 | Implementado | Assistente de curso e editor no `pslms_ai` | IA dentro de cada tela de edição |
