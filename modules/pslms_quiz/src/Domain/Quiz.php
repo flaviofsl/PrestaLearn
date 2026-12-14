@@ -12,4 +12,11 @@ final class Quiz {
         if (!in_array($gradeMethod,['highest','latest','average'],true)) { throw new \InvalidArgumentException('Invalid grade method.'); }
         if ($passPercent<0||$passPercent>100||$timeLimitMinutes<0||$maxAttempts<0) { throw new \InvalidArgumentException('Invalid quiz limits.'); }
     }
+    public string $behaviour='deferredfeedback';
+    public function setBehaviour(string $behaviour): void {
+        if (!in_array($behaviour,['adaptive','adaptivenopenalty','deferredcbm','deferredfeedback','immediatecbm','immediatefeedback','informationitem','interactive','interactivecountback','manualgraded'],true)) {
+            throw new \InvalidArgumentException('Invalid question behaviour.');
+        }
+        $this->behaviour=$behaviour;
+    }
 }

@@ -38,8 +38,8 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `customfield` | 6 | Parcial | Definição e validação checkbox, date, number, select, text e textarea | UI completa de gestão e exibição por entidade |
 | `profilefield` | 6 | Parcial | Perfil de aprendizagem próprio | Campos configuráveis checkbox, datetime, menu, social, text e textarea no perfil |
 | `qtype` | 18 | Parcial | 17 tipos com correção, incluindo calculated, drag/drop, gapselect, multianswer, ordering e randomsamatch | UI visual de arrastar, missingtype como marcador e profundidade por tipo |
-| `qbehaviour` | 11 | Parcial | Correção ao enviar, essay manual, retomada e limite de tempo | Adaptive, CBM, immediate feedback, interactive e penalidades |
-| `qbank` | 19 | Parcial | Categoria, questão reutilizável e montagem de quiz | Import/export, estatística, histórico, tag, comentário, uso e ações em massa |
+| `qbehaviour` | 11 | Parcial | Adaptive, CBM, immediate/deferred feedback, interactive, information e manual como regra de nota | Fluxo interativo questão por questão na tela |
+| `qbank` | 19 | Parcial | Categoria, questão reutilizável, import/export, tag, comentário, histórico, uso, estatística e ação em massa | UI completa do banco e campo customizado |
 | `qformat` | 7 | Parcial | Import/export GIFT, Moodle XML e Aiken | blackboard_six, missingword, multianswer e xhtml legados |
 | `gradereport` | 7 | Parcial | Boletim do aluno, admin, sincronização e CSV | Grader completo, history, outcomes, overview, singleview e summary |
 | `gradeexport` | 4 | Parcial | CSV | ods, txt, xls e xml |

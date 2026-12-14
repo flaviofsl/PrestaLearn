@@ -11,6 +11,9 @@ services:
     class: Pslms\Quiz\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Quiz\Domain\QuestionGrader: ~
   Pslms\Quiz\Domain\QuestionFormatService: ~
+  Pslms\Quiz\Domain\BehaviourCalculator: ~
+  Pslms\Quiz\Domain\QuestionBankService:
+    public: true
   Pslms\Quiz\Domain\QuizService:
     public: true
   Pslms\Quiz\Infrastructure\Doctrine\DoctrineQuizRepository: ~

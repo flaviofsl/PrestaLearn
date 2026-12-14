@@ -34,7 +34,9 @@ final class QuizService {
         foreach ($this->repository->quizQuestions($quiz->shopId,$quiz->id) as $row) {
             $question=$row['question']; $mark=$row['mark']; $maxGrade+=$mark;
             $answerData=$answersByQuestionId[$question->id??0]??[];
-            $awarded=$this->grader->grade($question,is_array($answerData)?$answerData:[],$mark);
+            $rawAwarded=$this->grader->grade($question,is_array($answerData)?$answerData:[],$mark);
+            $behaviour=(new BehaviourCalculator())->apply($quiz->behaviour,$rawAwarded,$mark,is_array($answerData)?$answerData:[]);
+            $awarded=$rawAwarded===null?null:$behaviour['mark'];
             if ($awarded===null) {
                 $pendingManual=true;
                 $this->repository->saveAnswer(new Answer($quiz->shopId,$attempt->id,$question->id??0,is_array($answerData)?$answerData:[],0.0,false,$late?'Late submission.':''));
