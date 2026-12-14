@@ -20,3 +20,9 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Certificate\Command\RecalculateCompletionCommand:
     tags: ['console.command']
+  Pslms\Certificate\Grid\CertificateGridDefinitionFactory: ~
+  Pslms\Certificate\Grid\CertificateQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Certificate\Form\CertificateFormType:
+    tags: ['form.type']

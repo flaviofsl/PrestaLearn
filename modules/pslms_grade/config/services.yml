@@ -37,3 +37,9 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Grade\Command\SyncGradesCommand:
     tags: ['console.command']
+  Pslms\Grade\Grid\GradeItemGridDefinitionFactory: ~
+  Pslms\Grade\Grid\GradeItemQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Grade\Form\GradeItemFormType:
+    tags: ['form.type']

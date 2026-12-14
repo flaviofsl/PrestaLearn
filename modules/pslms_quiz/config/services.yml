@@ -21,3 +21,9 @@ services:
   Pslms\Quiz\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Quiz\Controller\Admin\QuizAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Quiz\Grid\QuizGridDefinitionFactory: ~
+  Pslms\Quiz\Grid\QuizQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Quiz\Form\QuizFormType:
+    tags: ['form.type']

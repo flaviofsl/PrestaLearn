@@ -40,3 +40,9 @@ services:
     public: true
   Pslms\Activities\Domain\Lti13Service:
     public: true
+  Pslms\Activities\Grid\ActivityGridDefinitionFactory: ~
+  Pslms\Activities\Grid\ActivityQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Activities\Form\ActivityFormType:
+    tags: ['form.type']

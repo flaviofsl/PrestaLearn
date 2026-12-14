@@ -31,3 +31,9 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Communication\Command\DispatchNotificationsCommand:
     tags: ['console.command']
+  Pslms\Communication\Grid\NotificationGridDefinitionFactory: ~
+  Pslms\Communication\Grid\NotificationQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Communication\Form\NotificationFormType:
+    tags: ['form.type']

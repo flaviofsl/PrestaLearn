@@ -40,3 +40,9 @@ services:
     tags: ['console.command']
   Pslms\Enrolment\Domain\ExternalEnrolmentService:
     public: true
+  Pslms\Enrolment\Grid\EnrolmentGridDefinitionFactory: ~
+  Pslms\Enrolment\Grid\EnrolmentQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Enrolment\Form\EnrolmentFormType:
+    tags: ['form.type']

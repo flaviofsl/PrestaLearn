@@ -27,3 +27,9 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Identity\Controller\Admin\RoleAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Identity\Grid\IdentityProfileGridDefinitionFactory: ~
+  Pslms\Identity\Grid\IdentityProfileQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Identity\Form\IdentityProfileFormType:
+    tags: ['form.type']

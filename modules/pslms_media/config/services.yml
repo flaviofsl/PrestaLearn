@@ -17,3 +17,9 @@ services:
   Pslms\Media\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Media\Controller\Admin\MediaAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Media\Grid\MediaItemGridDefinitionFactory: ~
+  Pslms\Media\Grid\MediaItemQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Media\Form\MediaItemFormType:
+    tags: ['form.type']

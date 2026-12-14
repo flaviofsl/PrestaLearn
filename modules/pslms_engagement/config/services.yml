@@ -8,3 +8,9 @@ services:
   Pslms\Engagement\Infrastructure\Doctrine\DoctrineEngagementRepository: ~
   Pslms\Engagement\Controller\Admin\EngagementAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Engagement\Grid\BadgeGridDefinitionFactory: ~
+  Pslms\Engagement\Grid\BadgeQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Engagement\Form\BadgeFormType:
+    tags: ['form.type']

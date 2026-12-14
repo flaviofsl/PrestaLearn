@@ -32,3 +32,9 @@ services:
     tags: ['console.command']
   Pslms\Api\Controller\Admin\ApiTokenAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Api\Grid\ApiTokenGridDefinitionFactory: ~
+  Pslms\Api\Grid\ApiTokenQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Api\Form\ApiTokenFormType:
+    tags: ['form.type']
