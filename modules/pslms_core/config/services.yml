@@ -30,3 +30,5 @@ services:
   Pslms\Core\Domain\CustomField\CustomFieldValidator: ~
   Pslms\Core\Domain\CustomField\CustomFieldService:
     public: true
+  Pslms\Core\Controller\Admin\CoreToolsAdminController:
+    tags: ['controller.service_arguments']

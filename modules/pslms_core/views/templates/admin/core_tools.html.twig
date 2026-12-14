@@ -1,0 +1,14 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<h1>{{ 'Availability and custom fields'|trans({}, 'Modules.Pslmscore.Admin') }}</h1>
+<p>{{ 'Availability rule types'|trans({}, 'Modules.Pslmscore.Admin') }}: {{ availability_types|join(', ') }}</p>
+<form method="post" action="{{ path('pslms_core_admin_field_create') }}">
+  <input name="entity_type" value="{{ entity_type }}">
+  <input name="code" required placeholder="code">
+  <select name="type"><option>text</option><option>textarea</option><option>number</option><option>date</option><option>checkbox</option><option>select</option></select>
+  <input name="label" required placeholder="label">
+  <label><input type="checkbox" name="required" value="1"> {{ 'Required'|trans({}, 'Modules.Pslmscore.Admin') }}</label>
+  <button type="submit">{{ 'Create field'|trans({}, 'Modules.Pslmscore.Admin') }}</button>
+</form>
+<ul>{% for field in definitions %}<li>{{ field.code }} — {{ field.label }} ({{ field.type }})</li>{% else %}<li>{{ 'No fields.'|trans({}, 'Modules.Pslmscore.Admin') }}</li>{% endfor %}</ul>
+{% endblock %}

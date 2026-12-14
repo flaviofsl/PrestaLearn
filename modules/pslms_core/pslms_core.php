@@ -39,13 +39,18 @@ class Pslms_Core extends Module
 
     public function install(): bool
     {
-        return parent::install() && (new CoreInstaller($this->get('doctrine.dbal.default_connection')))->install();
+        return parent::install() && $this->registerHook('moduleRoutes') && (new CoreInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
 
     public function uninstall(): bool
     {
         // Nao apaga tabela com dado na desinstalacao. Remocao definitiva e operacao manual auditada.
         return parent::uninstall();
+    }
+
+    public function hookModuleRoutes(): array
+    {
+        return ['pslms_core_search'=>['controller'=>'search','rule'=>'meus-cursos/busca','keywords'=>[],'params'=>['fc'=>'module','module'=>'pslms_core']]];
     }
 
     public function isUsingNewTranslationSystem(): bool

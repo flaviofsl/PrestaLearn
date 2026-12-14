@@ -2,3 +2,11 @@ pslms_core_admin_health:
   path: /pslms/core/health
   controller: Pslms\Core\Controller\Admin\HealthController::index
   methods: [GET]
+pslms_core_admin_tools:
+  path: /pslms/core/tools
+  controller: Pslms\Core\Controller\Admin\CoreToolsAdminController::index
+  methods: [GET]
+pslms_core_admin_field_create:
+  path: /pslms/core/tools/fields
+  controller: Pslms\Core\Controller\Admin\CoreToolsAdminController::createField
+  methods: [POST]
