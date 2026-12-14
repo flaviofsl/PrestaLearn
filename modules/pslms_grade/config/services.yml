@@ -17,6 +17,8 @@ services:
   Pslms\Grade\Domain\RubricGradingService:
     public: true
   Pslms\Grade\Domain\AggregationCalculator: ~
+  Pslms\Grade\Domain\GradebookReportService:
+    public: true
   Pslms\Grade\Domain\GradeExportService: ~
   Pslms\Grade\Domain\GradeImportService:
     public: true

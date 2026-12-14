@@ -41,7 +41,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `qbehaviour` | 11 | Parcial | Adaptive, CBM, immediate/deferred feedback, interactive, information e manual como regra de nota | Fluxo interativo questão por questão na tela |
 | `qbank` | 19 | Parcial | Categoria, questão reutilizável, import/export, tag, comentário, histórico, uso, estatística e ação em massa | UI completa do banco e campo customizado |
 | `qformat` | 7 | Parcial | Import/export GIFT, Moodle XML e Aiken | blackboard_six, missingword, multianswer e xhtml legados |
-| `gradereport` | 7 | Parcial | Boletim do aluno, admin, sincronização e CSV | Grader completo, history, outcomes, overview, singleview e summary |
+| `gradereport` | 7 | Parcial | Boletim, grader, overview, singleview, summary, history, outcomes e escala | UI completa do grader e fórmula livre |
 | `gradeexport` | 4 | Parcial | CSV, TXT, XML e XLS/ODS como tabela compatível | Arquivo binário ODS/XLSX nativo |
 | `gradeimport` | 3 | Implementado | Importação CSV, XML e direct por serviço | UI de upload em lote |
 | `gradepenalty` | 1 | Implementado | Penalidade por dia com teto e carência | Ligação automática em toda correção |
