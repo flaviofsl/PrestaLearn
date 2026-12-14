@@ -28,6 +28,6 @@ final class WidgetService {
     }
     private function safe(string $sql,array $params): array {
         try { return $this->connection->fetchAllAssociative($sql,$params); }
-        catch (\Throwable) { return []; }
+        catch (\Doctrine\DBAL\Exception) { return []; }
     }
 }

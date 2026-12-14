@@ -1,7 +1,10 @@
 <?php
 declare(strict_types=1);
 namespace Pslms\Engagement\Infrastructure\Install;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DbalException;
 final class EngagementInstaller {
+    public function __construct(private readonly Connection $connection) {}
     public static function install(): bool {
         $p=_DB_PREFIX_; $e=_MYSQL_ENGINE_;
         $queries=[
@@ -14,7 +17,7 @@ final class EngagementInstaller {
             "CREATE TABLE IF NOT EXISTS `{$p}pslms_competency_rating` (`id_pslms_competency_rating` INT UNSIGNED AUTO_INCREMENT, `id_shop` INT UNSIGNED NOT NULL, `competency_id` INT UNSIGNED NOT NULL, `customer_id` INT UNSIGNED NOT NULL, `rating` VARCHAR(32) NOT NULL, `evidence` TEXT NULL, `actor_id` INT UNSIGNED NULL, `created_at` DATETIME NOT NULL, `updated_at` DATETIME NOT NULL, PRIMARY KEY (`id_pslms_competency_rating`), UNIQUE KEY `uniq_shop_competency_customer` (`id_shop`,`competency_id`,`customer_id`)) ENGINE={$e} DEFAULT CHARSET=utf8mb4",
         ];
         foreach ($queries as $query) {
-            if (!\Db::getInstance()->execute($query)) { return false; }
+            try { $this->connection->executeStatement($query); } catch (DbalException) { return false; }
         }
         return true;
     }

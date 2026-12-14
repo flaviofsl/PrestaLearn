@@ -25,7 +25,7 @@ class Pslms_Api extends Module
             $this->_errors[]=$this->trans('Install and enable pslms_core first.',[],'Modules.Pslmsapi.Admin');
             return false;
         }
-        return parent::install() && (new ApiInstaller())->install();
+        return parent::install() && (new ApiInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool { return parent::uninstall(); }
     public function isUsingNewTranslationSystem(): bool { return true; }

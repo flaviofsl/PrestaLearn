@@ -80,7 +80,7 @@ final class DoctrineAdminRepository implements AdminRepositoryInterface {
         return (int)$this->connection->fetchOne("SELECT COUNT(*) FROM "._DB_PREFIX_."{$table} WHERE id_shop=? AND {$where}",[$shopId]);
     }
     private function rows(string $sql,array $params): array {
-        try { return $this->connection->fetchAllAssociative($sql,$params); } catch (\Throwable) { return []; }
+        try { return $this->connection->fetchAllAssociative($sql,$params); } catch (\Doctrine\DBAL\Exception) { return []; }
     }
     private function shopRows(string $table,int $shopId,string $sqlTemplate,array $params): array {
         if (!$this->tableExists($table)) { return []; }

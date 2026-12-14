@@ -35,7 +35,7 @@ class Pslms_Enrolment extends Module
         return parent::install()
             && $this->registerHook('actionValidateOrder')
             && $this->registerHook('moduleRoutes')
-            && (new EnrolmentInstaller())->install();
+            && (new EnrolmentInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool { return parent::uninstall(); }
     public function hookModuleRoutes(): array

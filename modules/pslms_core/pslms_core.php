@@ -39,7 +39,7 @@ class Pslms_Core extends Module
 
     public function install(): bool
     {
-        return parent::install() && (new CoreInstaller())->install();
+        return parent::install() && (new CoreInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
 
     public function uninstall(): bool

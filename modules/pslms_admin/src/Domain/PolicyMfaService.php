@@ -75,7 +75,7 @@ final class PolicyMfaService {
     }
     private function safe(string $sql,array $params): array {
         try { return $this->connection->fetchAllAssociative($sql,$params); }
-        catch (\Throwable) { return []; }
+        catch (\Doctrine\DBAL\Exception) { return []; }
     }
     private function base32Decode(string $secret): string {
         $alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';

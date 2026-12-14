@@ -1,10 +1,13 @@
 <?php
 declare(strict_types=1);
 namespace Pslms\Identity\Infrastructure\Install;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DbalException;
 final class IdentityInstaller {
+    public function __construct(private readonly Connection $connection) {}
     public function install(): bool {
         foreach ($this->statements() as $sql) {
-            if (!\Db::getInstance()->execute($sql)) { return false; }
+            try { $this->connection->executeStatement($sql); } catch (DbalException) { return false; }
         }
         return true;
     }

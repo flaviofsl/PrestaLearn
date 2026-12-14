@@ -32,7 +32,7 @@ class Pslms_Course extends Module
         return parent::install()
             && $this->registerHook('displayProductAdditionalInfo')
             && $this->registerHook('moduleRoutes')
-            && (new CourseInstaller())->install();
+            && (new CourseInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool { return parent::uninstall(); }
     public function hookModuleRoutes(): array

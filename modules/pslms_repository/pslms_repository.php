@@ -27,7 +27,7 @@ class Pslms_Repository extends Module
                 return false;
             }
         }
-        return parent::install() && $this->registerHook('moduleRoutes') && (new RepositoryInstaller())->install();
+        return parent::install() && $this->registerHook('moduleRoutes') && (new RepositoryInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool { return parent::uninstall(); }
     public function hookModuleRoutes(): array

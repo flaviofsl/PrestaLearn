@@ -137,11 +137,11 @@ final class AdminToolsService {
     }
     private function safeFetch(string $sql,array $params): array {
         try { return $this->connection->fetchAllAssociative($sql,$params); }
-        catch (\Throwable) { return []; }
+        catch (\Doctrine\DBAL\Exception) { return []; }
     }
     private function safeExecute(string $sql,array $params): int {
         try { return $this->connection->executeStatement($sql,$params); }
-        catch (\Throwable) { return 0; }
+        catch (\Doctrine\DBAL\Exception) { return 0; }
     }
     private function audit(int $shopId,string $action,?int $entityId,array $metadata): void {
         $this->safeExecute(

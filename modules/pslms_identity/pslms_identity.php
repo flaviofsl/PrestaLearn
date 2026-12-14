@@ -31,7 +31,7 @@ class Pslms_Identity extends Module
         }
         return parent::install()
             && $this->registerHook('moduleRoutes')
-            && (new IdentityInstaller())->install();
+            && (new IdentityInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool
     {

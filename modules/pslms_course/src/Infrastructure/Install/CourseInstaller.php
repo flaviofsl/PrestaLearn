@@ -1,9 +1,12 @@
 <?php
 declare(strict_types=1);
 namespace Pslms\Course\Infrastructure\Install;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DbalException;
 final class CourseInstaller {
+    public function __construct(private readonly Connection $connection) {}
     public function install(): bool {
-        foreach ($this->statements() as $sql) { if (!\Db::getInstance()->execute($sql)) { return false; } }
+        foreach ($this->statements() as $sql) { try { $this->connection->executeStatement($sql); } catch (DbalException) { return false; } }
         return true;
     }
     /** @return string[] */

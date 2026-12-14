@@ -147,7 +147,7 @@ final class DoctrineApiRepository implements ApiRepositoryInterface {
         return (int)$this->connection->fetchOne("SELECT COUNT(*) FROM "._DB_PREFIX_."{$table} WHERE id_shop=? AND {$where}",[$shopId]);
     }
     private function rows(string $sql,array $params): array {
-        try { return $this->connection->fetchAllAssociative($sql,$params); } catch (\Throwable) { return []; }
+        try { return $this->connection->fetchAllAssociative($sql,$params); } catch (\Doctrine\DBAL\Exception) { return []; }
     }
     private function tableExists(string $table): bool { return $this->connection->fetchOne("SHOW TABLES LIKE '"._DB_PREFIX_.$table."'")!==false; }
     private function hydrateToken(array $r): ApiToken {

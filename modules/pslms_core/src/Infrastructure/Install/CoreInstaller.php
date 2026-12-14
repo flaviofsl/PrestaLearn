@@ -1,11 +1,14 @@
 <?php
 declare(strict_types=1);
 namespace Pslms\Core\Infrastructure\Install;
+use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Exception as DbalException;
 /** Instalacao e borda PrestaShop. Dominio nao usa Db nem ObjectModel. */
 final class CoreInstaller {
+    public function __construct(private readonly Connection $connection) {}
     public function install(): bool {
         foreach ($this->statements() as $sql) {
-            if (!\Db::getInstance()->execute($sql)) { return false; }
+            try { $this->connection->executeStatement($sql); } catch (DbalException) { return false; }
         }
         return true;
     }

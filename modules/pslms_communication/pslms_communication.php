@@ -27,7 +27,7 @@ class Pslms_Communication extends Module
                 return false;
             }
         }
-        return parent::install() && $this->registerHook('moduleRoutes') && (new CommunicationInstaller())->install();
+        return parent::install() && $this->registerHook('moduleRoutes') && (new CommunicationInstaller($this->get('doctrine.dbal.default_connection')))->install();
     }
     public function uninstall(): bool { return parent::uninstall(); }
     public function hookModuleRoutes(): array
