@@ -34,9 +34,9 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `format` | 4 | Implementado | topics, weeks, singleactivity e social reservado em `pslms_course` | Social completo, renderização fina por formato |
 | `enrol` | 13 | Parcial | order, manual, self, cohort, meta, category, database, flatfile, guest, imsenterprise, ldap e lti | Tela de configuração por método; fee e paypal substituídos pela loja |
 | `auth` | 10 | Parcial | Cliente PrestaShop, OAuth2/OIDC por ambiente, LDAP/Shibboleth por proxy confiável e vínculo sem e-mail sozinho | Tela de login externo e provedor real do cliente; db, nologin, none e webservice descartados |
-| `availability` | 6 | Parcial | Regra e avaliador no core | Ligação completa com conclusão, nota, grupo, agrupamento e perfil em toda tela |
-| `customfield` | 6 | Parcial | Definição e validação checkbox, date, number, select, text e textarea | UI completa de gestão e exibição por entidade |
-| `profilefield` | 6 | Parcial | Perfil de aprendizagem próprio | Campos configuráveis checkbox, datetime, menu, social, text e textarea no perfil |
+| `availability` | 6 | Parcial | Data, perfil, conclusão, nota, grupo e agrupamento no avaliador | Ligação em toda tela de atividade e curso |
+| `customfield` | 6 | Parcial | Definição, validação, valor e leitura por entidade | UI completa de gestão e exibição |
+| `profilefield` | 6 | Parcial | Campo de perfil configurável sobre custom field | UI do perfil e datetime/social fino |
 | `qtype` | 18 | Parcial | 17 tipos com correção, incluindo calculated, drag/drop, gapselect, multianswer, ordering e randomsamatch | UI visual de arrastar, missingtype como marcador e profundidade por tipo |
 | `qbehaviour` | 11 | Parcial | Adaptive, CBM, immediate/deferred feedback, interactive, information e manual como regra de nota | Fluxo interativo questão por questão na tela |
 | `qbank` | 19 | Parcial | Categoria, questão reutilizável, import/export, tag, comentário, histórico, uso, estatística e ação em massa | UI completa do banco e campo customizado |

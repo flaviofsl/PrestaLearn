@@ -6,6 +6,8 @@ final class AvailabilityRule {
     public const TYPE_PROFILE = 'profile';
     public const TYPE_COMPLETION = 'completion';
     public const TYPE_GRADE = 'grade';
+    public const TYPE_GROUP = 'group';
+    public const TYPE_GROUPING = 'grouping';
     /** @param array<string,mixed> $payload */
     public function __construct(
         public readonly string $type,
