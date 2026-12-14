@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-communication",
+  "description": "PSLMS communication for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Communication\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Communication\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

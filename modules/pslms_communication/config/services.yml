@@ -1,0 +1,28 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Communication\Domain\Port\CommunicationRepositoryInterface:
+    class: Pslms\Communication\Infrastructure\Doctrine\DoctrineCommunicationRepository
+  Pslms\Communication\Domain\Port\EmailSenderInterface:
+    class: Pslms\Communication\Infrastructure\PrestaShop\PrestaShopMailSender
+  Pslms\Communication\Domain\Port\WhatsAppSenderInterface:
+    class: Pslms\Communication\Infrastructure\Http\WebhookWhatsAppSender
+  Pslms\Communication\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Communication\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Communication\Domain\TemplateRenderer: ~
+  Pslms\Communication\Domain\CommunicationService:
+    public: true
+  Pslms\Communication\Domain\NotificationDispatcher:
+    public: true
+  Pslms\Communication\Infrastructure\Doctrine\DoctrineCommunicationRepository: ~
+  Pslms\Communication\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Communication\Infrastructure\Doctrine\OutboxConsumer: ~
+  Pslms\Communication\Infrastructure\Doctrine\DeadlineReminderScanner: ~
+  Pslms\Communication\Infrastructure\PrestaShop\PrestaShopMailSender: ~
+  Pslms\Communication\Infrastructure\Http\WebhookWhatsAppSender: ~
+  Pslms\Communication\Controller\Admin\CommunicationAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Communication\Command\DispatchNotificationsCommand:
+    tags: ['console.command']

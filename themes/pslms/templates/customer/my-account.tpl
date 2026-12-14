@@ -5,4 +5,5 @@
     <i class="account-menu__icon material-icons" aria-hidden="true">&#xE80C;</i>
     {l s='My courses' d='Modules.Pslms.Theme'}
   </a>
+  <a class="list-group-item" href="{$urls.base_url}meus-cursos/mensagens">{l s='Messages' d='Shop.Theme.Customeraccount'}</a>
 {/block}

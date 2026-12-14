@@ -1,0 +1,16 @@
+pslms_communication_admin_index:
+  path: /pslms/communication
+  controller: Pslms\Communication\Controller\Admin\CommunicationAdminController::index
+  methods: [GET]
+pslms_communication_admin_template:
+  path: /pslms/communication/templates
+  controller: Pslms\Communication\Controller\Admin\CommunicationAdminController::saveTemplate
+  methods: [POST]
+pslms_communication_admin_send:
+  path: /pslms/communication/send
+  controller: Pslms\Communication\Controller\Admin\CommunicationAdminController::sendManual
+  methods: [POST]
+pslms_communication_admin_dispatch:
+  path: /pslms/communication/dispatch
+  controller: Pslms\Communication\Controller\Admin\CommunicationAdminController::dispatch
+  methods: [POST]

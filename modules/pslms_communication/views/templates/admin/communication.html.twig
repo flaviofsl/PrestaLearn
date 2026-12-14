@@ -1,0 +1,30 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS communication</h3></div><div class="card-body">
+<form method="post" action="{{ path('pslms_communication_admin_dispatch') }}" class="mb-3"><button class="btn btn-outline-primary">Consume outbox, scan deadlines and dispatch</button></form>
+<h4>Template</h4>
+<p>Variables use double braces, for example customer_name, course_title, grade, percent, activity_title and due_at. Events: StudentEnrolled, GradePosted, QuizGraded, AssignDeadlineSoon, ForumReply, ManualMessage.</p>
+<form method="post" action="{{ path('pslms_communication_admin_template') }}" class="mb-3">
+<div class="form-row"><input class="form-control col" name="event_name" required placeholder="Event">
+<select class="form-control col" name="channel"><option>email</option><option>internal</option><option>whatsapp</option></select>
+<input class="form-control col" name="subject" placeholder="Subject"><label class="col"><input type="checkbox" name="essential" value="1"> Essential</label></div>
+<textarea class="form-control mt-2" name="body" required placeholder="Body"></textarea>
+<button class="btn btn-primary mt-2">Save template</button></form>
+<h4>Manual message</h4>
+<form method="post" action="{{ path('pslms_communication_admin_send') }}" class="mb-3">
+<div class="form-row"><input class="form-control col" type="number" name="customer_id" required placeholder="Customer ID">
+<input class="form-control col" name="channels" value="email,internal"></div>
+<textarea class="form-control mt-2" name="body" required placeholder="Message"></textarea>
+<button class="btn btn-primary mt-2">Queue message</button></form>
+<h4>Templates</h4>
+<table class="table"><thead><tr><th>Event</th><th>Channel</th><th>Subject</th><th>Essential</th></tr></thead><tbody>
+{% for t in templates %}<tr><td>{{ t.eventName }}</td><td>{{ t.channel }}</td><td>{{ t.subject }}</td><td>{{ t.essential ? 'Yes' : 'No' }}</td></tr>
+{% else %}<tr><td colspan="4">No custom template. Defaults are used.</td></tr>{% endfor %}
+</tbody></table>
+<h4>Recent notifications</h4>
+<table class="table"><thead><tr><th>ID</th><th>Student</th><th>Event</th><th>Channel</th><th>Status</th><th>Attempts</th></tr></thead><tbody>
+{% for n in notifications %}<tr><td>{{ n.id }}</td><td>{{ n.customerId }}</td><td>{{ n.eventName }}</td><td>{{ n.channel }}</td><td>{{ n.status }}</td><td>{{ n.attempts }}</td></tr>
+{% else %}<tr><td colspan="6">No notification yet.</td></tr>{% endfor %}
+</tbody></table>
+</div></div>
+{% endblock %}
