@@ -1,0 +1,28 @@
+pslms_certificate_admin_index:
+  path: /pslms/certificates
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::index
+  methods: [GET]
+pslms_certificate_admin_rule:
+  path: /pslms/certificates/rules
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::saveRule
+  methods: [POST]
+pslms_certificate_admin_template:
+  path: /pslms/certificates/templates
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::saveTemplate
+  methods: [POST]
+pslms_certificate_admin_recalculate:
+  path: /pslms/certificates/recalculate
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::recalculate
+  methods: [POST]
+pslms_certificate_admin_issue:
+  path: /pslms/certificates/issue
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::issue
+  methods: [POST]
+pslms_certificate_admin_revoke:
+  path: /pslms/certificates/{id}/revoke
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::revoke
+  methods: [POST]
+pslms_certificate_admin_reissue:
+  path: /pslms/certificates/{id}/reissue
+  controller: Pslms\Certificate\Controller\Admin\CertificateAdminController::reissue
+  methods: [POST]

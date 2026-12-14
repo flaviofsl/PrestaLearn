@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-certificate",
+  "description": "PSLMS course completion and certificates for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Certificate\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Certificate\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

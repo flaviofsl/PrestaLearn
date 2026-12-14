@@ -1,0 +1,22 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Certificate\Domain\Port\CertificateRepositoryInterface:
+    class: Pslms\Certificate\Infrastructure\Doctrine\DoctrineCertificateRepository
+  Pslms\Certificate\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Certificate\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Certificate\Domain\Port\EventRecorderInterface:
+    class: Pslms\Certificate\Infrastructure\Doctrine\DoctrineEventRecorder
+  Pslms\Certificate\Domain\CompletionEvaluator: ~
+  Pslms\Certificate\Domain\CertificatePdfGenerator: ~
+  Pslms\Certificate\Domain\CertificateService:
+    public: true
+  Pslms\Certificate\Infrastructure\Doctrine\DoctrineCertificateRepository: ~
+  Pslms\Certificate\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Certificate\Infrastructure\Doctrine\DoctrineEventRecorder: ~
+  Pslms\Certificate\Controller\Admin\CertificateAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Certificate\Command\RecalculateCompletionCommand:
+    tags: ['console.command']

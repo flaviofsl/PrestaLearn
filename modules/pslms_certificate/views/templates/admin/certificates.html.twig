@@ -1,0 +1,43 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS certificates</h3></div><div class="card-body">
+<form method="get" class="form-inline mb-3"><input class="form-control" type="number" name="course_id" value="{{ courseId }}" placeholder="Course ID"><button class="btn btn-primary">Load</button></form>
+{% if courseId and rule %}
+<h4>Completion rule</h4>
+<form method="post" action="{{ path('pslms_certificate_admin_rule') }}" class="mb-3"><input type="hidden" name="course_id" value="{{ courseId }}">
+<div class="form-row"><input class="form-control col" type="number" step="0.01" name="activity_percent" value="{{ rule.activityPercent }}">
+<input class="form-control col" type="number" step="0.01" name="min_grade_percent" value="{{ rule.minGradePercent }}" placeholder="Min grade percent">
+<input class="form-control col" type="number" name="min_days" value="{{ rule.minDays }}">
+<label class="col"><input type="checkbox" name="manual_approval" value="1" {% if rule.manualApproval %}checked{% endif %}> Manual approval</label>
+<label class="col"><input type="checkbox" name="student_can_complete" value="1" {% if rule.studentCanComplete %}checked{% endif %}> Student can complete</label>
+<label class="col"><input type="checkbox" name="auto_issue" value="1" {% if rule.autoIssue %}checked{% endif %}> Auto issue</label></div>
+<div class="form-row mt-2"><input class="form-control col" name="required_activity_ids" value="{{ rule.requiredActivityIds|join(',') }}" placeholder="Required activity IDs">
+<input class="form-control col" name="required_quiz_ids" value="{{ rule.requiredQuizIds|join(',') }}" placeholder="Required quiz IDs">
+<input class="form-control col" name="required_media_ids" value="{{ rule.requiredMediaIds|join(',') }}" placeholder="Required media IDs"></div>
+<button class="btn btn-primary mt-2">Save rule</button></form>
+<h4>Recalculate and issue</h4>
+<form method="post" action="{{ path('pslms_certificate_admin_recalculate') }}" class="form-inline mb-3"><input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" type="number" name="customer_id" placeholder="Customer ID optional">
+<label class="ml-2"><input type="checkbox" name="manual_approved" value="1"> Manual approved</label>
+<button class="btn btn-outline-primary ml-2">Recalculate</button></form>
+<form method="post" action="{{ path('pslms_certificate_admin_issue') }}" class="form-inline mb-3"><input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" type="number" name="customer_id" required placeholder="Customer ID">
+<button class="btn btn-outline-primary ml-2">Issue certificate</button></form>
+<h4>Template</h4>
+<form method="post" action="{{ path('pslms_certificate_admin_template') }}" class="mb-3"><input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" name="name" required placeholder="Template name">
+<textarea class="form-control mt-2" name="html" required placeholder="HTML template stored for future rich PDF rendering"></textarea>
+<button class="btn btn-primary mt-2">Save template</button></form>
+{% endif %}
+<h4>Completions</h4>
+<table class="table"><thead><tr><th>ID</th><th>Course</th><th>Student</th><th>Activity</th><th>Grade</th><th>Completed</th></tr></thead><tbody>
+{% for c in completions %}<tr><td>{{ c.id_pslms_course_completion }}</td><td>{{ c.course_id }}</td><td>{{ c.customer_id }}</td><td>{{ c.activity_percent }}%</td><td>{{ c.grade_percent }}</td><td>{{ c.completed_at }}</td></tr>
+{% else %}<tr><td colspan="6">No completion yet.</td></tr>{% endfor %}</tbody></table>
+<h4>Certificates</h4>
+<table class="table"><thead><tr><th>Code</th><th>Student</th><th>Course</th><th>Status</th><th>Issued</th><th></th></tr></thead><tbody>
+{% for cert in certificates %}<tr><td>{{ cert.publicCode }}</td><td>{{ cert.studentName }}</td><td>{{ cert.courseTitle }}</td><td>{{ cert.status }}</td><td>{{ cert.issuedAt }}</td>
+<td>{% if cert.status == 'issued' %}<form method="post" action="{{ path('pslms_certificate_admin_revoke',{id:cert.id}) }}" class="form-inline"><input class="form-control" name="reason" required placeholder="Reason"><button class="btn btn-sm btn-danger">Revoke</button></form>
+<form method="post" action="{{ path('pslms_certificate_admin_reissue',{id:cert.id}) }}"><button class="btn btn-sm btn-outline-primary">Reissue</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No certificate yet.</td></tr>{% endfor %}</tbody></table>
+</div></div>
+{% endblock %}

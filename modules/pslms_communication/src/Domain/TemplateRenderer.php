@@ -17,6 +17,8 @@ final class TemplateRenderer {
             'QuizGraded'=>['Quiz corrigido','Ola {{customer_name}}, seu quiz {{quiz_title}} foi corrigido com {{percent}}%.',false],
             'AssignDeadlineSoon'=>['Prazo de entrega proximo','Ola {{customer_name}}, a entrega {{activity_title}} vence em {{due_at}}.',false],
             'ForumReply'=>['Nova resposta no forum','Ola {{customer_name}}, houve uma nova resposta no forum {{activity_title}}.',false],
+            'CourseCompleted'=>['Curso concluido','Ola {{customer_name}}, voce concluiu o curso {{course_title}}. Parabens!',true],
+            'CertificateIssued'=>['Certificado emitido','Ola {{customer_name}}, seu certificado do curso {{course_title}} foi emitido. Codigo {{code}}.',true],
             'ManualMessage'=>['Mensagem do curso','{{body}}',false],
         ];
         if (!isset($defaults[$eventName])) { return null; }
