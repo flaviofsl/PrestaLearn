@@ -40,7 +40,7 @@ final class ActivityTypeRegistry {
         match($type){
             'label'=>$this->requireText($content,'text'),
             'page'=>$this->requireText($content,'content_html'),
-            'resource'=>$this->requireUrl($content,'file_url'),
+            'resource'=>$this->requireUrlOrFileId($content,'file_url'),
             'url'=>$this->requireUrl($content,'url'),
             'folder'=>$this->requireItems($content,'items'),
             'book'=>$this->requireItems($content,'chapters'),
@@ -55,8 +55,8 @@ final class ActivityTypeRegistry {
             'wiki'=>$this->requireWiki($content),
             'data'=>$this->requireData($content),
             'scorm'=>$this->requireScorm($content),
-            'imscp'=>$this->requireUrl($content,'launch_url'),
-            'h5pactivity'=>$this->requireUrl($content,'embed_url'),
+            'imscp'=>$this->requireUrlOrPackageId($content,'launch_url'),
+            'h5pactivity'=>$this->requireUrlOrPackageId($content,'embed_url'),
             'lti'=>$this->requireLti($content),
             'bigbluebuttonbn'=>$this->requireBigBlueButton($content),
             default=>throw new \InvalidArgumentException('Unsupported activity type.'),
@@ -108,7 +108,7 @@ final class ActivityTypeRegistry {
         }
     }
     private function requireScorm(array $content): void {
-        $this->requireUrl($content,'launch_url');
+        $this->requireUrlOrPackageId($content,'launch_url');
         if (isset($content['version']) && !in_array((string)$content['version'],['1.2','2004'],true)) { throw new \InvalidArgumentException('SCORM version must be 1.2 or 2004.'); }
     }
     private function requireLti(array $content): void {
@@ -121,6 +121,14 @@ final class ActivityTypeRegistry {
         $this->requireText($content,'shared_secret');
         $this->requireText($content,'meeting_id');
     }
+    private function requireUrlOrFileId(array $content,string $key): void {
+        if (!empty($content['file_id'])) { return; }
+        $this->requireUrl($content,$key);
+    }
+    private function requireUrlOrPackageId(array $content,string $key): void {
+        if (!empty($content['package_id'])) { return; }
+        $this->requireUrl($content,$key);
+    }
     private function requireText(array $content,string $key): void {
         if (!isset($content[$key])||trim((string)$content[$key])==='') { throw new \InvalidArgumentException('Activity content requires '.$key.'.'); }
     }
@@ -132,7 +140,7 @@ final class ActivityTypeRegistry {
         if (!isset($content[$key])||!is_array($content[$key])||$content[$key]===[]) { throw new \InvalidArgumentException('Activity content requires non-empty '.$key.'.'); }
         foreach ($content[$key] as $item) {
             if (!is_array($item)||trim((string)($item['title']??''))==='') { throw new \InvalidArgumentException('Each '.$key.' item requires a title.'); }
-            if ($key==='items' && !preg_match('#^https?://#i',(string)($item['url']??''))) { throw new \InvalidArgumentException('Each folder item requires a valid url.'); }
+            if ($key==='items' && empty($item['file_id']) && !preg_match('#^https?://#i',(string)($item['url']??''))) { throw new \InvalidArgumentException('Each folder item requires a valid url or file_id.'); }
             if (($key==='chapters'||$key==='pages') && trim((string)($item['content_html']??''))==='') { throw new \InvalidArgumentException('Each '.$key.' item requires content_html.'); }
         }
     }

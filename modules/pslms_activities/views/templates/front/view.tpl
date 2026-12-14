@@ -7,9 +7,10 @@
 {elseif $pslmsActivity->type == 'url'}
   <p><a href="{$pslmsActivity->content.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{$pslmsActivity->content.url|escape:'html':'UTF-8'}</a></p>
 {elseif $pslmsActivity->type == 'resource'}
-  <p><a href="{$pslmsActivity->content.file_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{$pslmsActivity->content.file_name|default:$pslmsActivity->title|escape:'html':'UTF-8'}</a></p>
+  {if $pslmsActivity->content.file_id}<p><a href="{$urls.base_url}meus-cursos/arquivo/{$pslmsActivity->content.file_id}">{$pslmsActivity->content.file_name|default:$pslmsActivity->title|escape:'html':'UTF-8'}</a></p>
+  {else}<p><a href="{$pslmsActivity->content.file_url|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{$pslmsActivity->content.file_name|default:$pslmsActivity->title|escape:'html':'UTF-8'}</a></p>{/if}
 {elseif $pslmsActivity->type == 'folder'}
-  <ul>{foreach from=$pslmsActivity->content.items item=item}<li><a href="{$item.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{$item.title|escape:'html':'UTF-8'}</a></li>{/foreach}</ul>
+  <ul>{foreach from=$pslmsActivity->content.items item=item}<li>{if $item.file_id}<a href="{$urls.base_url}meus-cursos/arquivo/{$item.file_id}">{$item.title|escape:'html':'UTF-8'}</a>{else}<a href="{$item.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{$item.title|escape:'html':'UTF-8'}</a>{/if}</li>{/foreach}</ul>
 {elseif $pslmsActivity->type == 'book'}
   {foreach from=$pslmsActivity->content.chapters item=chapter}<section><h3>{$chapter.title|escape:'html':'UTF-8'}</h3><div>{$chapter.content_html nofilter}</div></section>{/foreach}
 {elseif $pslmsActivity->type == 'lesson'}
@@ -61,9 +62,9 @@
   {if $pslmsActivity->content.due_at}<p>Due: {$pslmsActivity->content.due_at|escape:'html':'UTF-8'}</p>{/if}
   {if $pslmsAssignSubmission}<p>Status: {$pslmsAssignSubmission->status|escape:'html':'UTF-8'}{if $pslmsAssignSubmission->grade !== null} | Grade: {$pslmsAssignSubmission->grade}{/if}</p>
   {if $pslmsAssignSubmission->feedback}<p>Feedback: {$pslmsAssignSubmission->feedback|escape:'html':'UTF-8'}</p>{/if}{/if}
-  <form method="post" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder">
+  <form method="post" enctype="multipart/form-data" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder">
   {if $pslmsActivity->content.allow_text}<textarea class="form-control mb-2" name="submission_text" placeholder="Submission text">{$pslmsAssignSubmission->text|default:''|escape:'html':'UTF-8'}</textarea>{/if}
-  {if $pslmsActivity->content.allow_file_url}<input class="form-control mb-2" name="file_url" placeholder="File URL" value="{$pslmsAssignSubmission->fileUrl|default:''|escape:'html':'UTF-8'}">{/if}
+  {if $pslmsActivity->content.allow_file_url}<input class="form-control mb-2" name="file_url" placeholder="File URL" value="{$pslmsAssignSubmission->fileUrl|default:''|escape:'html':'UTF-8'}"><input class="form-control mb-2" type="file" name="submission_file">{if $pslmsAssignSubmission && $pslmsAssignSubmission->fileId}<p><a href="{$urls.base_url}meus-cursos/arquivo/{$pslmsAssignSubmission->fileId}">Submitted file</a></p>{/if}{/if}
   <button class="btn btn-primary" type="submit">{l s='Submit assignment' d='Modules.Pslmsactivities.Shop'}</button></form>
 {elseif $pslmsActivity->type == 'workshop'}
   <p>{$pslmsActivity->content.intro|escape:'html':'UTF-8'}</p>
@@ -106,7 +107,7 @@
 
 {elseif $pslmsActivity->type == 'scorm' || $pslmsActivity->type == 'imscp'}
   {if $pslmsTracking}<p>Status: {$pslmsTracking->status|escape:'html':'UTF-8'}{if $pslmsTracking->score !== null} | Score: {$pslmsTracking->score}{if $pslmsTracking->maxScore} / {$pslmsTracking->maxScore}{/if}{/if}</p>{/if}
-  <iframe class="pslms-external-frame" src="{$pslmsActivity->content.launch_url|escape:'html':'UTF-8'}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
+  <iframe class="pslms-external-frame" src="{if $pslmsPackageLaunchUrl}{$pslmsPackageLaunchUrl|escape:'html':'UTF-8'}{else}{$pslmsActivity->content.launch_url|escape:'html':'UTF-8'}{/if}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
   <script>
   (function(){
     var values={};
@@ -121,7 +122,7 @@
   </script>
 {elseif $pslmsActivity->type == 'h5pactivity'}
   {if $pslmsTracking}<p>Status: {$pslmsTracking->status|escape:'html':'UTF-8'}{if $pslmsTracking->score !== null} | Score: {$pslmsTracking->score}{if $pslmsTracking->maxScore} / {$pslmsTracking->maxScore}{/if}{/if}</p>{/if}
-  <iframe class="pslms-external-frame" src="{$pslmsActivity->content.embed_url|escape:'html':'UTF-8'}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
+  <iframe class="pslms-external-frame" src="{if $pslmsPackageLaunchUrl}{$pslmsPackageLaunchUrl|escape:'html':'UTF-8'}{else}{$pslmsActivity->content.embed_url|escape:'html':'UTF-8'}{/if}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
   <script>
   window.addEventListener('message',function(event){
     var data=event.data||{};

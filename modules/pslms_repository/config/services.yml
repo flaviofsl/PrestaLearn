@@ -1,0 +1,22 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Repository\Domain\Port\FileRepositoryInterface:
+    class: Pslms\Repository\Infrastructure\Doctrine\DoctrineFileRepository
+  Pslms\Repository\Domain\Port\AccessCheckerInterface:
+    class: Pslms\Repository\Infrastructure\Doctrine\DoctrineAccessChecker
+  Pslms\Repository\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Repository\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Repository\Domain\UploadValidator: ~
+  Pslms\Repository\Domain\PackageExtractor: ~
+  Pslms\Repository\Domain\ScormManifestParser: ~
+  Pslms\Repository\Domain\DownloadAuthorizer: ~
+  Pslms\Repository\Domain\RepositoryService:
+    public: true
+  Pslms\Repository\Infrastructure\Doctrine\DoctrineFileRepository: ~
+  Pslms\Repository\Infrastructure\Doctrine\DoctrineAccessChecker: ~
+  Pslms\Repository\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Repository\Controller\Admin\RepositoryAdminController:
+    tags: ['controller.service_arguments']

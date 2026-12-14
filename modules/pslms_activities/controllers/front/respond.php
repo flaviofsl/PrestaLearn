@@ -9,6 +9,7 @@ use Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave2Repository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave4Repository;
+use Pslms\Activities\Infrastructure\Doctrine\RepositoryUploadGateway;
 class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
 {
     public $auth = true;
@@ -32,7 +33,7 @@ class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
                     'feedback'=>$wave2->submitFeedback($activity,$customerId,$this->feedbackAnswers($activity->content)),
                     'glossary'=>$wave2->addGlossaryEntry($activity,$customerId,(string)Tools::getValue('term'),(string)Tools::getValue('definition')),
                     'forum'=>$this->forum($wave2,$activity,$customerId),
-                    'assign'=>$wave3->submitAssignment($activity,$customerId,(string)Tools::getValue('submission_text'),(string)Tools::getValue('file_url')),
+                    'assign'=>$wave3->submitAssignment($activity,$customerId,(string)Tools::getValue('submission_text'),(string)Tools::getValue('file_url'),null,(new RepositoryUploadGateway($connection))->storeAssignUpload($shopId,$activity->courseId,$customerId,$_FILES['submission_file']??[])),
                     'workshop'=>$this->workshop($wave3,$activity,$customerId,$access),
                     'wiki'=>$wave3->editWiki($activity,$customerId,(string)Tools::getValue('title'),(string)Tools::getValue('content')),
                     'data'=>$wave3->addDataEntry($activity,$customerId,$this->dataValues($activity->content)),

@@ -8,7 +8,7 @@ final class Wave3Service {
         private readonly Wave3RepositoryInterface $repository,
         private readonly ?ActivityRepositoryInterface $activityRepository=null,
     ) {}
-    public function submitAssignment(Activity $activity,int $customerId,string $text,string $fileUrl,?\DateTimeImmutable $now=null): int {
+    public function submitAssignment(Activity $activity,int $customerId,string $text,string $fileUrl,?\DateTimeImmutable $now=null,?int $fileId=null): int {
         $this->assertType($activity,'assign');
         $now ??= new \DateTimeImmutable('now');
         if (!empty($activity->content['due_at']) && ($activity->content['late_policy']??'allow')==='reject' && $now>new \DateTimeImmutable((string)$activity->content['due_at'])) {
@@ -16,9 +16,9 @@ final class Wave3Service {
         }
         if (!empty($activity->content['allow_text']) && empty($activity->content['allow_file_url']) && trim($text)==='') { throw new \DomainException('Assignment text is required.'); }
         if (!empty($activity->content['allow_file_url']) && empty($activity->content['allow_text']) && !preg_match('#^https?://#i',$fileUrl)) { throw new \DomainException('Assignment file URL is required.'); }
-        if (trim($text)==='' && !preg_match('#^https?://#i',$fileUrl)) { throw new \DomainException('Assignment submission is empty.'); }
+        if (trim($text)==='' && $fileId===null && !preg_match('#^https?://#i',$fileUrl)) { throw new \DomainException('Assignment submission is empty.'); }
         return $this->repository->saveAssignSubmission(
-            new AssignSubmission($activity->shopId,$activity->id??0,$activity->courseId,$customerId,trim($text),trim($fileUrl)),
+            new AssignSubmission($activity->shopId,$activity->id??0,$activity->courseId,$customerId,trim($text),trim($fileUrl),'submitted',null,'',$fileId),
             (bool)($activity->content['allow_resubmit']??true)
         );
     }

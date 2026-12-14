@@ -1,0 +1,12 @@
+pslms_repository_admin_index:
+  path: /pslms/repository
+  controller: Pslms\Repository\Controller\Admin\RepositoryAdminController::index
+  methods: [GET]
+pslms_repository_admin_upload:
+  path: /pslms/repository/upload
+  controller: Pslms\Repository\Controller\Admin\RepositoryAdminController::upload
+  methods: [POST]
+pslms_repository_admin_package:
+  path: /pslms/repository/package
+  controller: Pslms\Repository\Controller\Admin\RepositoryAdminController::uploadPackage
+  methods: [POST]

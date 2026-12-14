@@ -14,7 +14,7 @@ final class DoctrineWave3Repository implements Wave3RepositoryInterface {
         $existing=$this->findAssignSubmission($s->shopId,$s->activityId,$s->customerId);
         if ($existing!==null && (!$allowResubmit || $existing->status==='graded')) { throw new \DomainException('Assignment already submitted or graded.'); }
         $now=(new \DateTimeImmutable())->format('Y-m-d H:i:s');
-        $this->connection->executeStatement('INSERT INTO '._DB_PREFIX_.'pslms_assign_submission (id_shop,activity_id,course_id,customer_id,submission_text,file_url,status,submitted_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE submission_text=VALUES(submission_text),file_url=VALUES(file_url),status=\'submitted\',submitted_at=VALUES(submitted_at),updated_at=VALUES(updated_at)',[$s->shopId,$s->activityId,$s->courseId,$s->customerId,$s->text,$s->fileUrl,'submitted',$now,$now]);
+        $this->connection->executeStatement('INSERT INTO '._DB_PREFIX_.'pslms_assign_submission (id_shop,activity_id,course_id,customer_id,submission_text,file_url,file_id,status,submitted_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE submission_text=VALUES(submission_text),file_url=VALUES(file_url),file_id=VALUES(file_id),status=\'submitted\',submitted_at=VALUES(submitted_at),updated_at=VALUES(updated_at)',[$s->shopId,$s->activityId,$s->courseId,$s->customerId,$s->text,$s->fileUrl,$s->fileId,'submitted',$now,$now]);
         return $existing?->id ?? (int)$this->connection->lastInsertId();
     }
     public function findAssignSubmission(int $shopId,int $activityId,int $customerId): ?AssignSubmission {
@@ -79,6 +79,6 @@ final class DoctrineWave3Repository implements Wave3RepositoryInterface {
         $rows=$this->connection->fetchAllAssociative('SELECT * FROM '._DB_PREFIX_.'pslms_data_entry WHERE id_shop=? AND activity_id=?'.($onlyApproved?' AND approved=1':'').' ORDER BY created_at DESC',[$shopId,$activityId]);
         return array_map(function(array $r):DataEntry{$values=json_decode((string)$r['values_json'],true);return new DataEntry((int)$r['id_shop'],(int)$r['activity_id'],(int)$r['course_id'],(int)$r['customer_id'],is_array($values)?$values:[],(bool)$r['approved'],(int)$r['id_pslms_data_entry']);},$rows);
     }
-    private function hydrateAssign(array $r): AssignSubmission { return new AssignSubmission((int)$r['id_shop'],(int)$r['activity_id'],(int)$r['course_id'],(int)$r['customer_id'],(string)($r['submission_text']??''),(string)($r['file_url']??''),(string)$r['status'],isset($r['grade'])?(float)$r['grade']:null,(string)($r['feedback']??''),(int)$r['id_pslms_assign_submission']); }
+    private function hydrateAssign(array $r): AssignSubmission { return new AssignSubmission((int)$r['id_shop'],(int)$r['activity_id'],(int)$r['course_id'],(int)$r['customer_id'],(string)($r['submission_text']??''),(string)($r['file_url']??''),(string)$r['status'],isset($r['grade'])?(float)$r['grade']:null,(string)($r['feedback']??''),isset($r['file_id'])?(int)$r['file_id']:null,(int)$r['id_pslms_assign_submission']); }
     private function hydrateWorkshopSubmission(array $r): WorkshopSubmission { return new WorkshopSubmission((int)$r['id_shop'],(int)$r['activity_id'],(int)$r['course_id'],(int)$r['customer_id'],(string)$r['title'],(string)($r['content']??''),(string)($r['file_url']??''),(int)$r['id_pslms_workshop_submission']); }
 }

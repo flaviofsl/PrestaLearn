@@ -1,0 +1,23 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS repository</h3></div><div class="card-body">
+<form method="get" class="form-inline mb-3"><input class="form-control" type="number" name="course_id" value="{{ courseId }}" placeholder="Course ID"><button class="btn btn-primary">Load</button></form>
+{% if courseId %}
+<h4>Upload course file</h4>
+<form method="post" enctype="multipart/form-data" action="{{ path('pslms_repository_admin_upload') }}" class="form-inline mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<select class="form-control" name="context"><option value="course_material">Course material</option><option value="general">General</option></select>
+<input class="form-control" type="file" name="file" required><button class="btn btn-primary">Upload</button></form>
+<h4>Upload SCORM or H5P package</h4>
+<form method="post" enctype="multipart/form-data" action="{{ path('pslms_repository_admin_package') }}" class="form-inline mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<select class="form-control" name="type"><option value="scorm">SCORM</option><option value="h5p">H5P</option></select>
+<input class="form-control" type="number" name="activity_id" placeholder="Activity ID">
+<input class="form-control" type="file" name="file" accept=".zip" required><button class="btn btn-primary">Upload package</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Context</th><th>Name</th><th>MIME</th><th>Size</th><th>Scan</th></tr></thead><tbody>
+{% for f in files %}<tr><td>{{ f.id }}</td><td>{{ f.context }}</td><td>{{ f.originalName }}</td><td>{{ f.mimeType }}</td><td>{{ f.sizeBytes }}</td><td>{{ f.scanStatus }}</td></tr>
+{% else %}<tr><td colspan="6">No file yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+</div></div>
+{% endblock %}
