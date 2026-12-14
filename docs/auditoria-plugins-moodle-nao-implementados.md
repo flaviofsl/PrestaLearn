@@ -144,10 +144,7 @@ Ferramentas ainda ausentes: presets de admin, analytics, revisão de capacidade,
 
 ### Subsistemas do Moodle que não são plugin, mas ainda faltam
 
-- Calendário de eventos do curso e do aluno.
-- Badges e conquistas.
-- Competências e plano de aprendizagem.
-- Grupo e agrupamento.
+- Calendário, badges, competências e grupo existem no `pslms_engagement`; falta profundidade de tela do aluno e regra automática ligada a todo evento.
 - Blog, comentários e tags como sistema.
 - Backup e restauração de curso.
 - Importação de curso e de usuário em massa.

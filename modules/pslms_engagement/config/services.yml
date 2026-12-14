@@ -1,0 +1,10 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Engagement\Domain\EngagementService:
+    public: true
+  Pslms\Engagement\Infrastructure\Doctrine\DoctrineEngagementRepository: ~
+  Pslms\Engagement\Controller\Admin\EngagementAdminController:
+    tags: ['controller.service_arguments']

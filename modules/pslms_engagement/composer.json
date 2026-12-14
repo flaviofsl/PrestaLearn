@@ -1,0 +1,19 @@
+{
+  "name": "teusoftware/pslms-engagement",
+  "description": "PSLMS calendar, groups, badges and competencies for PrestaShop 9.2",
+  "type": "prestashop-module",
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Pslms\\Engagement\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pslms\\Engagement\\Tests\\": "tests/"
+    }
+  },
+  "require": {
+    "php": ">=8.1"
+  }
+}

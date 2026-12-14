@@ -1,0 +1,32 @@
+pslms_engagement_admin_index:
+  path: /pslms/engagement
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::index
+  methods: [GET]
+pslms_engagement_admin_event_create:
+  path: /pslms/engagement/events
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::createEvent
+  methods: [POST]
+pslms_engagement_admin_group_create:
+  path: /pslms/engagement/groups
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::createGroup
+  methods: [POST]
+pslms_engagement_admin_group_member:
+  path: /pslms/engagement/groups/{id}/members
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::addGroupMember
+  methods: [POST]
+pslms_engagement_admin_badge_create:
+  path: /pslms/engagement/badges
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::createBadge
+  methods: [POST]
+pslms_engagement_admin_badge_award:
+  path: /pslms/engagement/badges/{id}/award
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::awardBadge
+  methods: [POST]
+pslms_engagement_admin_competency_create:
+  path: /pslms/engagement/competencies
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::createCompetency
+  methods: [POST]
+pslms_engagement_admin_competency_rate:
+  path: /pslms/engagement/competencies/{id}/rate
+  controller: Pslms\Engagement\Controller\Admin\EngagementAdminController::rateCompetency
+  methods: [POST]

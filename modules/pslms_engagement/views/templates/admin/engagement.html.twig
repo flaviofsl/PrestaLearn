@@ -1,0 +1,44 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">Calendar, groups, badges and competencies</h3></div><div class="card-body">
+<form method="get" class="mb-3"><div class="row"><div class="col-md-4"><input class="form-control" type="number" name="course_id" value="{{ courseId ?: '' }}" placeholder="Course ID"></div><div class="col-md-2"><button class="btn btn-outline-primary">Load</button></div></div></form>
+<h4>Calendar event</h4>
+<form method="post" action="{{ path('pslms_engagement_admin_event_create') }}" class="mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" name="title" required placeholder="Title">
+<input class="form-control mt-2" type="datetime-local" name="starts_at" required>
+<textarea class="form-control mt-2" name="description" placeholder="Description"></textarea>
+<button class="btn btn-primary mt-2">Create event</button></form>
+<ul>{% for event in events %}<li>{{ event.starts_at }} - {{ event.title }}</li>{% else %}<li>No event.</li>{% endfor %}</ul>
+<h4>Course group</h4>
+<form method="post" action="{{ path('pslms_engagement_admin_group_create') }}" class="mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" name="title" required placeholder="Group title">
+<input class="form-control mt-2" name="grouping" placeholder="Grouping optional">
+<button class="btn btn-primary mt-2">Create group</button></form>
+<ul>{% for group in groups %}<li>{{ group.title }} ({{ group.members }} members)
+<form method="post" action="{{ path('pslms_engagement_admin_group_member', {'id': group.id_pslms_course_group}) }}" class="d-inline">
+<input type="hidden" name="course_id" value="{{ courseId }}"><input type="number" name="customer_id" required placeholder="Customer ID"><button class="btn btn-sm btn-outline-primary">Add member</button></form></li>{% else %}<li>No group.</li>{% endfor %}</ul>
+<h4>Badge</h4>
+<form method="post" action="{{ path('pslms_engagement_admin_badge_create') }}" class="mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" name="title" required placeholder="Badge title">
+<select class="form-control mt-2" name="criteria_type"><option>manual</option><option>course_completed</option><option>activity_completed</option><option>grade_percent</option></select>
+<input class="form-control mt-2" name="criteria_value" placeholder="Criteria value, for example course ID">
+<button class="btn btn-primary mt-2">Create badge</button></form>
+<ul>{% for badge in badges %}<li>{{ badge.title }} ({{ badge.criteria_type }})
+<form method="post" action="{{ path('pslms_engagement_admin_badge_award', {'id': badge.id_pslms_badge}) }}" class="d-inline">
+<input type="hidden" name="course_id" value="{{ courseId }}"><input type="number" name="customer_id" required placeholder="Customer ID"><button class="btn btn-sm btn-outline-success">Award</button></form></li>{% else %}<li>No badge.</li>{% endfor %}</ul>
+<h4>Competency</h4>
+<form method="post" action="{{ path('pslms_engagement_admin_competency_create') }}" class="mb-3">
+<input type="hidden" name="course_id" value="{{ courseId }}">
+<input class="form-control" name="code" required placeholder="Code">
+<input class="form-control mt-2" name="title" required placeholder="Title">
+<button class="btn btn-primary mt-2">Create competency</button></form>
+<ul>{% for competency in competencies %}<li>{{ competency.code }} - {{ competency.title }}
+<form method="post" action="{{ path('pslms_engagement_admin_competency_rate', {'id': competency.id_pslms_competency}) }}" class="d-inline">
+<input type="hidden" name="course_id" value="{{ courseId }}"><input type="number" name="customer_id" required placeholder="Customer ID">
+<select name="rating"><option>not_yet</option><option>developing</option><option>competent</option><option>proficient</option></select>
+<button class="btn btn-sm btn-outline-primary">Rate</button></form></li>{% else %}<li>No competency.</li>{% endfor %}</ul>
+</div></div>
+{% endblock %}
