@@ -22,3 +22,9 @@ services:
   Pslms\Course\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Course\Controller\Admin\CourseAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Course\Grid\CourseGridDefinitionFactory: ~
+  Pslms\Course\Grid\CourseQueryBuilder:
+    arguments:
+      $dbPrefix: '%database_prefix%'
+  Pslms\Course\Form\CourseFormType:
+    tags: ['form.type']
