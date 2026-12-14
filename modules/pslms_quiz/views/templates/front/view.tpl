@@ -34,6 +34,26 @@
 <select class="form-control" name="q{$row.question->id}_pairs[{$term|escape:'html':'UTF-8'}]">
 {foreach from=$row.question->options.definitions item=option}<option value="{$option|escape:'html':'UTF-8'}">{$option|escape:'html':'UTF-8'}</option>{/foreach}
 </select></div>{/foreach}
+{elseif $row.question->type == 'calculated' || $row.question->type == 'calculatedsimple'}
+<input class="form-control" type="number" step="any" name="q{$row.question->id}_value">
+{elseif $row.question->type == 'calculatedmulti'}
+{foreach from=$row.question->options.choices item=choice key=index}
+<label class="d-block"><input type="radio" name="q{$row.question->id}_choices[]" value="{$index}"> {$choice|escape:'html':'UTF-8'}</label>
+{/foreach}
+{elseif $row.question->type == 'ordering'}
+{foreach from=$row.question->options.items item=item key=index}
+<div class="form-group"><label>Position {$index+1}</label><select class="form-control" name="q{$row.question->id}_order[]">
+{foreach from=$row.question->options.items item=option}<option value="{$option|escape:'html':'UTF-8'}">{$option|escape:'html':'UTF-8'}</option>{/foreach}
+</select></div>{/foreach}
+{elseif $row.question->type == 'multianswer'}
+{foreach from=$row.question->correct.subquestions item=sub key=index}
+<input class="form-control mb-2" type="text" name="q{$row.question->id}_subanswers[{$index}]" placeholder="Answer {$index+1}">
+{/foreach}
+{elseif $row.question->type == 'ddimageortext' || $row.question->type == 'ddmarker' || $row.question->type == 'ddwtos' || $row.question->type == 'gapselect'}
+<p>Placements JSON, for example {"zone1":"Label"} or {"zone1":{"x":0.5,"y":0.5}} for marker.</p>
+<textarea class="form-control" name="q{$row.question->id}_placements" rows="3">{}</textarea>
+{elseif $row.question->type == 'description'}
+<p><em>Information only, not graded.</em></p>
 {elseif $row.question->type == 'essay'}
 <textarea class="form-control" name="q{$row.question->id}_text" rows="6"></textarea>
 {/if}</section>

@@ -28,7 +28,13 @@ class Pslms_QuizSubmitModuleFrontController extends ModuleFrontController
                         'truefalse'=>['value'=>Tools::getValue('q'.$qid.'_value')==='1'],
                         'shortanswer','essay'=>['text'=>(string)Tools::getValue('q'.$qid.'_text')],
                         'numerical'=>['value'=>Tools::getValue('q'.$qid.'_value')],
-                        'matching'=>['pairs'=>(array)Tools::getValue('q'.$qid.'_pairs',[])],
+                        'matching','randomsamatch'=>['pairs'=>(array)Tools::getValue('q'.$qid.'_pairs',[])],
+                        'calculated','calculatedsimple'=>['value'=>Tools::getValue('q'.$qid.'_value')],
+                        'calculatedmulti'=>['choices'=>array_map('intval',(array)Tools::getValue('q'.$qid.'_choices',[]))],
+                        'ddimageortext','ddmarker','ddwtos','gapselect'=>['placements'=>json_decode((string)Tools::getValue('q'.$qid.'_placements','{}'),true)?:[]],
+                        'multianswer'=>['subanswers'=>(array)Tools::getValue('q'.$qid.'_subanswers',[])],
+                        'ordering'=>['order'=>(array)Tools::getValue('q'.$qid.'_order',[])],
+                        'description'=>[],
                         default=>[],
                     };
                 }

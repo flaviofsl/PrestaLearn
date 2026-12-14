@@ -48,8 +48,8 @@ final class QuestionFormatService {
                 $marker=$part[0]; $value=trim(substr($part,1));
                 $value=trim(preg_replace('/#.*$/s','',$value) ?? $value);
                 if ($value==='') { continue; }
-                $choices[]=$value;
-                if ($marker==='=') { $correct[]=$value; $short[]=$value; }
+                $index=count($choices); $choices[]=$value;
+                if ($marker==='=') { $correct[]=$index; $short[]=$value; }
             }
             if (count($choices)>=2&&$correct!==[]) {
                 $questions[]=new Question($shopId,$courseId,$categoryId,'multichoice',$title,$text,['choices'=>$choices,'multiple'=>count($correct)>1],['choices'=>$correct]);
@@ -83,7 +83,7 @@ final class QuestionFormatService {
                 $questions[]=new Question($shopId,$courseId,$categoryId,'essay',$title,$text,[],[]);
             } else {
                 $choices=[];$correct=[];
-                foreach($node->answer as $a){$value=trim(strip_tags((string)$a->text));$choices[]=$value;if((float)$a['fraction']>0){$correct[]=$value;}}
+                foreach($node->answer as $a){$value=trim(strip_tags((string)$a->text));$index=count($choices);$choices[]=$value;if((float)$a['fraction']>0){$correct[]=$index;}}
                 if(count($choices)>=2&&$correct!==[]){$questions[]=new Question($shopId,$courseId,$categoryId,'multichoice',$title,$text,['choices'=>$choices,'multiple'=>count($correct)>1],['choices'=>$correct]);}
             }
         }
@@ -97,7 +97,7 @@ final class QuestionFormatService {
             if (count($lines)<3) { continue; }
             $text=array_shift($lines); $choices=[]; $correct=null; $letters=[];
             foreach ($lines as $line) {
-                if (preg_match('/^([A-Z])[.)]\s*(.+)$/',$line,$m)) { $letters[$m[1]]=trim($m[2]); $choices[]=trim($m[2]); }
+                if (preg_match('/^([A-Z])[.)]\s*(.+)$/',$line,$m)) { $letters[$m[1]]=count($choices); $choices[]=trim($m[2]); }
                 elseif (preg_match('/^ANSWER:\s*([A-Z])$/i',$line,$m)) { $correct=$letters[strtoupper($m[1])]??null; }
             }
             if ($correct!==null&&count($choices)>=2) {
@@ -114,7 +114,7 @@ final class QuestionFormatService {
             elseif ($q->type==='numerical') { $out[]='::'.$q->title.':: '.$q->questionText.' {#'.($q->correct['value']??0).':'.($q->correct['tolerance']??0).'}'; }
             elseif ($q->type==='shortanswer') { $out[]='::'.$q->title.':: '.$q->questionText.' {'.implode(' ',array_map(fn($a)=>'='.$a,$q->correct['answers']??[])).'}'; }
             elseif ($q->type==='multichoice') {
-                $parts=[]; foreach($q->options['choices']??[] as $choice){$parts[]=(in_array($choice,$q->correct['choices']??[],true)?'=':'~').$choice;}
+                $parts=[]; foreach($q->options['choices']??[] as $choice){$parts[]=(in_array(array_search($choice,$q->options['choices']??[],true),$q->correct['choices']??[],true)?'=':'~').$choice;}
                 $out[]='::'.$q->title.':: '.$q->questionText.' {'.implode(' ',$parts).'}';
             }
         }
@@ -128,7 +128,7 @@ final class QuestionFormatService {
             $node->addChild('name')->addChild('text',$q->title);
             $qt=$node->addChild('questiontext'); $qt->addAttribute('format','html'); $qt->addChild('text',$q->questionText);
             if ($q->type==='multichoice') {
-                foreach($q->options['choices']??[] as $choice){$a=$node->addChild('answer');$a->addAttribute('fraction',in_array($choice,$q->correct['choices']??[],true)?'100':'0');$a->addChild('text',(string)$choice);}
+                foreach($q->options['choices']??[] as $choice){$a=$node->addChild('answer');$a->addAttribute('fraction',in_array(array_search($choice,$q->options['choices']??[],true),$q->correct['choices']??[],true)?'100':'0');$a->addChild('text',(string)$choice);}
             } elseif ($q->type==='truefalse') {
                 foreach(['true','false'] as $value){$a=$node->addChild('answer');$a->addAttribute('fraction',(($value==='true')===!empty($q->correct['value']))?'100':'0');$a->addChild('text',$value);}
             } elseif ($q->type==='shortanswer') {
@@ -145,7 +145,7 @@ final class QuestionFormatService {
         foreach ($questions as $q) {
             if ($q->type!=='multichoice') { continue; }
             $lines=[$q->questionText]; $correctLetter='A';
-            foreach(array_values($q->options['choices']??[]) as $i=>$choice){$letter=chr(65+$i);$lines[]=$letter.'. '.$choice;if(in_array($choice,$q->correct['choices']??[],true)){$correctLetter=$letter;}}
+            foreach(array_values($q->options['choices']??[]) as $i=>$choice){$letter=chr(65+$i);$lines[]=$letter.'. '.$choice;if(in_array($i,$q->correct['choices']??[],true)){$correctLetter=$letter;}}
             $lines[]='ANSWER: '.$correctLetter; $out[]=implode("\n",$lines);
         }
         return implode("\n\n",$out)."\n";
