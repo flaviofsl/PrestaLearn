@@ -1,0 +1,16 @@
+/**
+ * For the full copyright and license information, please view the
+ * docs/licenses/LICENSE.txt file that was distributed with this source code.
+ */
+// EMPTY STATES
+@keyframes showcase-img-appearance {
+  from {
+    opacity: 0;
+    transform: translate(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0);
+  }
+}
