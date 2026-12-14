@@ -33,7 +33,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `mod` | 23 | Implementado | 21 tipos em `pslms_activities`, quiz e qbank em `pslms_quiz` | Profundidade por atividade, ver seção própria |
 | `format` | 4 | Implementado | topics, weeks, singleactivity e social reservado em `pslms_course` | Social completo, renderização fina por formato |
 | `enrol` | 13 | Parcial | order, manual, self, cohort e meta | category, database, flatfile, guest, imsenterprise, ldap, lti; fee e paypal substituídos pela loja |
-| `auth` | 10 | Parcial | Cliente PrestaShop, perfil, papel e vínculo de identidade externa preparado | Login OAuth2, LDAP e Shibboleth funcionando; db, nologin, none e webservice descartados |
+| `auth` | 10 | Parcial | Cliente PrestaShop, OAuth2/OIDC por ambiente, LDAP/Shibboleth por proxy confiável e vínculo sem e-mail sozinho | Tela de login externo e provedor real do cliente; db, nologin, none e webservice descartados |
 | `availability` | 6 | Parcial | Regra e avaliador no core | Ligação completa com conclusão, nota, grupo, agrupamento e perfil em toda tela |
 | `customfield` | 6 | Parcial | Definição e validação checkbox, date, number, select, text e textarea | UI completa de gestão e exibição por entidade |
 | `profilefield` | 6 | Parcial | Perfil de aprendizagem próprio | Campos configuráveis checkbox, datetime, menu, social, text e textarea no perfil |
@@ -46,7 +46,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `gradeimport` | 3 | Implementado | Importação CSV, XML e direct por serviço | UI de upload em lote |
 | `gradepenalty` | 1 | Implementado | Penalidade por dia com teto e carência | Ligação automática em toda correção |
 | `gradingform` | 2 | Implementado | Rubrica e guia com UI de correção, histórico e nota no gradebook | Correção em lote por rubrica |
-| `repository` | 21 | Parcial | Upload protegido, arquivo do curso, pacote SCORM/H5P e download autorizado | Drive, Dropbox, OneDrive, Nextcloud, S3, WebDAV, YouTube, contentbank completo e demais externos |
+| `repository` | 21 | Parcial | Upload protegido, pacote SCORM/H5P e nuvem por webhook para Drive, Dropbox, OneDrive, Nextcloud, S3, WebDAV e YouTube | Adaptador nativo de cada nuvem e contentbank completo |
 | `media` | 5 | Implementado | HTML5 vídeo/áudio, YouTube, Vimeo, legenda, retomada e progresso | Video.js como player alternativo, sem necessidade prática |
 | `message` | 4 | Parcial | E-mail, mensagem interna, preferência e ponte WhatsApp | Push airnotifier, popup em tempo real e SMS |
 | `communication` | 2 | Parcial | Matrix e customlink por webhook de provedor | Cliente Matrix nativo |
@@ -58,7 +58,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `dataformat` | 6 | Parcial | CSV e JSON pela API | Excel, ODS, PDF e HTML como exportação geral |
 | `tool` | 40 | Parcial | Admin, privacidade com exportação/anonimização, backup de curso JSON, lixeira por arquivamento e importação em massa de matrícula | Política, MFA, restauração completa, upload de curso/usuário e demais ferramentas |
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
-| `search` | 2 | Parcial | Busca global admin do LMS | Busca global do aluno em curso, atividade, fórum e glossário, com motor dedicado |
+| `search` | 2 | Parcial | Busca admin e busca do aluno em curso matriculado, atividade e mídia | Fórum/glossário indexados, tela do aluno e motor dedicado |
 | `antivirus` | 1 | Parcial | Status de scan e bloqueio de infectado | Scanner ClamAV ou provedor ligado de verdade |
 | `contenttype` | 1 | Parcial | H5P como atividade e pacote | Content bank H5P completo, edição e reuso |
 | `h5plib` | 1 | Parcial | Embed e pacote com captura xAPI | Runtime H5P completo v128 dentro da loja |

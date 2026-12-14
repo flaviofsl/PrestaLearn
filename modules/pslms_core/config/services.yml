@@ -23,3 +23,5 @@ services:
   Pslms\Core\Infrastructure\Doctrine\DoctrineDomainEventRecorder: ~
   Pslms\Core\Controller\Admin\HealthController:
     tags: ['controller.service_arguments']
+  Pslms\Core\Domain\StudentSearchService:
+    public: true

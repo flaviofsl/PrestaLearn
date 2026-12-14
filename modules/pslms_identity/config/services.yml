@@ -12,6 +12,8 @@ services:
   Pslms\Identity\Domain\Port\AuditLoggerInterface:
     class: Pslms\Identity\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Identity\Domain\IdentityProfileService: ~
+  Pslms\Identity\Domain\ExternalAuthService:
+    public: true
   Pslms\Identity\Domain\ExternalIdentityLinker: ~
   Pslms\Identity\Domain\CourseRoleVoter: ~
   Pslms\Identity\Application\GrantRoleHandler: ~
