@@ -56,7 +56,7 @@ final class MoodleSyncService {
         return (int)$this->connection->lastInsertId();
     }
     public function syncAll(int $shopId): array {
-        $counts=['courses'=>0,'enrolments'=>0,'activities'=>0,'grades'=>0,'quiz_attempts'=>0];
+        $counts=['courses'=>0,'enrolments'=>0,'activities'=>0,'grades'=>0,'quiz_attempts'=>0,'forum_posts'=>0,'assign_submissions'=>0,'question_attempts'=>0];
         foreach ($this->connection->fetchFirstColumn("SELECT id_pslms_course FROM `{$this->prefix}pslms_course` WHERE id_shop=:s",['s'=>$shopId]) as $id) {
             $this->syncCourse((int)$id); $counts['courses']++;
         }
@@ -71,6 +71,15 @@ final class MoodleSyncService {
         }
         foreach ($this->connection->fetchFirstColumn("SELECT id_pslms_quiz_attempt FROM `{$this->prefix}pslms_quiz_attempt` WHERE id_shop=:s",['s'=>$shopId]) as $id) {
             $this->syncQuizAttempt((int)$id); $counts['quiz_attempts']++;
+        }
+        foreach ($this->connection->fetchFirstColumn("SELECT id_pslms_forum_post FROM `{$this->prefix}pslms_forum_post` WHERE id_shop=:s",['s'=>$shopId]) as $id) {
+            $this->syncForumPost((int)$id); $counts['forum_posts']++;
+        }
+        foreach ($this->connection->fetchFirstColumn("SELECT id_pslms_assign_submission FROM `{$this->prefix}pslms_assign_submission` WHERE id_shop=:s",['s'=>$shopId]) as $id) {
+            $this->syncAssignSubmission((int)$id); $counts['assign_submissions']++;
+        }
+        foreach ($this->connection->fetchFirstColumn("SELECT id_pslms_quiz_answer FROM `{$this->prefix}pslms_quiz_answer` WHERE id_shop=:s",['s'=>$shopId]) as $id) {
+            $this->syncQuestionAttempt((int)$id); $counts['question_attempts']++;
         }
         return $counts;
     }
@@ -165,5 +174,81 @@ final class MoodleSyncService {
     private function columns(string $table): array {
         return $this->connection->fetchFirstColumn(
             'SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :t',['t'=>$table]);
+    }
+
+    /** Post de forum grava em mdl_forum_discussions e mdl_forum_posts. */
+    public function syncForumPost(int $pslmsPostId): int {
+        $post=$this->connection->fetchAssociative(
+            "SELECT p.*, t.subject, t.course_id FROM `{$this->prefix}pslms_forum_post` p JOIN `{$this->prefix}pslms_forum_topic` t ON t.id_pslms_forum_topic=p.topic_id WHERE p.id_pslms_forum_post=:id",
+            ['id'=>$pslmsPostId]);
+        if (!$post) { throw new \DomainException('Forum post not found.'); }
+        $forumId=$this->syncForumActivity((int)$post['activity_id']);
+        $courseId=$this->syncCourse((int)$post['course_id']); $userId=$this->syncUser((int)$post['customer_id']); $now=time();
+        $discussionId=$this->connection->fetchOne('SELECT id FROM mdl_forum_discussions WHERE forum=:f AND name=:n',['f'=>$forumId,'n'=>(string)$post['subject']]);
+        if (!$discussionId) {
+            $this->connection->insert('mdl_forum_discussions',$this->onlyColumns('mdl_forum_discussions',[
+                'course'=>$courseId,'forum'=>$forumId,'name'=>(string)$post['subject'],'firstpost'=>0,'userid'=>$userId,
+                'groupid'=>-1,'assessed'=>0,'timemodified'=>$now,'usermodified'=>$userId,'timestart'=>0,'timeend'=>0,'pinned'=>0,
+            ]));
+            $discussionId=(int)$this->connection->lastInsertId();
+        }
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_forum_posts WHERE discussion=:d AND userid=:u AND subject=:s',
+            ['d'=>(int)$discussionId,'u'=>$userId,'s'=>(string)$post['subject']]);
+        $data=['discussion'=>(int)$discussionId,'parent'=>0,'userid'=>$userId,'created'=>$now,'modified'=>$now,
+            'mailed'=>0,'subject'=>(string)$post['subject'],'message'=>(string)$post['message'],'messageformat'=>1,
+            'messagetrust'=>0,'attachment'=>'','totalscore'=>0,'mailnow'=>0,'deleted'=>0,'privatereplyto'=>0];
+        if ($existing) { $this->connection->update('mdl_forum_posts',$this->onlyColumns('mdl_forum_posts',$data),['id'=>(int)$existing]); return (int)$existing; }
+        $this->connection->insert('mdl_forum_posts',$this->onlyColumns('mdl_forum_posts',$data));
+        $postId=(int)$this->connection->lastInsertId();
+        $this->connection->update('mdl_forum_discussions',['firstpost'=>$postId],['id'=>(int)$discussionId]);
+        return $postId;
+    }
+    /** Submissao de tarefa grava em mdl_assign_submission e nota em mdl_assign_grades. */
+    public function syncAssignSubmission(int $pslmsSubmissionId): int {
+        $s=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_assign_submission` WHERE id_pslms_assign_submission=:id",['id'=>$pslmsSubmissionId]);
+        if (!$s) { throw new \DomainException('Assign submission not found.'); }
+        $this->syncActivity((int)$s['activity_id']);
+        $assignId=$this->connection->fetchOne('SELECT id FROM mdl_assign WHERE idnumber=:i',['i'=>(string)$s['activity_id']])
+            ?: $this->connection->fetchOne('SELECT MAX(id) FROM mdl_assign');
+        $userId=$this->syncUser((int)$s['customer_id']); $now=time();
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_assign_submission WHERE assignment=:a AND userid=:u AND latest=1',
+            ['a'=>(int)$assignId,'u'=>$userId]);
+        $data=['assignment'=>(int)$assignId,'userid'=>$userId,'timecreated'=>$now,'timemodified'=>$now,'status'=>(string)$s['status'],
+            'groupid'=>0,'attemptnumber'=>0,'latest'=>1];
+        if ($existing) { $this->connection->update('mdl_assign_submission',$this->onlyColumns('mdl_assign_submission',$data),['id'=>(int)$existing]); $id=(int)$existing; }
+        else { $this->connection->insert('mdl_assign_submission',$this->onlyColumns('mdl_assign_submission',$data)); $id=(int)$this->connection->lastInsertId(); }
+        if (($s['grade']??null)!==null) {
+            $gradeExisting=$this->connection->fetchOne('SELECT id FROM mdl_assign_grades WHERE assignment=:a AND userid=:u AND attemptnumber=0',
+                ['a'=>(int)$assignId,'u'=>$userId]);
+            $grade=['assignment'=>(int)$assignId,'userid'=>$userId,'timecreated'=>$now,'timemodified'=>$now,'grader'=>0,
+                'grade'=>(float)$s['grade'],'attemptnumber'=>0];
+            if ($gradeExisting) { $this->connection->update('mdl_assign_grades',$this->onlyColumns('mdl_assign_grades',$grade),['id'=>(int)$gradeExisting]); }
+            else { $this->connection->insert('mdl_assign_grades',$this->onlyColumns('mdl_assign_grades',$grade)); }
+        }
+        return $id;
+    }
+    /** Resposta de questao grava em mdl_question_attempts e mdl_question_attempt_steps. */
+    public function syncQuestionAttempt(int $pslmsAnswerId): int {
+        $answer=$this->connection->fetchAssociative("SELECT * FROM `{$this->prefix}pslms_quiz_answer` WHERE id_pslms_quiz_answer=:id",['id'=>$pslmsAnswerId]);
+        if (!$answer) { throw new \DomainException('Quiz answer not found.'); }
+        $quizAttemptId=$this->syncQuizAttempt((int)$answer['attempt_id']); $now=time();
+        $questionId=$this->upsertByIdnumber('mdl_question',[
+            'category'=>0,'parent'=>0,'name'=>'pslms-question-'.$answer['question_id'],'questiontext'=>'','questiontextformat'=>1,
+            'generalfeedback'=>'','generalfeedbackformat'=>1,'defaultmark'=>1,'penalty'=>0,'qtype'=>'multichoice','length'=>1,
+            'stamp'=>'pslms','version'=>'pslms','hidden'=>0,'timecreated'=>$now,'timemodified'=>$now,'createdby'=>0,'modifiedby'=>0,
+        ],(string)$answer['question_id']);
+        $existing=$this->connection->fetchOne('SELECT id FROM mdl_question_attempts WHERE questionusageid=:u AND questionid=:q',
+            ['u'=>$quizAttemptId,'q'=>$questionId]);
+        $data=['questionusageid'=>$quizAttemptId,'slot'=>1,'behaviour'=>'deferredfeedback','questionid'=>$questionId,
+            'variant'=>1,'maxmark'=>1,'minfraction'=>0,'maxfraction'=>1,'flagged'=>0,
+            'questionsummary'=>'','rightanswer'=>'','responsesummary'=>(string)($answer['answer_json']??''),'timemodified'=>$now];
+        if ($existing) { $this->connection->update('mdl_question_attempts',$this->onlyColumns('mdl_question_attempts',$data),['id'=>(int)$existing]); $id=(int)$existing; }
+        else { $this->connection->insert('mdl_question_attempts',$this->onlyColumns('mdl_question_attempts',$data)); $id=(int)$this->connection->lastInsertId(); }
+        $stepExisting=$this->connection->fetchOne('SELECT id FROM mdl_question_attempt_steps WHERE questionattemptid=:a AND sequencenumber=0',['a'=>$id]);
+        $step=['questionattemptid'=>$id,'sequencenumber'=>0,'state'=>'complete','fraction'=>(float)($answer['fraction']??0),
+            'timecreated'=>$now,'userid'=>0];
+        if ($stepExisting) { $this->connection->update('mdl_question_attempt_steps',$this->onlyColumns('mdl_question_attempt_steps',$step),['id'=>(int)$stepExisting]); }
+        else { $this->connection->insert('mdl_question_attempt_steps',$this->onlyColumns('mdl_question_attempt_steps',$step)); }
+        return $id;
     }
 }
