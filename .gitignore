@@ -155,8 +155,12 @@ app/config/config.php
 # Themes, modules and overrides
 
 modules/*
+!modules/pslms_*/
+!modules/pslms_*/**
 override/*
 themes/*/
+!themes/pslms/
+!themes/pslms/**
 themes/classic
 !themes/_core
 !themes/_libraries
