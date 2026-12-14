@@ -1,0 +1,26 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS media</h3></div><div class="card-body">
+<form method="get" class="form-inline mb-3"><input class="form-control" type="number" name="course_id" value="{{ courseId }}" placeholder="Course ID"><button class="btn btn-primary">Load</button></form>
+{% if courseId %}
+<h4>New media</h4>
+<p>Source file uses file_id from pslms_repository. YouTube and Vimeo use the public video URL and become embed. Completion percent defaults to 90.</p>
+<form method="post" action="{{ path('pslms_media_admin_create') }}" class="mb-3"><input type="hidden" name="course_id" value="{{ courseId }}">
+<div class="form-row"><input class="form-control col" name="title" required placeholder="Title">
+<select class="form-control col" name="kind"><option>video</option><option>audio</option></select>
+<select class="form-control col" name="source_type"><option>url</option><option>file</option><option>youtube</option><option>vimeo</option></select>
+<input class="form-control col" type="number" name="section_id" value="0"><input class="form-control col" type="number" name="activity_id" placeholder="Activity ID"></div>
+<div class="form-row mt-2"><input class="form-control col" type="number" name="file_id" placeholder="File ID">
+<input class="form-control col" name="source_url" placeholder="Source URL"><input class="form-control col" name="poster_url" placeholder="Poster URL">
+<input class="form-control col" type="number" name="duration_seconds" value="0"><input class="form-control col" type="number" step="0.01" name="completion_percent" value="90"></div>
+<button class="btn btn-primary mt-2">Create media</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Title</th><th>Kind</th><th>Source</th><th>Completion</th><th>Caption</th></tr></thead><tbody>
+{% for item in items %}<tr><td>{{ item.id }}</td><td>{{ item.title }}</td><td>{{ item.kind }}</td><td>{{ item.sourceType }}</td><td>{{ item.completionPercent }}%</td>
+<td><form method="post" action="{{ path('pslms_media_admin_caption',{id:item.id}) }}" class="form-inline">
+<input class="form-control" name="language" value="pt-BR"><input class="form-control" name="label" value="Portugues">
+<input class="form-control" name="vtt_url" required placeholder="WebVTT URL"><button class="btn btn-sm btn-primary">Add</button></form></td></tr>
+{% else %}<tr><td colspan="6">No media yet.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+</div></div>
+{% endblock %}

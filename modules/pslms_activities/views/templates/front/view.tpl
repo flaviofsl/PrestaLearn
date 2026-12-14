@@ -147,8 +147,12 @@
   <form method="post" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder">
   <input type="hidden" name="action" value="join"><button class="btn btn-outline-primary" type="submit">{l s='Mark attendance' d='Modules.Pslmsactivities.Shop'}</button></form>
   <p class="mt-3"><a href="{$pslmsBbbRecordingsUrl|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">Recordings</a></p>
+
+{elseif $pslmsActivity->type == 'media'}
+  <p><a class="btn btn-primary" href="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/midia/{$pslmsActivity->content.media_id}">{l s='Open media player' d='Modules.Pslmsactivities.Shop'}</a></p>
+  <p>Completion is recorded by the media player at the configured watched percent.</p>
 {/if}
-{if $pslmsActivity->completionMode == 'manual'   && !in_array($pslmsActivity->type, ['choice','feedback','glossary','forum','assign','workshop','wiki','data','scorm','h5pactivity','lti','bigbluebuttonbn']) && (!$pslmsCompletion || !$pslmsCompletion->isCompleted())}
+{if $pslmsActivity->completionMode == 'manual'    && !in_array($pslmsActivity->type, ['choice','feedback','glossary','forum','assign','workshop','wiki','data','scorm','h5pactivity','lti','bigbluebuttonbn','media']) && (!$pslmsCompletion || !$pslmsCompletion->isCompleted())}
 <form method="post" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/concluir">
 <button class="btn btn-primary" type="submit">{l s='Mark as completed' d='Modules.Pslmsactivities.Shop'}</button></form>
 {elseif $pslmsCompletion && $pslmsCompletion->isCompleted()}

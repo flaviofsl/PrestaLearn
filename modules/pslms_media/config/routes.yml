@@ -1,0 +1,12 @@
+pslms_media_admin_index:
+  path: /pslms/media
+  controller: Pslms\Media\Controller\Admin\MediaAdminController::index
+  methods: [GET]
+pslms_media_admin_create:
+  path: /pslms/media
+  controller: Pslms\Media\Controller\Admin\MediaAdminController::create
+  methods: [POST]
+pslms_media_admin_caption:
+  path: /pslms/media/{id}/captions
+  controller: Pslms\Media\Controller\Admin\MediaAdminController::addCaption
+  methods: [POST]

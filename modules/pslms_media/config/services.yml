@@ -1,0 +1,19 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Media\Domain\Port\MediaRepositoryInterface:
+    class: Pslms\Media\Infrastructure\Doctrine\DoctrineMediaRepository
+  Pslms\Media\Domain\Port\AccessCheckerInterface:
+    class: Pslms\Media\Infrastructure\Doctrine\DoctrineAccessChecker
+  Pslms\Media\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Media\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Media\Domain\EmbedUrlBuilder: ~
+  Pslms\Media\Domain\MediaProgressService:
+    public: true
+  Pslms\Media\Infrastructure\Doctrine\DoctrineMediaRepository: ~
+  Pslms\Media\Infrastructure\Doctrine\DoctrineAccessChecker: ~
+  Pslms\Media\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Media\Controller\Admin\MediaAdminController:
+    tags: ['controller.service_arguments']

@@ -26,6 +26,7 @@ final class ActivityTypeRegistry {
         'h5pactivity'=>['label'=>'H5P','completion'=>'manual'],
         'lti'=>['label'=>'External tool (LTI)','completion'=>'manual'],
         'bigbluebuttonbn'=>['label'=>'BigBlueButton','completion'=>'manual'],
+        'media'=>['label'=>'Media','completion'=>'manual'],
     ];
     /** @return string[] */
     public function types(): array { return array_keys($this->types); }
@@ -59,6 +60,7 @@ final class ActivityTypeRegistry {
             'h5pactivity'=>$this->requireUrlOrPackageId($content,'embed_url'),
             'lti'=>$this->requireLti($content),
             'bigbluebuttonbn'=>$this->requireBigBlueButton($content),
+            'media'=>$this->requireMedia($content),
             default=>throw new \InvalidArgumentException('Unsupported activity type.'),
         };
     }
@@ -128,6 +130,9 @@ final class ActivityTypeRegistry {
     private function requireUrlOrPackageId(array $content,string $key): void {
         if (!empty($content['package_id'])) { return; }
         $this->requireUrl($content,$key);
+    }
+    private function requireMedia(array $content): void {
+        if (empty($content['media_id'])) { throw new \InvalidArgumentException('Media activity requires media_id from pslms_media.'); }
     }
     private function requireText(array $content,string $key): void {
         if (!isset($content[$key])||trim((string)$content[$key])==='') { throw new \InvalidArgumentException('Activity content requires '.$key.'.'); }
