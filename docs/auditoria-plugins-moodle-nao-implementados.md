@@ -54,9 +54,9 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `block` | 40 | Parcial | Widget de dashboard com curso, evento, atividade recente, badge, certificado, mensagem, timeline, HTML e glossário aleatório | Configuração visual de bloco por página e blocos decorativos |
 | `filter` | 13 | Parcial | Sanitização, linkify, emoticon, matemática marcada para MathJax, multilang e glossary autolink | Álgebra, code highlight e renderização MathJax na tela |
 | `editor` | 2 | Substituído | Textarea e HTML sanitizado, TinyMCE da loja quando aplicável | Editor rico integrado em toda tela LMS |
-| `report` | 21 | Parcial | Dashboard, busca, CSV, auditoria e analytics operacional | Relatório analítico fino por curso/aluno e insights |
+| `report` | 21 | Parcial | Dashboard, CSV, analytics e relatório fino por curso/aluno | Insights preditivos e relatório de sistema fino |
 | `dataformat` | 6 | Parcial | CSV e JSON pela API | Excel, ODS, PDF e HTML como exportação geral |
-| `tool` | 40 | Parcial | Admin, privacidade com exportação/anonimização, backup de curso JSON, lixeira por arquivamento e importação em massa de matrícula | Política, MFA, restauração completa, upload de curso/usuário e demais ferramentas |
+| `tool` | 40 | Parcial | Privacidade, backup/restauração de curso, lixeira, importação em massa, política versionada com aceite e MFA TOTP | Upload de curso/usuário, tour e demais ferramentas |
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
 | `search` | 2 | Parcial | Busca admin e busca do aluno em curso matriculado, atividade e mídia | Fórum/glossário indexados, tela do aluno e motor dedicado |
 | `antivirus` | 1 | Parcial | Status, bloqueio e scanner ClamAV por socket configurável | Servidor ClamAV do cliente e fila de scan |

@@ -60,6 +60,41 @@ final class AdminToolsService {
             'completion_rule'=>$this->safeFetch("SELECT * FROM `{$this->prefix}pslms_completion_rule` WHERE id_shop=:shop AND course_id=:course",['shop'=>$shopId,'course'=>$courseId])[0]??null,
         ];
     }
+    /** Restaura backup de curso como curso novo arquivado, sem aluno nem matricula. */
+    public function restoreCourse(int $shopId,array $backup): int {
+        if (($backup['format']??'')!=='prestalearn-course-backup'||empty($backup['course'])) {
+            throw new \InvalidArgumentException('Invalid course backup.');
+        }
+        $course=$backup['course'];
+        $now=gmdate('Y-m-d H:i:s');
+        $this->connection->insert($this->prefix.'pslms_course',[
+            'id_shop'=>$shopId,'code'=>($course['code']??'course').'-restored-'.time(),
+            'title'=>($course['title']??'Restored course').' (restored)',
+            'slug'=>($course['slug']??'restored-course').'-'.time(),
+            'summary'=>$course['summary']??null,'format'=>$course['format']??'topics',
+            'visible'=>0,'start_at'=>$course['start_at']??null,'end_at'=>$course['end_at']??null,
+            'workload_minutes'=>(int)($course['workload_minutes']??0),'access_days'=>(int)($course['access_days']??0),
+            'created_at'=>$now,'updated_at'=>$now,
+        ]);
+        $newCourseId=(int)$this->connection->lastInsertId();
+        foreach (($backup['sections']??[]) as $section) {
+            $this->connection->insert($this->prefix.'pslms_course_section',[
+                'id_shop'=>$shopId,'course_id'=>$newCourseId,'title'=>$section['title']??'Section',
+                'summary'=>$section['summary']??null,'position'=>(int)($section['position']??0),
+                'visible'=>(int)($section['visible']??1),'available_from'=>$section['available_from']??null,
+            ]);
+        }
+        foreach (($backup['activities']??[]) as $activity) {
+            $this->connection->insert($this->prefix.'pslms_activity',[
+                'id_shop'=>$shopId,'course_id'=>$newCourseId,'section_id'=>0,'type'=>$activity['type']??'page',
+                'title'=>$activity['title']??'Activity','summary'=>$activity['summary']??null,
+                'content_json'=>$activity['content_json']??null,'position'=>(int)($activity['position']??0),
+                'visible'=>0,'completion_mode'=>$activity['completion_mode']??'view','created_at'=>$now,'updated_at'=>$now,
+            ]);
+        }
+        $this->audit($shopId,'course.restored',$newCourseId,['source_course_id'=>$course['id_pslms_course']??null]);
+        return $newCourseId;
+    }
     /** Lixeira: arquiva e restaura curso/atividade por visibilidade, sem apagar dado. */
     public function recycle(int $shopId,string $entity,int $id,bool $restore=false): int {
         $map=['course'=>['pslms_course','id_pslms_course','visible'],'activity'=>['pslms_activity','id_pslms_activity','visible']];
