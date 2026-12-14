@@ -11,6 +11,11 @@ services:
     class: Pslms\Grade\Infrastructure\Doctrine\DoctrineAccessChecker
   Pslms\Grade\Domain\Port\AuditLoggerInterface:
     class: Pslms\Grade\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Grade\Domain\Port\RubricRepositoryInterface:
+    class: Pslms\Grade\Infrastructure\Doctrine\DoctrineRubricRepository
+  Pslms\Grade\Infrastructure\Doctrine\DoctrineRubricRepository: ~
+  Pslms\Grade\Domain\RubricGradingService:
+    public: true
   Pslms\Grade\Domain\AggregationCalculator: ~
   Pslms\Grade\Domain\GradeImportService:
     public: true
@@ -24,6 +29,8 @@ services:
   Pslms\Grade\Infrastructure\Doctrine\DoctrineAccessChecker: ~
   Pslms\Grade\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Grade\Controller\Admin\GradeAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Grade\Controller\Admin\RubricAdminController:
     tags: ['controller.service_arguments']
   Pslms\Grade\Command\SyncGradesCommand:
     tags: ['console.command']

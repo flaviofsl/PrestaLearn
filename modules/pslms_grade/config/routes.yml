@@ -18,6 +18,18 @@ pslms_grade_admin_sync:
   path: /pslms/grades/sync
   controller: Pslms\Grade\Controller\Admin\GradeAdminController::sync
   methods: [POST]
+pslms_grade_admin_rubrics:
+  path: /pslms/rubrics
+  controller: Pslms\Grade\Controller\Admin\RubricAdminController::index
+  methods: [GET]
+pslms_grade_admin_rubric_create:
+  path: /pslms/rubrics
+  controller: Pslms\Grade\Controller\Admin\RubricAdminController::create
+  methods: [POST]
+pslms_grade_admin_rubric_grade:
+  path: /pslms/rubrics/{id}/grade
+  controller: Pslms\Grade\Controller\Admin\RubricAdminController::grade
+  methods: [POST]
 pslms_grade_admin_export:
   path: /pslms/grades/export
   controller: Pslms\Grade\Controller\Admin\GradeAdminController::export

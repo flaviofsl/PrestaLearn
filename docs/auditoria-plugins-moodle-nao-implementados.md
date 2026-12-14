@@ -45,7 +45,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `gradeexport` | 4 | Parcial | CSV | ods, txt, xls e xml |
 | `gradeimport` | 3 | Implementado | Importação CSV, XML e direct por serviço | UI de upload em lote |
 | `gradepenalty` | 1 | Implementado | Penalidade por dia com teto e carência | Ligação automática em toda correção |
-| `gradingform` | 2 | Parcial | Domínio de rubrica e guia com cálculo | UI de correção por rubrica |
+| `gradingform` | 2 | Implementado | Rubrica e guia com UI de correção, histórico e nota no gradebook | Correção em lote por rubrica |
 | `repository` | 21 | Parcial | Upload protegido, arquivo do curso, pacote SCORM/H5P e download autorizado | Drive, Dropbox, OneDrive, Nextcloud, S3, WebDAV, YouTube, contentbank completo e demais externos |
 | `media` | 5 | Implementado | HTML5 vídeo/áudio, YouTube, Vimeo, legenda, retomada e progresso | Video.js como player alternativo, sem necessidade prática |
 | `message` | 4 | Parcial | E-mail, mensagem interna, preferência e ponte WhatsApp | Push airnotifier, popup em tempo real e SMS |
