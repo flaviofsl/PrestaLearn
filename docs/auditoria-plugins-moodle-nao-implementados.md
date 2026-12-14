@@ -48,14 +48,14 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `gradingform` | 2 | Implementado | Rubrica e guia com UI de correção, histórico e nota no gradebook | Correção em lote por rubrica |
 | `repository` | 21 | Parcial | Upload protegido, pacote SCORM/H5P e nuvem por webhook para Drive, Dropbox, OneDrive, Nextcloud, S3, WebDAV e YouTube | Adaptador nativo de cada nuvem e contentbank completo |
 | `media` | 5 | Implementado | HTML5 vídeo/áudio, YouTube, Vimeo, legenda, retomada e progresso | Video.js como player alternativo, sem necessidade prática |
-| `message` | 4 | Parcial | E-mail, mensagem interna, preferência e ponte WhatsApp | Push airnotifier, popup em tempo real e SMS |
+| `message` | 4 | Parcial | E-mail, interna, WhatsApp, SMS, push e popup por canal externo | App mobile e tempo real nativo |
 | `communication` | 2 | Parcial | Matrix e customlink por webhook de provedor | Cliente Matrix nativo |
 | `smsgateway` | 2 | Parcial | SMS por webhook de provedor | Adaptador nativo AWS/Modica |
 | `block` | 40 | Parcial | Widget de dashboard com curso, evento, atividade recente, badge, certificado, mensagem, timeline, HTML e glossário aleatório | Configuração visual de bloco por página e blocos decorativos |
 | `filter` | 13 | Parcial | Sanitização, linkify, emoticon, matemática marcada para MathJax, multilang e glossary autolink | Álgebra, code highlight e renderização MathJax na tela |
 | `editor` | 2 | Substituído | Textarea e HTML sanitizado, TinyMCE da loja quando aplicável | Editor rico integrado em toda tela LMS |
 | `report` | 21 | Parcial | Dashboard, CSV, analytics e relatório fino por curso/aluno | Insights preditivos e relatório de sistema fino |
-| `dataformat` | 6 | Parcial | CSV e JSON pela API | Excel, ODS, PDF e HTML como exportação geral |
+| `dataformat` | 6 | Parcial | CSV, JSON, HTML, XLS/ODS compatível e PDF simples | XLSX/ODS binário nativo |
 | `tool` | 40 | Parcial | Privacidade, backup/restauração de curso, lixeira, importação em massa, política versionada com aceite e MFA TOTP | Upload de curso/usuário, tour e demais ferramentas |
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
 | `search` | 2 | Parcial | Busca admin e busca do aluno em curso matriculado, atividade e mídia | Fórum/glossário indexados, tela do aluno e motor dedicado |
@@ -63,7 +63,7 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `contenttype` | 1 | Parcial | H5P como atividade, pacote e content bank com busca, versão e metadados | Editor H5P visual |
 | `h5plib` | 1 | Parcial | Embed, pacote, xAPI e metadados h5p.json | Runtime H5P completo v128 dentro da loja |
 | `aiplacement` | 2 | Implementado | Assistente de curso e editor no `pslms_ai` | IA dentro de cada tela de edição |
-| `aiprovider` | 7 | Parcial | OpenAI, DeepSeek, Ollama e gateway compatível | Adaptador nativo Anthropic, Gemini e Bedrock |
+| `aiprovider` | 7 | Parcial | OpenAI, DeepSeek, Ollama, Anthropic e Gemini nativos, gateway compatível | Bedrock nativo |
 | `fileconverter` | 2 | Parcial | Conversão por webhook de serviço | Unoconv local e Google Drive nativo |
 | `portfolio` | 3 | Parcial | Manifesto JSON de portfólio com arquivo, certificado e nota | Exportação para Flickr/Google Docs |
 | `mlbackend` | 1 | Descartado | Nenhum backend ML | Python ML só como serviço externo se houver caso |

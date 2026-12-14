@@ -7,6 +7,7 @@ services:
     class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAdminRepository
   Pslms\Admin\Domain\Port\AuditLoggerInterface:
     class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Admin\Domain\DataFormatExporter: ~
   Pslms\Admin\Domain\PolicyMfaService:
     public: true
   Pslms\Admin\Domain\AdminToolsService:

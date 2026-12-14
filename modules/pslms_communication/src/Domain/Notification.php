@@ -9,7 +9,7 @@ final class Notification {
         public string $status='pending', public int $attempts=0, public ?\DateTimeImmutable $scheduledAt=null,
         public array $payload=[], public readonly ?int $id=null,
     ) {
-        if (!in_array($channel,['email','whatsapp','internal','sms','matrix','customlink'],true)) { throw new \InvalidArgumentException('Invalid notification channel.'); }
+        if (!in_array($channel,['email','whatsapp','internal','sms','matrix','customlink','push','popup'],true)) { throw new \InvalidArgumentException('Invalid notification channel.'); }
         if (!in_array($status,['pending','sent','failed','skipped'],true)) { throw new \InvalidArgumentException('Invalid notification status.'); }
     }
 }

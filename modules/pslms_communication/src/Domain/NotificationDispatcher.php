@@ -24,7 +24,7 @@ final class NotificationDispatcher {
                     'email'=>$this->emailSender->send($shopId,$contact['email'],$contact['name'],$notification->subject,$notification->body),
                     'whatsapp'=>$this->sendWhatsApp($shopId,$contact['phone'],$notification->body),
                     'internal'=>$this->repository->saveInternalMessage($shopId,$notification->customerId,$notification->subject,$notification->body),
-                    'sms','matrix','customlink'=>$this->sendExternal($notification->channel,$shopId,$contact,$notification->subject,$notification->body),
+                    'sms','matrix','customlink','push','popup'=>$this->sendExternal($notification->channel,$shopId,$contact,$notification->subject,$notification->body),
                     default=>throw new \DomainException('Unknown channel.'),
                 };
                 $this->repository->markSent($shopId,$notification->id??0);
