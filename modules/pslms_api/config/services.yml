@@ -10,11 +10,25 @@ services:
   Pslms\Api\Domain\ApiTokenService: ~
   Pslms\Api\Domain\ApiReadService: ~
   Pslms\Api\Domain\ApiWriteService: ~
+  Pslms\Api\Domain\Port\WebhookRepositoryInterface:
+    class: Pslms\Api\Infrastructure\Doctrine\DoctrineWebhookRepository
+  Pslms\Api\Domain\Port\WebhookHttpClientInterface:
+    class: Pslms\Api\Infrastructure\Http\StreamWebhookHttpClient
+  Pslms\Api\Domain\WebhookSecretCipher: ~
+  Pslms\Api\Domain\WebhookSigner: ~
+  Pslms\Api\Domain\WebhookService:
+    public: true
+  Pslms\Api\Infrastructure\Doctrine\DoctrineWebhookRepository: ~
+  Pslms\Api\Infrastructure\Http\StreamWebhookHttpClient: ~
   Pslms\Api\Infrastructure\Doctrine\DoctrineApiRepository: ~
   Pslms\Api\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Api\Controller\Api\ReadApiController:
     tags: ['controller.service_arguments']
   Pslms\Api\Controller\Api\WriteApiController:
     tags: ['controller.service_arguments']
+  Pslms\Api\Controller\Admin\WebhookAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Api\Command\DispatchWebhooksCommand:
+    tags: ['console.command']
   Pslms\Api\Controller\Admin\ApiTokenAdminController:
     tags: ['controller.service_arguments']

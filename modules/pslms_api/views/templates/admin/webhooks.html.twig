@@ -1,0 +1,24 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS webhooks</h3></div><div class="card-body">
+<p>Deliveries are signed with HMAC SHA-256 in <code>X-Pslms-Signature</code> over <code>timestamp.body</code>. Verify timestamp tolerance and signature before trusting the payload.</p>
+{% if not keyConfigured %}<div class="alert alert-danger">Configure PSLMS_WEBHOOK_ENCRYPTION_KEY in the server environment before creating an endpoint. Secrets are stored encrypted with AES-256-GCM.</div>{% endif %}
+{% if createdSecret %}<div class="alert alert-warning">New webhook secret, copy now:<br><code>{{ createdSecret }}</code></div>{% endif %}
+<form method="post" action="{{ path('pslms_api_admin_webhook_dispatch') }}" class="mb-3"><button class="btn btn-outline-primary">Queue from outbox and dispatch</button></form>
+<h4>Create endpoint</h4>
+<form method="post" action="{{ path('pslms_api_admin_webhook_create') }}" class="mb-3">
+<div class="form-row"><input class="form-control col" name="name" required placeholder="Partner name">
+<input class="form-control col" name="url" required placeholder="https://partner.example/webhooks/pslms"></div>
+<div class="mt-2">{% for event in events %}<label class="mr-3"><input type="checkbox" name="events[]" value="{{ event }}"> {{ event }}</label>{% endfor %}</div>
+<button class="btn btn-primary mt-2">Create webhook</button></form>
+<table class="table"><thead><tr><th>ID</th><th>Name</th><th>URL</th><th>Events</th><th>Active</th><th></th></tr></thead><tbody>
+{% for endpoint in endpoints %}<tr><td>{{ endpoint.id }}</td><td>{{ endpoint.name }}</td><td>{{ endpoint.url }}</td><td>{{ endpoint.events|join(', ') }}</td><td>{{ endpoint.active ? 'Yes' : 'No' }}</td>
+<td>{% if endpoint.active %}<form method="post" action="{{ path('pslms_api_admin_webhook_test',{id:endpoint.id}) }}" class="d-inline"><button class="btn btn-sm btn-outline-primary">Test</button></form>
+<form method="post" action="{{ path('pslms_api_admin_webhook_deactivate',{id:endpoint.id}) }}" class="d-inline"><button class="btn btn-sm btn-danger">Deactivate</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No webhook yet.</td></tr>{% endfor %}</tbody></table>
+<h4>Recent deliveries</h4>
+<table class="table"><thead><tr><th>ID</th><th>Endpoint</th><th>Event</th><th>Status</th><th>Attempts</th><th>HTTP</th><th>Error</th></tr></thead><tbody>
+{% for d in deliveries %}<tr><td>{{ d.id_pslms_webhook_delivery }}</td><td>{{ d.endpoint_id }}</td><td>{{ d.event_name }}</td><td>{{ d.status }}</td><td>{{ d.attempts }}</td><td>{{ d.last_status }}</td><td>{{ d.last_error }}</td></tr>
+{% else %}<tr><td colspan="7">No delivery yet.</td></tr>{% endfor %}</tbody></table>
+</div></div>
+{% endblock %}

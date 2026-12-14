@@ -87,3 +87,24 @@ pslms_api_student_certificates:
   controller: Pslms\Api\Controller\Api\ReadApiController::studentCertificates
   methods: [GET]
   requirements: { customerId: '\d+' }
+
+pslms_api_admin_webhooks:
+  path: /pslms/api/webhooks
+  controller: Pslms\Api\Controller\Admin\WebhookAdminController::index
+  methods: [GET]
+pslms_api_admin_webhook_create:
+  path: /pslms/api/webhooks
+  controller: Pslms\Api\Controller\Admin\WebhookAdminController::create
+  methods: [POST]
+pslms_api_admin_webhook_test:
+  path: /pslms/api/webhooks/{id}/test
+  controller: Pslms\Api\Controller\Admin\WebhookAdminController::test
+  methods: [POST]
+pslms_api_admin_webhook_deactivate:
+  path: /pslms/api/webhooks/{id}/deactivate
+  controller: Pslms\Api\Controller\Admin\WebhookAdminController::deactivate
+  methods: [POST]
+pslms_api_admin_webhook_dispatch:
+  path: /pslms/api/webhooks/dispatch
+  controller: Pslms\Api\Controller\Admin\WebhookAdminController::dispatch
+  methods: [POST]
