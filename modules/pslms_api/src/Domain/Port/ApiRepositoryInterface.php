@@ -30,4 +30,13 @@ interface ApiRepositoryInterface {
     public function courseMediaProgress(int $shopId,int $courseId): array;
     /** @return array<string,mixed> */
     public function summary(int $shopId): array;
+    /** @return array{body_hash:string,status:int,response:array}|null */
+    public function findIdempotency(int $tokenId,string $key): ?array;
+    public function saveIdempotency(int $shopId,int $tokenId,string $key,string $bodyHash,int $status,array $response): void;
+    public function createEnrolment(int $shopId,int $courseId,int $customerId,?string $startsAt,?string $endsAt,string $sourceId): array;
+    public function updateEnrolmentStatus(int $shopId,int $enrolmentId,string $status): ?array;
+    public function queueNotification(int $shopId,int $customerId,string $body,array $channels,string $dedupeBase): array;
+    public function grantRole(int $shopId,int $customerId,string $role,int $courseId): array;
+    /** @return array<int,array<string,mixed>> */
+    public function studentCertificates(int $shopId,int $customerId): array;
 }

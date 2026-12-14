@@ -4,7 +4,7 @@ namespace Pslms\Api\Domain;
 use Pslms\Api\Domain\Port\ApiRepositoryInterface;
 use Pslms\Api\Domain\Port\AuditLoggerInterface;
 final class ApiTokenService {
-    public const SCOPES=['courses:read','enrolments:read','students:read','progress:read','grades:read','quizzes:read','media:read','reports:read'];
+    public const SCOPES=['courses:read','enrolments:read','enrolments:write','students:read','progress:read','grades:read','quizzes:read','media:read','notifications:write','roles:write','reports:read','certificates:read'];
     public function __construct(
         private readonly ApiRepositoryInterface $repository,
         private readonly AuditLoggerInterface $audit,
@@ -12,7 +12,7 @@ final class ApiTokenService {
     /** @param string[] $scopes @return array{id:int,token:string} token em texto puro so nesta resposta */
     public function create(int $shopId,string $name,array $scopes,int $rateLimit=120,string $allowedIps='',?int $actorId=null): array {
         $scopes=array_values(array_intersect($scopes,self::SCOPES));
-        if ($scopes===[]) { throw new ApiException('invalid_scope','At least one valid read scope is required.',422); }
+        if ($scopes===[]) { throw new ApiException('invalid_scope','At least one valid scope is required.',422); }
         $plain='pslms_'.bin2hex(random_bytes(32));
         $id=$this->repository->saveToken(new ApiToken($shopId,$name,hash('sha256',$plain),$scopes,$rateLimit,$allowedIps));
         $this->audit->log($shopId,'employee',$actorId,'api.token_created','api_token',$id,['name'=>$name,'scopes'=>$scopes]);

@@ -23,6 +23,7 @@ final class ReadApiController {
     public function studentProgress(int $customerId,Request $request): JsonResponse { return $this->handle($request,'progress:read',fn($t)=>$this->readService->studentProgress($t,$customerId)); }
     public function studentGrades(int $customerId,Request $request): JsonResponse { return $this->handle($request,'grades:read',fn($t)=>$this->readService->studentGrades($t,$customerId)); }
     public function summary(Request $request): JsonResponse { return $this->handle($request,'reports:read',fn($t)=>$this->readService->summary($t)); }
+    public function studentCertificates(int $customerId,Request $request): JsonResponse { return $this->handle($request,'certificates:read',fn($t)=>$this->readService->studentCertificates($t,$customerId)); }
     private function handle(Request $request,string $scope,callable $callback): JsonResponse {
         $started=microtime(true); $token=null; $status=200;
         try {

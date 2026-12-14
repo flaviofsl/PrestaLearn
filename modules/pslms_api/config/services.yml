@@ -9,9 +9,12 @@ services:
     class: Pslms\Api\Infrastructure\Doctrine\DoctrineAuditLogger
   Pslms\Api\Domain\ApiTokenService: ~
   Pslms\Api\Domain\ApiReadService: ~
+  Pslms\Api\Domain\ApiWriteService: ~
   Pslms\Api\Infrastructure\Doctrine\DoctrineApiRepository: ~
   Pslms\Api\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Api\Controller\Api\ReadApiController:
+    tags: ['controller.service_arguments']
+  Pslms\Api\Controller\Api\WriteApiController:
     tags: ['controller.service_arguments']
   Pslms\Api\Controller\Admin\ApiTokenAdminController:
     tags: ['controller.service_arguments']

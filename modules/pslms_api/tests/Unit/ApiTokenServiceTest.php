@@ -28,6 +28,13 @@ final class ApiTokenServiceTest extends TestCase {
             public function studentGrades(int $s,int $c): array { return []; }
             public function courseMediaProgress(int $s,int $c): array { return []; }
             public function summary(int $s): array { return []; }
+            public function findIdempotency(int $t,string $k): ?array { return null; }
+            public function saveIdempotency(int $s,int $t,string $k,string $h,int $status,array $r): void {}
+            public function createEnrolment(int $s,int $c,int $cu,?string $a,?string $b,string $source): array { return ['id'=>1]; }
+            public function updateEnrolmentStatus(int $s,int $id,string $status): ?array { return ['id'=>$id,'status'=>$status]; }
+            public function queueNotification(int $s,int $cu,string $b,array $channels,string $d): array { return ['notification_ids'=>[1]]; }
+            public function grantRole(int $s,int $cu,string $r,int $c): array { return ['role'=>$r]; }
+            public function studentCertificates(int $s,int $cu): array { return []; }
         };
         $audit=new class implements AuditLoggerInterface { public function log(int $s,string $a,?int $id,string $ac,string $e,?int $eid,array $p=[]): void {} };
         $service=new ApiTokenService($repo,$audit);

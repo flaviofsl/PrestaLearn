@@ -89,6 +89,59 @@ final class DoctrineApiRepository implements ApiRepositoryInterface {
             'notifications_pending'=>$this->countWhere('pslms_notification',$shopId,"status IN ('pending','failed')"),
         ];
     }
+    public function findIdempotency(int $tokenId,string $key): ?array {
+        $row=$this->connection->fetchAssociative('SELECT body_hash,status,response_json FROM '._DB_PREFIX_.'pslms_api_idempotency WHERE token_id=? AND idempotency_key=? AND expires_at>NOW()',[$tokenId,$key]);
+        if ($row===false) { return null; }
+        $response=json_decode((string)($row['response_json']??'[]'),true);
+        return ['body_hash'=>(string)$row['body_hash'],'status'=>(int)$row['status'],'response'=>is_array($response)?$response:[]];
+    }
+    public function saveIdempotency(int $shopId,int $tokenId,string $key,string $bodyHash,int $status,array $response): void {
+        $now=new \DateTimeImmutable();
+        $this->connection->executeStatement('INSERT INTO '._DB_PREFIX_.'pslms_api_idempotency (id_shop,token_id,idempotency_key,body_hash,status,response_json,expires_at,created_at) VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE body_hash=VALUES(body_hash),status=VALUES(status),response_json=VALUES(response_json),expires_at=VALUES(expires_at)',
+            [$shopId,$tokenId,$key,$bodyHash,$status,json_encode($response,JSON_THROW_ON_ERROR),$now->modify('+7 days')->format('Y-m-d H:i:s'),$now->format('Y-m-d H:i:s')]);
+    }
+    public function createEnrolment(int $shopId,int $courseId,int $customerId,?string $startsAt,?string $endsAt,string $sourceId): array {
+        if (!$this->tableExists('pslms_enrolment')) { throw new \DomainException('Enrolment module is not installed.'); }
+        $now=(new \DateTimeImmutable())->format('Y-m-d H:i:s');
+        $this->connection->executeStatement("INSERT INTO "._DB_PREFIX_."pslms_enrolment (id_shop,course_id,customer_id,method,status,source_type,source_id,starts_at,ends_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE updated_at=VALUES(updated_at)",
+            [$shopId,$courseId,$customerId,'manual','active','api',$sourceId,$startsAt,$endsAt,$now,$now]);
+        $row=$this->connection->fetchAssociative('SELECT id_pslms_enrolment AS id,course_id,customer_id,method,status,starts_at,ends_at,created_at,updated_at FROM '._DB_PREFIX_.'pslms_enrolment WHERE id_shop=? AND course_id=? AND customer_id=? AND method=? AND source_type=? AND source_id=?',[$shopId,$courseId,$customerId,'manual','api',$sourceId]);
+        if ($row!==false && $this->tableExists('pslms_outbox_event')) {
+            $this->connection->insert(_DB_PREFIX_.'pslms_outbox_event',['id_shop'=>$shopId,'event_name'=>'StudentEnrolled','payload_json'=>json_encode(['course_id'=>$courseId,'customer_id'=>$customerId,'enrolment_id'=>(int)$row['id']],JSON_THROW_ON_ERROR),'occurred_at'=>$now,'processed_at'=>null]);
+        }
+        return $row===false?[]:$row;
+    }
+    public function updateEnrolmentStatus(int $shopId,int $enrolmentId,string $status): ?array {
+        if (!$this->tableExists('pslms_enrolment')) { return null; }
+        $affected=$this->connection->update(_DB_PREFIX_.'pslms_enrolment',['status'=>$status,'updated_at'=>(new \DateTimeImmutable())->format('Y-m-d H:i:s')],['id_shop'=>$shopId,'id_pslms_enrolment'=>$enrolmentId]);
+        $row=$this->connection->fetchAssociative('SELECT id_pslms_enrolment AS id,course_id,customer_id,method,status,starts_at,ends_at,created_at,updated_at FROM '._DB_PREFIX_.'pslms_enrolment WHERE id_shop=? AND id_pslms_enrolment=?',[$shopId,$enrolmentId]);
+        return $row===false?null:$row;
+    }
+    public function queueNotification(int $shopId,int $customerId,string $body,array $channels,string $dedupeBase): array {
+        if (!$this->tableExists('pslms_notification')) { throw new \DomainException('Communication module is not installed.'); }
+        $now=(new \DateTimeImmutable())->format('Y-m-d H:i:s'); $ids=[];
+        foreach ($channels as $channel) {
+            if ($channel!=='internal' && $this->tableExists('pslms_notification_preference')) {
+                $enabled=$this->connection->fetchOne('SELECT enabled FROM '._DB_PREFIX_.'pslms_notification_preference WHERE id_shop=? AND customer_id=? AND channel=?',[$shopId,$customerId,$channel]);
+                if ($enabled!==false && !(bool)$enabled) { continue; }
+            }
+            $dedupe=hash('sha256',$dedupeBase.':'.$channel);
+            $affected=$this->connection->executeStatement("INSERT IGNORE INTO "._DB_PREFIX_."pslms_notification (id_shop,customer_id,event_name,channel,subject,body,dedupe_key,status,attempts,payload_json,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                [$shopId,$customerId,'ManualMessage',$channel,'Message from course',$body,$dedupe,'pending',0,json_encode(['source'=>'api'],JSON_THROW_ON_ERROR),$now,$now]);
+            if ($affected>0) { $ids[]=(int)$this->connection->lastInsertId(); }
+        }
+        return ['customer_id'=>$customerId,'channels'=>$channels,'notification_ids'=>$ids];
+    }
+    public function grantRole(int $shopId,int $customerId,string $role,int $courseId): array {
+        if (!$this->tableExists('pslms_identity_role')) { throw new \DomainException('Identity module is not installed.'); }
+        $this->connection->executeStatement('INSERT INTO '._DB_PREFIX_.'pslms_identity_role (id_shop,customer_id,role,course_id,granted_by,granted_at) VALUES (?,?,?,?,?,?) ON DUPLICATE KEY UPDATE granted_at=VALUES(granted_at)',
+            [$shopId,$customerId,$role,$courseId,null,(new \DateTimeImmutable())->format('Y-m-d H:i:s')]);
+        return ['customer_id'=>$customerId,'role'=>$role,'course_id'=>$courseId];
+    }
+    public function studentCertificates(int $shopId,int $customerId): array {
+        if (!$this->tableExists('pslms_certificate')) { return []; }
+        return $this->rows('SELECT id_pslms_certificate AS id,course_id,public_code,course_title,workload_minutes,completed_at,issued_at,status FROM '._DB_PREFIX_.'pslms_certificate WHERE id_shop=? AND customer_id=? ORDER BY issued_at DESC',[$shopId,$customerId]);
+    }
     private function countWhere(string $table,int $shopId,string $where): ?int {
         if (!$this->tableExists($table)) { return null; }
         return (int)$this->connection->fetchOne("SELECT COUNT(*) FROM "._DB_PREFIX_."{$table} WHERE id_shop=? AND {$where}",[$shopId]);

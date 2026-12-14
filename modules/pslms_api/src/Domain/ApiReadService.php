@@ -31,4 +31,5 @@ final class ApiReadService {
     public function studentGrades(ApiToken $token,int $customerId): array { return ['data'=>$this->repository->studentGrades($token->shopId,$customerId)]; }
     public function courseMediaProgress(ApiToken $token,int $courseId): array { return ['data'=>$this->repository->courseMediaProgress($token->shopId,$courseId)]; }
     public function summary(ApiToken $token): array { return ['data'=>$this->repository->summary($token->shopId)]; }
+    public function studentCertificates(ApiToken $token,int $customerId): array { return ['data'=>$this->repository->studentCertificates($token->shopId,$customerId)]; }
 }

@@ -58,3 +58,32 @@ pslms_api_admin_token_revoke:
   path: /pslms/api/tokens/{id}/revoke
   controller: Pslms\Api\Controller\Admin\ApiTokenAdminController::revoke
   methods: [POST]
+
+pslms_api_enrolments_create:
+  path: /api/pslms/v1/enrolments
+  controller: Pslms\Api\Controller\Api\WriteApiController::createEnrolment
+  methods: [POST]
+pslms_api_enrolment_suspend:
+  path: /api/pslms/v1/enrolments/{id}/suspend
+  controller: Pslms\Api\Controller\Api\WriteApiController::suspendEnrolment
+  methods: [POST]
+  requirements: { id: '\d+' }
+pslms_api_enrolment_cancel:
+  path: /api/pslms/v1/enrolments/{id}/cancel
+  controller: Pslms\Api\Controller\Api\WriteApiController::cancelEnrolment
+  methods: [POST]
+  requirements: { id: '\d+' }
+pslms_api_notifications_create:
+  path: /api/pslms/v1/notifications
+  controller: Pslms\Api\Controller\Api\WriteApiController::queueNotification
+  methods: [POST]
+pslms_api_student_roles:
+  path: /api/pslms/v1/students/{customerId}/roles
+  controller: Pslms\Api\Controller\Api\WriteApiController::grantRole
+  methods: [POST]
+  requirements: { customerId: '\d+' }
+pslms_api_student_certificates:
+  path: /api/pslms/v1/students/{customerId}/certificates
+  controller: Pslms\Api\Controller\Api\ReadApiController::studentCertificates
+  methods: [GET]
+  requirements: { customerId: '\d+' }
