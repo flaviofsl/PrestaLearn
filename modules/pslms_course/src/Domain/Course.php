@@ -25,6 +25,8 @@ final class Course {
         if ($startAt!==null&&$endAt!==null&&$endAt<$startAt) { throw new \InvalidArgumentException('Course end cannot be before start.'); }
     }
     public static function slugify(string $value): string {
+        // Mapa proprio antes do iconv: TRANSLIT varia por plataforma (ex.: ã vira ~a).
+        $value=strtr($value,['á'=>'a','à'=>'a','â'=>'a','ã'=>'a','ä'=>'a','é'=>'e','è'=>'e','ê'=>'e','ë'=>'e','í'=>'i','ì'=>'i','î'=>'i','ï'=>'i','ó'=>'o','ò'=>'o','ô'=>'o','õ'=>'o','ö'=>'o','ú'=>'u','ù'=>'u','û'=>'u','ü'=>'u','ç'=>'c','ñ'=>'n','Á'=>'A','À'=>'A','Â'=>'A','Ã'=>'A','Ä'=>'A','É'=>'E','È'=>'E','Ê'=>'E','Ë'=>'E','Í'=>'I','Ì'=>'I','Î'=>'I','Ï'=>'I','Ó'=>'O','Ò'=>'O','Ô'=>'O','Õ'=>'O','Ö'=>'O','Ú'=>'U','Ù'=>'U','Û'=>'U','Ü'=>'U','Ç'=>'C','Ñ'=>'N']);
         $value=iconv('UTF-8','ASCII//TRANSLIT//IGNORE',$value)?:$value;
         $value=strtolower(trim($value));
         $value=preg_replace('/[^a-z0-9]+/','-',$value)??'';

@@ -60,7 +60,7 @@ A pasta `pslms` do esqueleto antigo foi apagada em 2026-12-14, junto com o `pslm
 
 ### P0-CORE-01 — Esqueleto Symfony do módulo — M
 - [ ] Criar `modules/pslms_core/pslms_core.php` fino, só instalação, desinstalação segura e registro de hook indispensável, delegando para serviço Symfony.
-- [ ] Criar `composer.json` com autoload PSR-4, `config/services.yaml` com autowire e `config/routes.yaml` vazio ou só com rota de saúde admin, se necessária.
+- [ ] Criar `composer.json` com autoload PSR-4, `config/services.yml` com autowire e `config/routes.yml` vazio ou só com rota de saúde admin, se necessária.
 - [ ] Criar estrutura `src/Domain`, `src/Application`, `src/Infrastructure`, `src/Controller/Admin`, `tests/Unit`.
 - [ ] Instalação cria tabelas do core. Desinstalação não apaga tabela com dado sem confirmação explícita.
 - Depende de: nada.

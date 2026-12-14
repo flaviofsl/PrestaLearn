@@ -28,7 +28,7 @@ final class ActivityService {
             if (is_string($value) && str_contains((string)$key,'html')) {
                 $clean=strip_tags($value,'<p><br><strong><em><ul><ol><li><a><blockquote><code><pre><h2><h3><h4><img>');
                 $clean=preg_replace('/\son\w+\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)/i','',$clean) ?? $clean;
-                $content[$key]=preg_replace('/href\s*=\s*("|')\s*javascript:[^"']*\1/i','href="#"',$clean) ?? $clean;
+                $content[$key]=preg_replace('/href\s*=\s*(\"|\')\s*javascript:[^\"\']*\1/i','href="#"',$clean) ?? $clean;
             }
         }
         return $content;

@@ -4,7 +4,7 @@ Data: 2026-12-14. Base conferida no código baixado: PrestaShop **9.2.2**, branc
 
 Decisão que vale para todo o P0: **sem retrocompatibilidade**. Nada de PrestaShop 8, tema Classic, API de plugin do Moodle, `ObjectModel`, override, `$DB`/`$CFG` global, XMLDB, SOAP ou Web Service do Moodle. Alvo único é PrestaShop 9.2 / Symfony 6.4.
 
-Limite real da plataforma, já registrado no inventário: domínio, aplicação, infraestrutura, admin, API, Doctrine, Messenger e DI são Symfony. Tema de loja continua `config/theme.yml` + template Smarty `.tpl`. Rota Symfony de módulo em `modules/<modulo>/config/routes.yaml` é carregada no kernel admin. Na frente, o controller do PrestaShop fica como adaptador fino de rota e delega para serviço Symfony renderizando Twig, sem regra de negócio e sem Smarty dentro do LMS.
+Limite real da plataforma, já registrado no inventário: domínio, aplicação, infraestrutura, admin, API, Doctrine, Messenger e DI são Symfony. Tema de loja continua `config/theme.yml` + template Smarty `.tpl`. Rota Symfony de módulo em `modules/<modulo>/config/routes.yml` é carregada no kernel admin. Na frente, o controller do PrestaShop fica como adaptador fino de rota e delega para serviço Symfony renderizando Twig, sem regra de negócio e sem Smarty dentro do LMS.
 
 ## 1. Objetivo do P0
 
@@ -35,8 +35,8 @@ Regras iguais para os quatro módulos:
 
 - Classe principal do módulo fina, estendendo `Module` só porque o PrestaShop exige para instalar e registrar hook. Ela delega para serviço Symfony. Sem regra de negócio nela.
 - Autoload PSR-4 próprio no `composer.json` do módulo.
-- `config/services.yaml` com autowire e autoconfigure. Serviço público só quando o adaptador legado precisar buscar no container.
-- `config/routes.yaml` só para admin Symfony, com nome de rota prefixado, por exemplo `pslms_admin_course_index`.
+- `config/services.yml` com autowire e autoconfigure. Serviço público só quando o adaptador legado precisar buscar no container.
+- `config/routes.yml` só para admin Symfony, com nome de rota prefixado, por exemplo `pslms_admin_course_index`.
 - Domínio em PHP puro, sem `Context`, sem `Db`, sem `ObjectModel`, sem Smarty.
 - Persistência Doctrine com tabelas próprias. Leitura de produto, pedido e cliente do PrestaShop atrás de porta e adaptador, convertendo para DTO próprio.
 - Command e Query dentro do módulo, handler separado, no padrão CQRS que o próprio PrestaShop usa em `src/Core/Domain`.
@@ -50,8 +50,8 @@ Estrutura interna padrão:
 modules/pslms_course/
   pslms_course.php
   composer.json
-  config/services.yaml
-  config/routes.yaml
+  config/services.yml
+  config/routes.yml
   src/Domain/
   src/Application/Command/
   src/Application/Query/

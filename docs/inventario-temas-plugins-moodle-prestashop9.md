@@ -10,7 +10,7 @@ Data: 2026-12-14. Fontes baixadas e conferidas neste ambiente:
 
 Não haverá compatibilidade com API de plugin do Moodle, com PrestaShop 8, com tema Classic, com `ObjectModel`, overrides, `$DB`/`$CFG` globais, XMLDB, `version.php` de plugin ou Web Services do Moodle. Alvo único: PrestaShop 9.2 / Symfony 6.4 / PHP 8.1+.
 
-Limite real do PrestaShop 9 que precisa ficar explícito: domínio, aplicação, infraestrutura, admin, API, comandos, Messenger, Doctrine e DI são Symfony. O tema da loja, porém, continua sendo tema PrestaShop com `config/theme.yml`, layouts e templates Smarty `.tpl`. As rotas Symfony de módulo registradas em `modules/<modulo>/config/routes.yaml` são carregadas no kernel admin; o kernel front existe, mas o roteamento front de módulo continua legado. Portanto:
+Limite real do PrestaShop 9 que precisa ficar explícito: domínio, aplicação, infraestrutura, admin, API, comandos, Messenger, Doctrine e DI são Symfony. O tema da loja, porém, continua sendo tema PrestaShop com `config/theme.yml`, layouts e templates Smarty `.tpl`. As rotas Symfony de módulo registradas em `modules/<modulo>/config/routes.yml` são carregadas no kernel admin; o kernel front existe, mas o roteamento front de módulo continua legado. Portanto:
 
 1. **Vitrine e checkout:** tema novo filho do Hummingbird, templates Smarty finos só para produto-curso, conta do cliente e widgets de matrícula.
 2. **Área do aluno e gestão LMS:** lógica e templates Twig em módulos Symfony. Na frente, o controller do PrestaShop fica como adaptador fino de rota e delega tudo para serviços Symfony, sem regra de negócio e sem Smarty no LMS. Se um dia exigirem front 100% Symfony sem esse adaptador, isso é um app Symfony separado compartilhando sessão e banco, não um tema PrestaShop.
@@ -187,8 +187,8 @@ modules/pslms_course/
   pslms_course.php            # fino, só install/hooks, delega ao container
   composer.json               # autoload PSR-4 do módulo
   config/
-    services.yaml             # DI Symfony, autowire
-    routes.yaml               # rotas admin Symfony do módulo
+    services.yml             # DI Symfony, autowire
+    routes.yml               # rotas admin Symfony do módulo
   src/
     Domain/                   # entidades e regras puras, sem PrestaShop
     Application/              # Command/Query e handlers CQRS do módulo
