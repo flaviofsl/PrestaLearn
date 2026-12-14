@@ -6,3 +6,5 @@ services:
   Pslms\MoodleCompat\Domain\MoodleBridgeService:
     public: true
   Pslms\MoodleCompat\Infrastructure\Install\MoodleCompatInstaller: ~
+  Pslms\MoodleCompat\Domain\MoodleSyncService:
+    public: true
