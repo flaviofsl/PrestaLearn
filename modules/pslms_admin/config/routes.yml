@@ -14,3 +14,28 @@ pslms_admin_task:
   path: /pslms/admin/tasks/{task}
   controller: Pslms\Admin\Controller\Admin\DashboardAdminController::task
   methods: [POST]
+
+pslms_admin_tools:
+  path: /pslms/admin/tools
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::index
+  methods: [GET]
+pslms_admin_tools_privacy_export:
+  path: /pslms/admin/tools/privacy/{customerId}/export
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::privacyExport
+  methods: [GET]
+pslms_admin_tools_privacy_anonymize:
+  path: /pslms/admin/tools/privacy/{customerId}/anonymize
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::privacyAnonymize
+  methods: [POST]
+pslms_admin_tools_course_backup:
+  path: /pslms/admin/tools/courses/{courseId}/backup
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::courseBackup
+  methods: [GET]
+pslms_admin_tools_recycle:
+  path: /pslms/admin/tools/recycle
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::recycle
+  methods: [POST]
+pslms_admin_tools_import_enrolments:
+  path: /pslms/admin/tools/import-enrolments
+  controller: Pslms\Admin\Controller\Admin\ToolsAdminController::importEnrolments
+  methods: [POST]

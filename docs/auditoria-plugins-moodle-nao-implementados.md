@@ -54,9 +54,9 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `block` | 40 | Parcial | Meus cursos, mensagens, certificados, busca admin e links de curso | Maioria dos blocos como widget configurável, ver lista abaixo |
 | `filter` | 13 | Parcial | Pipeline de texto e sanitização | MathJax/TeX, álgebra, multilang, glossary autolink, emoticon, code highlight e demais |
 | `editor` | 2 | Substituído | Textarea e HTML sanitizado, TinyMCE da loja quando aplicável | Editor rico integrado em toda tela LMS |
-| `report` | 21 | Parcial | Dashboard, busca, CSV operacional e auditoria | Relatórios analíticos e de sistema listados abaixo |
+| `report` | 21 | Parcial | Dashboard, busca, CSV, auditoria e analytics operacional | Relatório analítico fino por curso/aluno e insights |
 | `dataformat` | 6 | Parcial | CSV e JSON pela API | Excel, ODS, PDF e HTML como exportação geral |
-| `tool` | 40 | Parcial | Admin operacional, tarefas, saúde, busca e relatórios | Privacidade, política, MFA, lixeira, backup, upload em massa e demais ferramentas |
+| `tool` | 40 | Parcial | Admin, privacidade com exportação/anonimização, backup de curso JSON, lixeira por arquivamento e importação em massa de matrícula | Política, MFA, restauração completa, upload de curso/usuário e demais ferramentas |
 | `webservice` | 2 | Substituído | REST próprio versionado, token, escrita idempotente e webhook | SOAP descartado por decisão |
 | `search` | 2 | Parcial | Busca global admin do LMS | Busca global do aluno em curso, atividade, fórum e glossário, com motor dedicado |
 | `antivirus` | 1 | Parcial | Status de scan e bloqueio de infectado | Scanner ClamAV ou provedor ligado de verdade |

@@ -1,0 +1,36 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">Reports, privacy, backup and admin tools</h3></div><div class="card-body">
+<h4>Analytics</h4>
+<ul>
+<li>Activity completions: {{ analytics.activity_completions }}</li>
+<li>Course completions: {{ analytics.course_completions }}</li>
+<li>Certificates issued: {{ analytics.certificates_issued }}</li>
+<li>Files pending scan: {{ analytics.files_pending_scan }}</li>
+<li>Outbox pending: {{ analytics.outbox_pending }}</li>
+</ul>
+<p>Enrolments: {% for row in analytics.enrolments_by_status %}{{ row.label }}={{ row.total }} {% endfor %}</p>
+<p>Quiz attempts: {% for row in analytics.quiz_attempts_by_status %}{{ row.label }}={{ row.total }} {% endfor %}</p>
+<p>Notifications: {% for row in analytics.notifications_by_status %}{{ row.label }}={{ row.total }} {% endfor %}</p>
+<h4>Privacy</h4>
+<form method="get" action="{{ path('pslms_admin_tools_privacy_export', {'customerId': 0}) }}" onsubmit="this.action=this.action.replace('/0','/'+this.customer_id.value)">
+<input class="form-control" type="number" name="customer_id" required placeholder="Customer ID">
+<button class="btn btn-outline-primary mt-2">Export customer data JSON</button></form>
+<h4>Course backup</h4>
+<form method="get" action="{{ path('pslms_admin_tools_course_backup', {'courseId': 0}) }}" onsubmit="this.action=this.action.replace('/0','/'+this.course_id.value)">
+<input class="form-control" type="number" name="course_id" required placeholder="Course ID">
+<button class="btn btn-outline-primary mt-2">Download course backup JSON</button></form>
+<h4>Recycle bin</h4>
+<form method="post" action="{{ path('pslms_admin_tools_recycle') }}">
+<select class="form-control" name="entity"><option>course</option><option>activity</option></select>
+<input class="form-control mt-2" type="number" name="id" required placeholder="ID">
+<label class="mt-2"><input type="checkbox" name="restore" value="1"> Restore instead of archive</label>
+<button class="btn btn-outline-warning mt-2">Apply</button></form>
+<h4>Bulk enrolment import</h4>
+<form method="post" action="{{ path('pslms_admin_tools_import_enrolments') }}">
+<textarea class="form-control" name="csv" required rows="5" placeholder="customer_id,course_id"></textarea>
+<button class="btn btn-primary mt-2">Import enrolments</button></form>
+<h4>Recent audit</h4>
+<ul>{% for row in analytics.recent_audit %}<li>{{ row.created_at }} - {{ row.action }} ({{ row.entity_type }})</li>{% else %}<li>No audit row.</li>{% endfor %}</ul>
+</div></div>
+{% endblock %}

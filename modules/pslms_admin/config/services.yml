@@ -7,9 +7,13 @@ services:
     class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAdminRepository
   Pslms\Admin\Domain\Port\AuditLoggerInterface:
     class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Admin\Domain\AdminToolsService:
+    public: true
   Pslms\Admin\Domain\AdminDashboardService: ~
   Pslms\Admin\Domain\AdminReportService: ~
   Pslms\Admin\Infrastructure\Doctrine\DoctrineAdminRepository: ~
   Pslms\Admin\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Admin\Controller\Admin\DashboardAdminController:
+    tags: ['controller.service_arguments']
+  Pslms\Admin\Controller\Admin\ToolsAdminController:
     tags: ['controller.service_arguments']
