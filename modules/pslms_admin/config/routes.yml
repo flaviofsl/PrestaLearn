@@ -1,0 +1,16 @@
+pslms_admin_dashboard:
+  path: /pslms/admin
+  controller: Pslms\Admin\Controller\Admin\DashboardAdminController::index
+  methods: [GET]
+pslms_admin_search:
+  path: /pslms/admin/search
+  controller: Pslms\Admin\Controller\Admin\DashboardAdminController::search
+  methods: [GET]
+pslms_admin_report:
+  path: /pslms/admin/reports/{report}
+  controller: Pslms\Admin\Controller\Admin\DashboardAdminController::report
+  methods: [GET]
+pslms_admin_task:
+  path: /pslms/admin/tasks/{task}
+  controller: Pslms\Admin\Controller\Admin\DashboardAdminController::task
+  methods: [POST]

@@ -18,8 +18,10 @@ services:
     public: true
   Pslms\Communication\Infrastructure\Doctrine\DoctrineCommunicationRepository: ~
   Pslms\Communication\Infrastructure\Doctrine\DoctrineAuditLogger: ~
-  Pslms\Communication\Infrastructure\Doctrine\OutboxConsumer: ~
-  Pslms\Communication\Infrastructure\Doctrine\DeadlineReminderScanner: ~
+  Pslms\Communication\Infrastructure\Doctrine\OutboxConsumer:
+    public: true
+  Pslms\Communication\Infrastructure\Doctrine\DeadlineReminderScanner:
+    public: true
   Pslms\Communication\Infrastructure\PrestaShop\PrestaShopMailSender: ~
   Pslms\Communication\Infrastructure\Http\WebhookWhatsAppSender: ~
   Pslms\Communication\Controller\Admin\CommunicationAdminController:

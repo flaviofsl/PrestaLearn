@@ -1,0 +1,13 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS search</h3></div><div class="card-body">
+<form method="get" action="{{ path('pslms_admin_search') }}" class="form-inline mb-3">
+<input class="form-control" name="q" value="{{ term }}"><button class="btn btn-primary">Search</button></form>
+{% for group,rows in results %}
+<h4>{{ group }}</h4>
+<table class="table"><thead><tr><th>ID</th><th>Label</th><th>Detail</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.id }}</td><td>{{ row.label }}</td><td>{{ row.detail }}</td></tr>{% endfor %}
+</tbody></table>
+{% else %}<p>No result. Use at least 2 characters.</p>{% endfor %}
+</div></div>
+{% endblock %}

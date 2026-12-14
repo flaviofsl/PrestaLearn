@@ -1,0 +1,43 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<div class="card"><div class="card-header"><h3 class="card-header-title">PSLMS dashboard</h3></div><div class="card-body">
+<form method="get" action="{{ path('pslms_admin_search') }}" class="form-inline mb-3">
+<input class="form-control" name="q" placeholder="Student, course, enrolment, activity, file or notification">
+<button class="btn btn-primary">Search</button></form>
+<div class="row">
+<div class="col-md-3"><div class="card"><div class="card-body"><h4>Courses</h4>{% if dashboard.courses is null %}<p>Module missing</p>{% else %}{% for k,v in dashboard.courses %}<p>{{ k }}: {{ v }}</p>{% else %}<p>0</p>{% endfor %}{% endif %}</div></div></div>
+<div class="col-md-3"><div class="card"><div class="card-body"><h4>Enrolments</h4>{% if dashboard.enrolments is null %}<p>Module missing</p>{% else %}{% for k,v in dashboard.enrolments %}<p>{{ k }}: {{ v }}</p>{% else %}<p>0</p>{% endfor %}<p>Last 7 days: {{ dashboard.enrolments_7d }} / 30 days: {{ dashboard.enrolments_30d }}</p>{% endif %}</div></div></div>
+<div class="col-md-3"><div class="card"><div class="card-body"><h4>Learning</h4><p>Activities completed: {{ dashboard.activity_completed ?? 'module missing' }}</p><p>Media completed: {{ dashboard.media_completed ?? 'module missing' }}</p>{% if dashboard.quiz_attempts %}{% for k,v in dashboard.quiz_attempts %}<p>Quiz {{ k }}: {{ v }}</p>{% endfor %}{% endif %}</div></div></div>
+<div class="col-md-3"><div class="card"><div class="card-body"><h4>Operations</h4><p>Outbox pending: {{ dashboard.outbox_unprocessed ?? 'module missing' }}</p><p>Files pending scan: {{ dashboard.files_pending_scan ?? 'module missing' }}</p><p>Packages: {{ dashboard.packages ?? 'module missing' }}</p>{% if dashboard.notifications %}{% for k,v in dashboard.notifications %}<p>Notification {{ k }}: {{ v }}</p>{% endfor %}{% endif %}</div></div></div>
+</div>
+<h4 class="mt-3">Module screens</h4>
+<p>
+<a class="btn btn-outline-primary" href="{{ path('pslms_course_admin_index') }}">Courses</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_enrolment_admin_index') }}">Enrolments</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_identity_admin_profiles') }}">Students and roles</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_activities_admin_index') }}">Activities</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_grade_admin_index') }}">Grades</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_quiz_admin_index') }}">Quizzes</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_repository_admin_index') }}">Files</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_communication_admin_index') }}">Communication</a>
+<a class="btn btn-outline-primary" href="{{ path('pslms_media_admin_index') }}">Media</a>
+</p>
+<h4>Reports CSV</h4>
+<form method="get" class="form-inline mb-3" onsubmit="this.action='{{ path('pslms_admin_dashboard') }}/reports/'+this.report.value">
+<select class="form-control" name="report">{% for report in reports %}<option>{{ report }}</option>{% endfor %}</select>
+<input class="form-control" type="number" name="course_id" placeholder="Course ID optional">
+<button class="btn btn-primary">Export</button></form>
+<h4>Tasks</h4>
+<form method="post" action="{{ path('pslms_admin_task',{task:'expire-enrolments'}) }}" class="d-inline"><button class="btn btn-outline-primary">Expire enrolments</button></form>
+<form method="post" action="{{ path('pslms_admin_task',{task:'dispatch-notifications'}) }}" class="d-inline"><button class="btn btn-outline-primary">Dispatch notifications</button></form>
+<form method="post" action="{{ path('pslms_admin_task',{task:'sync-grades'}) }}" class="d-inline"><button class="btn btn-outline-primary">Sync grades</button></form>
+<h4 class="mt-3">Health</h4>
+<table class="table"><tbody>
+{% for table,exists in health.tables %}<tr><td>{{ table }}</td><td>{{ exists ? 'OK' : 'Missing' }}</td></tr>{% endfor %}
+<tr><td>File storage</td><td>{{ health.storage_path }} - {{ health.storage_exists ? 'exists' : 'missing' }}, {{ health.storage_writable ? 'writable' : 'not writable' }}</td></tr>
+<tr><td>WhatsApp webhook</td><td>{{ health.whatsapp_webhook_configured ? 'Configured' : 'Not configured' }}</td></tr>
+<tr><td>External tool secrets in activity JSON</td><td>{{ health.external_tool_secrets_in_activity_json ?? 'module missing' }}</td></tr>
+<tr><td>Outbox unprocessed</td><td>{{ health.outbox_unprocessed ?? 'module missing' }}</td></tr>
+</tbody></table>
+</div></div>
+{% endblock %}

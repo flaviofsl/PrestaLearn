@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+  Pslms\Admin\Domain\Port\AdminRepositoryInterface:
+    class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAdminRepository
+  Pslms\Admin\Domain\Port\AuditLoggerInterface:
+    class: Pslms\Admin\Infrastructure\Doctrine\DoctrineAuditLogger
+  Pslms\Admin\Domain\AdminDashboardService: ~
+  Pslms\Admin\Domain\AdminReportService: ~
+  Pslms\Admin\Infrastructure\Doctrine\DoctrineAdminRepository: ~
+  Pslms\Admin\Infrastructure\Doctrine\DoctrineAuditLogger: ~
+  Pslms\Admin\Controller\Admin\DashboardAdminController:
+    tags: ['controller.service_arguments']
