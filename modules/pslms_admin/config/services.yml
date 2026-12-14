@@ -20,3 +20,7 @@ services:
     tags: ['controller.service_arguments']
   Pslms\Admin\Controller\Admin\ToolsAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Admin\Domain\SchemaCheckService:
+    public: true
+  Pslms\Admin\Controller\Admin\SchemaAdminController:
+    tags: ['controller.service_arguments']

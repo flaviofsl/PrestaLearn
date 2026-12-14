@@ -1,0 +1,9 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+{% block content %}
+<h1>{{ 'LMS schema check'|trans({}, 'Modules.Pslmsadmin.Admin') }}</h1>
+<p>{{ expected }} {{ 'expected pslms tables'|trans({}, 'Modules.Pslmsadmin.Admin') }}</p>
+{% if missing is empty %}<p>{{ 'All LMS tables exist.'|trans({}, 'Modules.Pslmsadmin.Admin') }}</p>{% else %}
+<ul>{% for table in missing %}<li>{{ table }}</li>{% endfor %}</ul>
+<form method="post" action="{{ path('pslms_admin_schema_repair') }}"><button type="submit">{{ 'Create missing tables'|trans({}, 'Modules.Pslmsadmin.Admin') }}</button></form>
+{% endif %}
+{% endblock %}

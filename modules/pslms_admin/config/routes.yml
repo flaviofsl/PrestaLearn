@@ -39,3 +39,11 @@ pslms_admin_tools_import_enrolments:
   path: /pslms/admin/tools/import-enrolments
   controller: Pslms\Admin\Controller\Admin\ToolsAdminController::importEnrolments
   methods: [POST]
+pslms_admin_schema:
+  path: /pslms/admin/schema
+  controller: Pslms\Admin\Controller\Admin\SchemaAdminController::index
+  methods: [GET]
+pslms_admin_schema_repair:
+  path: /pslms/admin/schema/repair
+  controller: Pslms\Admin\Controller\Admin\SchemaAdminController::repair
+  methods: [POST]
