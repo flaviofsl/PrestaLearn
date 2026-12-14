@@ -51,8 +51,8 @@ O que falta não é mais o núcleo. Falta profundidade de Moodle em cinco frente
 | `message` | 4 | Parcial | E-mail, mensagem interna, preferência e ponte WhatsApp | Push airnotifier, popup em tempo real e SMS |
 | `communication` | 2 | Parcial | Matrix e customlink por webhook de provedor | Cliente Matrix nativo |
 | `smsgateway` | 2 | Parcial | SMS por webhook de provedor | Adaptador nativo AWS/Modica |
-| `block` | 40 | Parcial | Meus cursos, mensagens, certificados, busca admin e links de curso | Maioria dos blocos como widget configurável, ver lista abaixo |
-| `filter` | 13 | Parcial | Pipeline de texto e sanitização | MathJax/TeX, álgebra, multilang, glossary autolink, emoticon, code highlight e demais |
+| `block` | 40 | Parcial | Widget de dashboard com curso, evento, atividade recente, badge, certificado, mensagem, timeline, HTML e glossário aleatório | Configuração visual de bloco por página e blocos decorativos |
+| `filter` | 13 | Parcial | Sanitização, linkify, emoticon, matemática marcada para MathJax, multilang e glossary autolink | Álgebra, code highlight e renderização MathJax na tela |
 | `editor` | 2 | Substituído | Textarea e HTML sanitizado, TinyMCE da loja quando aplicável | Editor rico integrado em toda tela LMS |
 | `report` | 21 | Parcial | Dashboard, busca, CSV, auditoria e analytics operacional | Relatório analítico fino por curso/aluno e insights |
 | `dataformat` | 6 | Parcial | CSV e JSON pela API | Excel, ODS, PDF e HTML como exportação geral |

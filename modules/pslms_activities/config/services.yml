@@ -36,3 +36,5 @@ services:
   Pslms\Activities\Infrastructure\Doctrine\DoctrineAuditLogger: ~
   Pslms\Activities\Controller\Admin\ActivityAdminController:
     tags: ['controller.service_arguments']
+  Pslms\Activities\Domain\ActivityDepthService:
+    public: true
