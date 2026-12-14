@@ -3,13 +3,16 @@ declare(strict_types=1);
 use Pslms\Activities\Domain\CompletionService;
 use Pslms\Activities\Domain\Wave2Service;
 use Pslms\Activities\Domain\Wave3Service;
+use Pslms\Activities\Domain\Wave4Service;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineAccessChecker;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave2Repository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository;
+use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave4Repository;
 class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
 {
     public $auth = true;
+    private bool $lastTrackingComplete = false;
     public function initContent(): void
     {
         parent::initContent();
@@ -22,8 +25,9 @@ class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
         if ($activity!==null && $access->denyReason($shopId,$activity->courseId,$customerId)===null) {
             $wave2=new Wave2Service(new DoctrineWave2Repository($connection));
             $wave3=new Wave3Service(new DoctrineWave3Repository($connection),$repository);
+            $wave4=new Wave4Service(new DoctrineWave4Repository($connection));
             try {
-                match($activity->type) {
+                $result = match($activity->type) {
                     'choice'=>$wave2->vote($activity,$customerId,(int)Tools::getValue('option_index')),
                     'feedback'=>$wave2->submitFeedback($activity,$customerId,$this->feedbackAnswers($activity->content)),
                     'glossary'=>$wave2->addGlossaryEntry($activity,$customerId,(string)Tools::getValue('term'),(string)Tools::getValue('definition')),
@@ -32,9 +36,13 @@ class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
                     'workshop'=>$this->workshop($wave3,$activity,$customerId,$access),
                     'wiki'=>$wave3->editWiki($activity,$customerId,(string)Tools::getValue('title'),(string)Tools::getValue('content')),
                     'data'=>$wave3->addDataEntry($activity,$customerId,$this->dataValues($activity->content)),
+                    'scorm','imscp','h5pactivity','lti','bigbluebuttonbn'=>$wave4->recordTracking($activity,$customerId,$this->trackingEvent()),
                     default=>throw new DomainException('Activity does not accept responses.'),
                 };
-                (new CompletionService($repository))->complete($activity,$customerId);
+                $this->lastTrackingComplete = $result === true;
+                if (!in_array($activity->type,['scorm','h5pactivity','lti','bigbluebuttonbn'],true) || $this->lastTrackingComplete) {
+                    (new CompletionService($repository))->complete($activity,$customerId);
+                }
             } catch (Throwable $e) {
                 $this->errors[]=$e->getMessage();
                 $this->setTemplate('module:pslms_activities/views/templates/front/denied.tpl');
@@ -61,6 +69,19 @@ class Pslms_ActivitiesRespondModuleFrontController extends ModuleFrontController
         $values=[];
         foreach (($content['fields']??[]) as $field) { $values[(string)$field['name']]=Tools::getValue('data_'.(string)$field['name']); }
         return $values;
+    }
+    private function trackingEvent(): array
+    {
+        $raw=(string)Tools::getValue('event_json');
+        $decoded=json_decode($raw,true);
+        if (is_array($decoded)) { return $decoded; }
+        return [
+            'status'=>(string)Tools::getValue('status'),
+            'score'=>Tools::getValue('score'),
+            'max_score'=>Tools::getValue('max_score'),
+            'suspend_data'=>(string)Tools::getValue('suspend_data'),
+            'action'=>(string)Tools::getValue('action'),
+        ];
     }
     private function feedbackAnswers(array $content): array
     {

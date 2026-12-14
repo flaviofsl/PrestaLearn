@@ -24,6 +24,13 @@ services:
   Pslms\Activities\Domain\Wave3Service:
     public: true
   Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository: ~
+  Pslms\Activities\Domain\Port\Wave4RepositoryInterface:
+    class: Pslms\Activities\Infrastructure\Doctrine\DoctrineWave4Repository
+  Pslms\Activities\Domain\Wave4Service:
+    public: true
+  Pslms\Activities\Domain\LtiSigner: ~
+  Pslms\Activities\Domain\BigBlueButtonSigner: ~
+  Pslms\Activities\Infrastructure\Doctrine\DoctrineWave4Repository: ~
   Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository: ~
   Pslms\Activities\Infrastructure\Doctrine\DoctrineAccessChecker: ~
   Pslms\Activities\Infrastructure\Doctrine\DoctrineAuditLogger: ~

@@ -103,8 +103,51 @@
     {else}<input class="form-control" type="text" name="data_{$field.name|escape:'html':'UTF-8'}" {if $field.required}required{/if}>{/if}</div>
   {/foreach}
   <button class="btn btn-primary" type="submit">{l s='Add entry' d='Modules.Pslmsactivities.Shop'}</button></form>
+
+{elseif $pslmsActivity->type == 'scorm' || $pslmsActivity->type == 'imscp'}
+  {if $pslmsTracking}<p>Status: {$pslmsTracking->status|escape:'html':'UTF-8'}{if $pslmsTracking->score !== null} | Score: {$pslmsTracking->score}{if $pslmsTracking->maxScore} / {$pslmsTracking->maxScore}{/if}{/if}</p>{/if}
+  <iframe class="pslms-external-frame" src="{$pslmsActivity->content.launch_url|escape:'html':'UTF-8'}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
+  <script>
+  (function(){
+    var values={};
+    function send(){
+      var body=new URLSearchParams();
+      body.set('event_json',JSON.stringify({status:values['cmi.core.lesson_status']||values['cmi.completion_status']||values['cmi.success_status']||'',score:values['cmi.core.score.raw']||values['cmi.score.raw']||'',max_score:values['cmi.core.score.max']||values['cmi.score.max']||'',suspend_data:values['cmi.suspend_data']||''}));
+      fetch('{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder',{method:'POST',body:body,credentials:'same-origin'});
+    }
+    window.API={LMSInitialize:function(){return 'true';},LMSFinish:function(){send();return 'true';},LMSGetValue:function(k){return values[k]||'';},LMSSetValue:function(k,v){values[k]=v;return 'true';},LMSCommit:function(){send();return 'true';},LMSGetLastError:function(){return '0';},LMSGetErrorString:function(){return '';},LMSGetDiagnostic:function(){return '';}};
+    window.API_1484_11={Initialize:function(){return 'true';},Terminate:function(){send();return 'true';},GetValue:function(k){return values[k]||'';},SetValue:function(k,v){values[k]=v;return 'true';},Commit:function(){send();return 'true';},GetLastError:function(){return '0';},GetErrorString:function(){return '';},GetDiagnostic:function(){return '';}};
+  })();
+  </script>
+{elseif $pslmsActivity->type == 'h5pactivity'}
+  {if $pslmsTracking}<p>Status: {$pslmsTracking->status|escape:'html':'UTF-8'}{if $pslmsTracking->score !== null} | Score: {$pslmsTracking->score}{if $pslmsTracking->maxScore} / {$pslmsTracking->maxScore}{/if}{/if}</p>{/if}
+  <iframe class="pslms-external-frame" src="{$pslmsActivity->content.embed_url|escape:'html':'UTF-8'}" style="width:100%;min-height:640px;border:0" allowfullscreen></iframe>
+  <script>
+  window.addEventListener('message',function(event){
+    var data=event.data||{};
+    var statement=data.statement||data;
+    var verb=statement.verb&&(statement.verb.id||statement.verb.display&&statement.verb.display['en-US'])||'';
+    var result=statement.result||{};
+    if(!verb && !result.completion && result.score===undefined){return;}
+    var body=new URLSearchParams();
+    body.set('event_json',JSON.stringify({status:result.success?'passed':(result.completion?'completed':String(verb)),completed:!!result.completion,score:result.score&&result.score.raw,max_score:result.score&&result.score.max}));
+    fetch('{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder',{method:'POST',body:body,credentials:'same-origin'});
+  });
+  </script>
+{elseif $pslmsActivity->type == 'lti'}
+  {if $pslmsTracking}<p>Status: {$pslmsTracking->status|escape:'html':'UTF-8'}{if $pslmsTracking->score !== null} | Score: {$pslmsTracking->score}{/if}</p>{/if}
+  <form method="post" action="{$pslmsActivity->content.launch_url|escape:'html':'UTF-8'}" target="_blank">
+  {foreach from=$pslmsLtiParams item=value key=name}<input type="hidden" name="{$name|escape:'html':'UTF-8'}" value="{$value|escape:'html':'UTF-8'}">{/foreach}
+  <button class="btn btn-primary" type="submit">{l s='Open external tool' d='Modules.Pslmsactivities.Shop'}</button></form>
+{elseif $pslmsActivity->type == 'bigbluebuttonbn'}
+  {if $pslmsActivity->content.intro}<p>{$pslmsActivity->content.intro|escape:'html':'UTF-8'}</p>{/if}
+  {if $pslmsBbbCreateUrl}<p><a href="{$pslmsBbbCreateUrl|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">Create meeting</a></p>{/if}
+  <p><a class="btn btn-primary" href="{$pslmsBbbJoinUrl|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">{l s='Join live class' d='Modules.Pslmsactivities.Shop'}</a></p>
+  <form method="post" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/responder">
+  <input type="hidden" name="action" value="join"><button class="btn btn-outline-primary" type="submit">{l s='Mark attendance' d='Modules.Pslmsactivities.Shop'}</button></form>
+  <p class="mt-3"><a href="{$pslmsBbbRecordingsUrl|escape:'html':'UTF-8'}" target="_blank" rel="noopener noreferrer">Recordings</a></p>
 {/if}
-{if $pslmsActivity->completionMode == 'manual'  && !in_array($pslmsActivity->type, ['choice','feedback','glossary','forum','assign','workshop','wiki','data']) && (!$pslmsCompletion || !$pslmsCompletion->isCompleted())}
+{if $pslmsActivity->completionMode == 'manual'   && !in_array($pslmsActivity->type, ['choice','feedback','glossary','forum','assign','workshop','wiki','data','scorm','h5pactivity','lti','bigbluebuttonbn']) && (!$pslmsCompletion || !$pslmsCompletion->isCompleted())}
 <form method="post" action="{$urls.base_url}meus-cursos/{$pslmsCourseSlug|escape:'url'}/atividade/{$pslmsActivity->id}/concluir">
 <button class="btn btn-primary" type="submit">{l s='Mark as completed' d='Modules.Pslmsactivities.Shop'}</button></form>
 {elseif $pslmsCompletion && $pslmsCompletion->isCompleted()}

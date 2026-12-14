@@ -5,6 +5,9 @@ use Pslms\Activities\Infrastructure\Doctrine\DoctrineAccessChecker;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineActivityRepository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave2Repository;
 use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave3Repository;
+use Pslms\Activities\Domain\BigBlueButtonSigner;
+use Pslms\Activities\Domain\LtiSigner;
+use Pslms\Activities\Infrastructure\Doctrine\DoctrineWave4Repository;
 class Pslms_ActivitiesViewModuleFrontController extends ModuleFrontController
 {
     public $auth = true;
@@ -30,6 +33,7 @@ class Pslms_ActivitiesViewModuleFrontController extends ModuleFrontController
         $completion=$repository->findCompletion($shopId,$activityId,$customerId);
         $wave2=new DoctrineWave2Repository($connection);
         $wave3=new DoctrineWave3Repository($connection);
+        $wave4=new DoctrineWave4Repository($connection);
         $topics=[]; $postsByTopic=[];
         if ($activity->type==='forum') {
             $topics=$wave2->forumTopics($shopId,$activityId,!$access->canReview($shopId,$activity->courseId,$customerId));
@@ -46,6 +50,11 @@ class Pslms_ActivitiesViewModuleFrontController extends ModuleFrontController
             'pslmsWorkshopAssessments'=>$activity->type==='workshop'?$wave3->workshopAssessments($shopId,$activityId):[],
             'pslmsWikiPages'=>$activity->type==='wiki'?$wave3->wikiPages($shopId,$activityId):[],
             'pslmsDataEntries'=>$activity->type==='data'?$wave3->dataEntries($shopId,$activityId,!$access->canReview($shopId,$activity->courseId,$customerId)):[],
+            'pslmsTracking'=>in_array($activity->type,['scorm','imscp','h5pactivity','lti','bigbluebuttonbn'],true)?$wave4->findTracking($shopId,$activityId,$customerId):null,
+            'pslmsLtiParams'=>$activity->type==='lti'?(new LtiSigner())->signLaunch((string)$activity->content['launch_url'],['resource_link_id'=>(string)$activity->id,'user_id'=>(string)$customerId,'context_id'=>(string)$activity->courseId,'roles'=>$access->canReview($shopId,$activity->courseId,$customerId)?'Instructor':'Learner'],(string)$activity->content['consumer_key'],(string)$activity->content['shared_secret']):[],
+            'pslmsBbbJoinUrl'=>$activity->type==='bigbluebuttonbn'?(new BigBlueButtonSigner())->joinUrl($activity,trim((string)$this->context->customer->firstname.' '.(string)$this->context->customer->lastname) ?: 'Aluno',$access->canReview($shopId,$activity->courseId,$customerId)):null,
+            'pslmsBbbCreateUrl'=>$activity->type==='bigbluebuttonbn'&&$access->canReview($shopId,$activity->courseId,$customerId)?(new BigBlueButtonSigner())->createMeetingUrl($activity):null,
+            'pslmsBbbRecordingsUrl'=>$activity->type==='bigbluebuttonbn'?(new BigBlueButtonSigner())->recordingsUrl($activity):null,
         ]);
         $this->setTemplate('module:pslms_activities/views/templates/front/view.tpl');
     }

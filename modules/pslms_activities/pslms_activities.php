@@ -12,7 +12,7 @@ class Pslms_Activities extends Module
 {
     public function __construct()
     {
-        $this->name='pslms_activities'; $this->tab='administration'; $this->version='1.2.0'; $this->author='TeuSoftware';
+        $this->name='pslms_activities'; $this->tab='administration'; $this->version='1.3.0'; $this->author='TeuSoftware';
         $this->need_instance=0; $this->bootstrap=true;
         $this->ps_versions_compliancy=['min'=>'9.2.0','max'=>'9.2.99'];
         parent::__construct();

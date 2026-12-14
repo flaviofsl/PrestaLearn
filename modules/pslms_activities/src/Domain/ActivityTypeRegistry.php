@@ -21,6 +21,11 @@ final class ActivityTypeRegistry {
         'workshop'=>['label'=>'Workshop','completion'=>'manual'],
         'wiki'=>['label'=>'Wiki','completion'=>'manual'],
         'data'=>['label'=>'Database','completion'=>'manual'],
+        'scorm'=>['label'=>'SCORM package','completion'=>'manual'],
+        'imscp'=>['label'=>'IMS content package','completion'=>'view'],
+        'h5pactivity'=>['label'=>'H5P','completion'=>'manual'],
+        'lti'=>['label'=>'External tool (LTI)','completion'=>'manual'],
+        'bigbluebuttonbn'=>['label'=>'BigBlueButton','completion'=>'manual'],
     ];
     /** @return string[] */
     public function types(): array { return array_keys($this->types); }
@@ -49,6 +54,11 @@ final class ActivityTypeRegistry {
             'workshop'=>$this->requireWorkshop($content),
             'wiki'=>$this->requireWiki($content),
             'data'=>$this->requireData($content),
+            'scorm'=>$this->requireScorm($content),
+            'imscp'=>$this->requireUrl($content,'launch_url'),
+            'h5pactivity'=>$this->requireUrl($content,'embed_url'),
+            'lti'=>$this->requireLti($content),
+            'bigbluebuttonbn'=>$this->requireBigBlueButton($content),
             default=>throw new \InvalidArgumentException('Unsupported activity type.'),
         };
     }
@@ -96,6 +106,20 @@ final class ActivityTypeRegistry {
             if (!in_array((string)($field['type']??'text'),['text','textarea','number','choice','url'],true)) { throw new \InvalidArgumentException('Invalid data field type.'); }
             if (($field['type']??'')==='choice' && (empty($field['options'])||!is_array($field['options']))) { throw new \InvalidArgumentException('Choice data field requires options.'); }
         }
+    }
+    private function requireScorm(array $content): void {
+        $this->requireUrl($content,'launch_url');
+        if (isset($content['version']) && !in_array((string)$content['version'],['1.2','2004'],true)) { throw new \InvalidArgumentException('SCORM version must be 1.2 or 2004.'); }
+    }
+    private function requireLti(array $content): void {
+        $this->requireUrl($content,'launch_url');
+        $this->requireText($content,'consumer_key');
+        $this->requireText($content,'shared_secret');
+    }
+    private function requireBigBlueButton(array $content): void {
+        $this->requireUrl($content,'server_url');
+        $this->requireText($content,'shared_secret');
+        $this->requireText($content,'meeting_id');
     }
     private function requireText(array $content,string $key): void {
         if (!isset($content[$key])||trim((string)$content[$key])==='') { throw new \InvalidArgumentException('Activity content requires '.$key.'.'); }
