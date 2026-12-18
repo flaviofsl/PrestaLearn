@@ -8,3 +8,5 @@ services:
   Pslms\MoodleCompat\Infrastructure\Install\MoodleCompatInstaller: ~
   Pslms\MoodleCompat\Domain\MoodleSyncService:
     public: true
+  Pslms\MoodleCompat\Command\SyncMoodleTablesCommand:
+    tags: ['console.command']
